@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IELTS Decode · 雅思听读破题工坊（要领 · 精讲 · 实战 · 举一反三）</title>
   <meta name="description" content="专注雅思听力6大题型与阅读7大题型的做题要领技巧、互动范例精讲、真题级实战演练与举一反三变式迁移训练网站。" />
-  <link rel="stylesheet" href="styles.css?v=2.2.0" />
+  <link rel="stylesheet" href="styles.css?v=2.3.0" />
 </head>
 <body>
   <div class="app-shell">
@@ -39,6 +39,8 @@
           <button type="button" class="pill-btn active" id="btn-sfx-toggle" title="开关答题叮咚与连击音效">音效 开</button>
           <button type="button" class="pill-btn" id="btn-highlight-help" title="阅读文章内点击任意句子即可黄色高亮标记">荧光笔 开</button>
           <button type="button" class="pill-btn pill-btn-subtle" id="btn-backup-modal" title="导出或导入你的学习进度与错题本">数据备份</button>
+          <button type="button" class="pill-btn checkin-pill-btn" id="btn-open-checkin" title="生成微信高清打卡海报或一键复制微信群打卡文案">📅 微信打卡</button>
+          <button type="button" class="pill-btn acct-pill-btn" id="btn-account-center" title="登录、注册、切换账号或生成跨设备换机同步码">👤 登录 / 注册</button>
         </div>
       </div>
     </header>
@@ -167,6 +169,24 @@
               <div class="diag-result hidden" id="diag-result"></div>
             </div>
           </div>
+        </div>
+
+        <!-- Daily WeChat Check-In Strip -->
+        <div class="card dash-checkin-card" style="margin-bottom:20px;">
+          <div class="dash-checkin-top">
+            <div>
+              <div class="eyebrow eyebrow-read">WECHAT DAILY CHECK-IN · 每日学习打卡</div>
+              <h3 class="card-title" id="dash-checkin-heading">📅 今日微信学习打卡（连续打卡 <span id="dash-streak-days">0</span> 天）</h3>
+              <p class="muted-note" id="dash-checkin-sub" style="margin:3px 0 0;">每完成听读练习、闯关或预判都会自动计入今日目标，一键生成高清海报或微信群接龙！</p>
+            </div>
+            <div class="dash-checkin-actions">
+              <button type="button" class="btn btn-read btn-sm" id="btn-dash-daily-sign">✅ 今日打卡签到 (+30 XP)</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-dash-open-poster">📸 生成微信打卡海报</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-dash-copy-short">📝 复制精简日报</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-dash-copy-chain">📋 复制群接龙</button>
+            </div>
+          </div>
+          <div class="dash-checkin-goals" id="dash-checkin-goals"></div>
         </div>
 
         <!-- Achievements Strip -->
@@ -417,20 +437,236 @@
     </div>
   </div>
 
+  <!-- Auth Login / Register / Sync Code Overlay -->
+  <div class="modal-backdrop auth-gate hidden" id="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-gate-title">
+    <div class="modal-card auth-card">
+      <div class="auth-head">
+        <div class="auth-brand">
+          <div class="brand-mark" aria-hidden="true">ID</div>
+          <div>
+            <h3 id="auth-gate-title" style="margin:0;font-size:19px;">IELTS Decode · 个人学习档案登录</h3>
+            <p class="muted-note" style="margin:2px 0 0;">多账号独立本地存档 · 换机同步码跨设备迁移 · 专属微信打卡记录</p>
+          </div>
+        </div>
+        <button type="button" class="icon-close" id="btn-auth-close" aria-label="暂不登录，先体验">×</button>
+      </div>
+
+      <div class="subtab-bar auth-mode-tabs" style="margin:14px 0 12px;">
+        <button type="button" class="subtab-btn active" data-auth-mode="register">✨ 免费注册存档</button>
+        <button type="button" class="subtab-btn" data-auth-mode="login">🔑 账号登录</button>
+        <button type="button" class="subtab-btn" data-auth-mode="sync">📲 换机同步码恢复</button>
+      </div>
+
+      <div class="auth-saved-users hidden" id="auth-saved-users"></div>
+      <div class="auth-error hidden" id="auth-error-msg"></div>
+
+      <!-- Register -->
+      <form class="auth-form auth-form-panel active" id="auth-panel-register">
+        <label class="auth-field">
+          <span>登录账号（字母 / 数字 / 英文名 / 手机号均可，2～24位）*</span>
+          <input type="text" class="q-input" id="reg-username" required autocomplete="username" placeholder="例如：alice2026 或 138xxxx" />
+        </label>
+        <div class="auth-row-2">
+          <label class="auth-field">
+            <span>打卡昵称（显示在微信海报与右上角）</span>
+            <input type="text" class="q-input" id="reg-display" placeholder="例如：Alice / 小林" />
+          </label>
+          <label class="auth-field">
+            <span>目标雅思听读分数</span>
+            <select class="q-select" id="reg-band">
+              <option value="6.0">保底冲 6.0</option>
+              <option value="6.5">稳拿 6.5</option>
+              <option value="7.0" selected>冲刺 7.0</option>
+              <option value="7.5">冲击 7.5</option>
+              <option value="8.0+">冲刺 8.0+</option>
+            </select>
+          </label>
+        </div>
+        <div class="auth-row-2">
+          <label class="auth-field">
+            <span>设置密码（至少 4 位）*</span>
+            <input type="password" class="q-input" id="reg-password" required autocomplete="new-password" placeholder="至少 4 位密码" />
+          </label>
+          <label class="auth-field">
+            <span>确认密码 *</span>
+            <input type="password" class="q-input" id="reg-password2" required autocomplete="new-password" placeholder="再输入一次密码" />
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">创建专属学习档案并登录</button>
+      </form>
+
+      <!-- Login -->
+      <form class="auth-form auth-form-panel" id="auth-panel-login">
+        <label class="auth-field">
+          <span>账号</span>
+          <input type="text" class="q-input" id="login-username" required autocomplete="username" placeholder="输入你注册的账号" />
+        </label>
+        <label class="auth-field">
+          <span>密码</span>
+          <input type="password" class="q-input" id="login-password" required autocomplete="current-password" placeholder="输入登录密码" />
+        </label>
+        <button type="submit" class="btn btn-primary" style="width:100%;">立即登录继续破题</button>
+      </form>
+
+      <!-- Sync Code Restore -->
+      <form class="auth-form auth-form-panel" id="auth-panel-sync">
+        <p class="muted-note" style="margin:0;">把旧手机或电脑「个人账号中心」生成的 <code>ID1:...</code> 换机同步码粘贴到这里，1 秒无损恢复账号、XP、错题本与连续打卡纪录：</p>
+        <textarea id="gate-sync-input" rows="4" class="q-input sync-textarea" placeholder="粘贴 ID1:... 开头的同步码"></textarea>
+        <button type="submit" class="btn btn-read" style="width:100%;">一键恢复账号并登录</button>
+      </form>
+
+      <div class="auth-footer">
+        <span class="muted-note">密码加盐哈希本地存储 · 同一设备支持多账号完全隔离</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-guest-enter">先游客体验一下 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account Center Modal -->
+  <div class="modal-backdrop hidden" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="acct-modal-title">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <div>
+          <h3 id="acct-modal-title" style="margin:0;">👤 个人账号与学习档案中心</h3>
+          <p class="muted-note" style="margin:3px 0 0;"><strong id="acct-username-label"></strong> · <span id="acct-created-label"></span> · <span id="acct-device-count"></span></p>
+        </div>
+        <button type="button" class="icon-close" id="btn-acct-close" aria-label="关闭">×</button>
+      </div>
+
+      <div class="acct-section">
+        <div class="auth-row-2">
+          <label class="auth-field">
+            <span>打卡显示昵称</span>
+            <input type="text" class="q-input" id="acct-display-input" placeholder="你的昵称" />
+          </label>
+          <label class="auth-field">
+            <span>目标雅思分数</span>
+            <select class="q-select" id="acct-band-select">
+              <option value="6.0">保底冲 6.0</option>
+              <option value="6.5">稳拿 6.5</option>
+              <option value="7.0">冲刺 7.0</option>
+              <option value="7.5">冲击 7.5</option>
+              <option value="8.0+">冲刺 8.0+</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" class="btn btn-listen btn-sm" id="btn-acct-save-profile" style="margin-top:10px;">保存个人资料</button>
+      </div>
+
+      <hr class="acct-divider" />
+
+      <div class="acct-section">
+        <h4 class="acct-subhead">📲 跨设备换机同步码（手机微信 ↔ 电脑无缝同步）</h4>
+        <p class="muted-note" style="margin:0 0 8px;">生成专属 <code>ID1:...</code> 同步码发到自己微信「文件传输助手」，在另一台设备登录页粘贴即可 100% 恢复账号、题型进度、错题本与连续打卡纪录！</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-acct-gen-sync">一键生成并复制我的同步码</button>
+        </div>
+        <textarea id="acct-sync-output" rows="2" class="q-input sync-textarea" readonly placeholder="点击上方按钮后，这里会生成你的 ID1:... 同步码"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <input type="text" class="q-input" id="acct-sync-import-input" placeholder="或粘贴来自其他设备的 ID1:... 同步码导入覆盖" />
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-acct-import-sync" style="white-space:nowrap;">导入恢复</button>
+        </div>
+      </div>
+
+      <hr class="acct-divider" />
+
+      <div class="acct-section">
+        <h4 class="acct-subhead">🔒 修改登录密码 &amp; 多账号切换</h4>
+        <div class="auth-row-2">
+          <input type="password" class="q-input" id="acct-old-pass" placeholder="输入原密码" />
+          <input type="password" class="q-input" id="acct-new-pass" placeholder="输入新密码（至少4位）" />
+        </div>
+        <div class="modal-actions-row" style="justify-content:space-between;margin-top:12px;">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-acct-change-pass">更新密码</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-acct-switch">注册/切换其他账号</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-acct-logout">退出当前登录</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WeChat Check-In Studio Modal -->
+  <div class="modal-backdrop hidden" id="checkin-modal" role="dialog" aria-modal="true" aria-labelledby="checkin-modal-title">
+    <div class="modal-card modal-wide checkin-modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="checkin-modal-title" style="margin:0;">📅 微信学习打卡工作室</h3>
+          <p class="muted-note" style="margin:3px 0 0;">一键生成高清微信打卡海报图、三行精简日报或微信群单行 #接龙，发朋友圈/学习群超清爽！</p>
+        </div>
+        <button type="button" class="icon-close" id="btn-checkin-close" aria-label="关闭">×</button>
+      </div>
+
+      <div class="checkin-sign-banner">
+        <div>
+          <strong style="font-size:13.8px;">🔥 每日打卡签到奖励</strong>
+          <div class="muted-note">点右侧签到确认今日学习（每日首签 +30 XP），立即更新海报上的「今日已打卡」印章与连续天数！</div>
+        </div>
+        <button type="button" class="btn btn-read btn-sm" id="btn-modal-daily-sign">✅ 确认今日打卡签到 (+30 XP)</button>
+      </div>
+
+      <div class="subtab-bar" style="margin-bottom:12px;">
+        <button type="button" class="subtab-btn active" data-checkin-mode="poster">📸 微信高清打卡海报</button>
+        <button type="button" class="subtab-btn" data-checkin-mode="short">📝 微信群精简日报</button>
+        <button type="button" class="subtab-btn" data-checkin-mode="chain">📋 微信群单行 #接龙</button>
+      </div>
+
+      <!-- Mode 1: HD Retina Poster -->
+      <div class="checkin-subpanel active" id="checkin-mode-poster">
+        <div class="checkin-poster-stage">
+          <canvas id="checkin-poster-canvas" class="hidden"></canvas>
+          <img id="checkin-poster-img" class="checkin-poster-img" alt="IELTS Decode 微信学习打卡海报" />
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0;">
+          <label class="toggle-inline">
+            <input type="checkbox" id="chk-checkin-poster-top3" checked />
+            <span>海报附带「今日提分收获亮点 Top 3」</span>
+          </label>
+          <span class="muted-note">📱 手机微信内可直接长按上方海报图保存或转发</span>
+        </div>
+        <div class="modal-actions-row">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-checkin-download">⬇ 保存高清打卡海报 (PNG)</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-checkin-quick-short">📝 复制精简日报</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-checkin-quick-chain">📋 复制单行接龙</button>
+        </div>
+      </div>
+
+      <!-- Mode 2: 3-Line Short Report -->
+      <div class="checkin-subpanel" id="checkin-mode-short">
+        <label class="toggle-inline" style="margin-bottom:8px;">
+          <input type="checkbox" id="chk-checkin-short-top3" />
+          <span>附带今日提分亮点 Top 3（默认关闭，保持 3 行紧凑不刷屏）</span>
+        </label>
+        <pre class="report-preview" id="checkin-short-preview"></pre>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-checkin-copy-short">一键复制微信精简日报</button>
+      </div>
+
+      <!-- Mode 3: Single-Line Group Chain -->
+      <div class="checkin-subpanel" id="checkin-mode-chain">
+        <p class="muted-note" style="margin:0 0 8px;">专门适配微信学习群「#接龙」交作业，几十位同学接在一起也整整齐齐：</p>
+        <pre class="report-preview" id="checkin-chain-preview" style="white-space:pre-wrap;word-break:break-all;"></pre>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-checkin-copy-chain">一键复制单行群接龙</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast hidden" id="app-toast" role="status" aria-live="polite"></div>
 
-  <!-- Data & Application Scripts (v2.2 Accuracy & Pacing Pro) -->
-  <script src="data/answer-window-data.js?v=2.2.0"></script>
-  <script src="data/accuracy-pacing-data.js?v=2.2.0"></script>
-  <script src="data/examiner-playbook-data.js?v=2.2.0"></script>
-  <script src="data/listening-data.js?v=2.2.0"></script>
-  <script src="data/listening-expansion.js?v=2.2.0"></script>
-  <script src="data/reading-data.js?v=2.2.0"></script>
-  <script src="data/reading-expansion.js?v=2.2.0"></script>
-  <script src="data/gym-mock-data.js?v=2.2.0"></script>
-  <script src="data/gym-mock-expansion.js?v=2.2.0"></script>
-  <script src="data/audio-timings.js?v=2.2.0"></script>
-  <script src="app.js?v=2.2.0"></script>
+  <!-- Data & Application Scripts (v2.3 Login Storage & WeChat Check-in) -->
+  <script src="data/answer-window-data.js?v=2.3.0"></script>
+  <script src="data/accuracy-pacing-data.js?v=2.3.0"></script>
+  <script src="data/examiner-playbook-data.js?v=2.3.0"></script>
+  <script src="data/listening-data.js?v=2.3.0"></script>
+  <script src="data/listening-expansion.js?v=2.3.0"></script>
+  <script src="data/reading-data.js?v=2.3.0"></script>
+  <script src="data/reading-expansion.js?v=2.3.0"></script>
+  <script src="data/gym-mock-data.js?v=2.3.0"></script>
+  <script src="data/gym-mock-expansion.js?v=2.3.0"></script>
+  <script src="data/audio-timings.js?v=2.3.0"></script>
+  <script src="auth.js?v=2.3.0"></script>
+  <script src="app.js?v=2.3.0"></script>
+  <script src="checkin-card.js?v=2.3.0"></script>
 </body>
 </html>

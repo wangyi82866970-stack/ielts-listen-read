@@ -211,9 +211,27 @@
         predictSolved: {},
         roleplaySolved: {}
       },
+      studentName: '',
+      dailyLogs: {},
+      checkedInDates: {},
       todayActions: 0,
-      lastStudyDate: new Date().toISOString().slice(0, 10)
+      lastStudyDate: getTodayStr()
     };
+  }
+
+  function getTodayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function getStorageKey() {
+    if (window.IDAuth && window.IDAuth.getActiveStorageKey) {
+      return window.IDAuth.getActiveStorageKey();
+    }
+    return STORAGE_KEY;
   }
 
   let state = loadState();
@@ -225,8 +243,17 @@
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('ielts_decode_state_v1');
-      if (!raw) return defaultState();
+      const activeKey = getStorageKey();
+      const isSignedIn = Boolean(window.IDAuth && window.IDAuth.getCurrentUser && window.IDAuth.getCurrentUser());
+      const raw = localStorage.getItem(activeKey) || (!isSignedIn ? localStorage.getItem('ielts_decode_state_v1') : null);
+      if (!raw) {
+        const fresh = defaultState();
+        if (isSignedIn) {
+          const u = window.IDAuth.getCurrentUser();
+          if (u && u.displayName) fresh.studentName = u.displayName;
+        }
+        return fresh;
+      }
       const parsed = JSON.parse(raw);
       const base = defaultState();
       const baseGym = Object.assign({}, base.gymStats);
@@ -256,7 +283,13 @@
       merged.conceptDrillAnswers = merged.conceptDrillAnswers || {};
       merged.conceptQuizAnswers = merged.conceptQuizAnswers || {};
       merged.badgesUnlocked = merged.badgesUnlocked || {};
-      const today = new Date().toISOString().slice(0, 10);
+      merged.dailyLogs = (parsed.dailyLogs && typeof parsed.dailyLogs === 'object') ? parsed.dailyLogs : {};
+      merged.checkedInDates = (parsed.checkedInDates && typeof parsed.checkedInDates === 'object') ? parsed.checkedInDates : {};
+      if (isSignedIn) {
+        const u = window.IDAuth.getCurrentUser();
+        if (u && u.displayName) merged.studentName = u.displayName;
+      }
+      const today = getTodayStr();
       if (merged.lastStudyDate !== today) {
         merged.todayActions = 0;
         merged.lastStudyDate = today;
@@ -268,7 +301,7 @@
   }
 
   function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem(getStorageKey(), JSON.stringify(state)); } catch (e) {}
     updateHeaderAndBadges();
   }
 
@@ -367,12 +400,187 @@
     saveState();
   }
 
-  function recordActivity(xpReward) {
-    const today = new Date().toISOString().slice(0, 10);
+  function ensureTodayLog() {
+    const today = getTodayStr();
+    state.dailyLogs = state.dailyLogs || {};
+    if (!state.dailyLogs[today]) {
+      state.dailyLogs[today] = { listen: 0, read: 0, arcade: 0, accuracy: 0, mockVault: 0, xpEarned: 0, highlights: [] };
+    }
+    const log = state.dailyLogs[today];
+    log.highlights = Array.isArray(log.highlights) ? log.highlights : [];
+    return log;
+  }
+
+  function getTodaySummary() {
+    const log = ensureTodayLog();
+    return {
+      listen: log.listen || 0,
+      read: log.read || 0,
+      arcade: log.arcade || 0,
+      accuracy: log.accuracy || 0,
+      mockVault: log.mockVault || 0,
+      xpEarned: log.xpEarned || 0,
+      highlights: log.highlights.slice()
+    };
+  }
+
+  function computeStreak() {
+    const activeDates = new Set();
+    Object.keys(state.checkedInDates || {}).forEach(d => { if (state.checkedInDates[d]) activeDates.add(d); });
+    Object.entries(state.dailyLogs || {}).forEach(([d, log]) => {
+      if (log && ((log.listen || 0) + (log.read || 0) + (log.arcade || 0) + (log.accuracy || 0) + (log.mockVault || 0) > 0)) {
+        activeDates.add(d);
+      }
+    });
+    if (!activeDates.size) return 0;
+
+    const toDateStr = (dt) => {
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const day = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    };
+
+    const cursor = new Date();
+    const todayStr = toDateStr(cursor);
+    if (!activeDates.has(todayStr)) {
+      cursor.setDate(cursor.getDate() - 1);
+      if (!activeDates.has(toDateStr(cursor))) return 0;
+    }
+    let streak = 0;
+    while (activeDates.has(toDateStr(cursor))) {
+      streak += 1;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    return streak;
+  }
+
+  function inferActivityMeta() {
+    const tab = state.activeTab || 'dashboard';
+    if (tab === 'listening') {
+      const code = state.activeListeningType || 'L0';
+      const stgMap = { playbook: '要领概念', lesson: '范例精讲', practice: '听力实战', transfer: '举一反三' };
+      return { category: 'listen', highlight: `听力 ${code} · ${stgMap[state.activeListeningStage] || '精练'}` };
+    }
+    if (tab === 'reading') {
+      const code = state.activeReadingType || 'R1';
+      const stgMap = { playbook: '要领概念', lesson: '范例精讲', practice: '阅读实战', transfer: '举一反三' };
+      return { category: 'read', highlight: `阅读 ${code} · ${stgMap[state.activeReadingStage] || '精练'}` };
+    }
+    if (tab === 'gym') {
+      const subMap = {
+        buzzer: '听音拍灯·抓答案窗',
+        bracket: '划出答案范围·框句营',
+        match: '剑雅同替连连看通关',
+        blitz: '陷阱闪电排雷',
+        concepts: '核心概念随堂测',
+        distractor: '听力实听拆弹',
+        tfng: 'T/F/NG 判别沙盒',
+        paraphrase: '剑雅核心同替精练'
+      };
+      const cat = (state.activeGymSub === 'buzzer' || state.activeGymSub === 'bracket' || state.activeGymSub === 'distractor') ? 'arcade' : 'arcade';
+      return { category: cat, highlight: subMap[state.activeGymSub] || '趣味闯关训练' };
+    }
+    if (tab === 'mock') {
+      const m = state.activeMockSub;
+      if (m === 'listening-mock' || m === 'reading-mock') {
+        return { category: 'mockVault', highlight: m === 'listening-mock' ? '听力配速模拟实战' : '阅读配速模拟实战' };
+      }
+      const subMap = {
+        'listen-precision': '听力零失误精听听写',
+        'read-scanner': '阅读 20s 极速扫读',
+        'read-microscope': '隐形否定与双胞胎排雷',
+        'pacing-lab': '60 分钟考场配速排兵布阵'
+      };
+      return { category: 'accuracy', highlight: subMap[m] || '正确率与配速专训' };
+    }
+    if (tab === 'examiner') {
+      const subMap = { predict: '考官出题圣经·考前预判命中', roleplay: '模拟考官出题挑战通关' };
+      return { category: 'accuracy', highlight: subMap[state.activeExaminerSub] || '考官出题规律精学' };
+    }
+    if (tab === 'vault') {
+      return { category: 'mockVault', highlight: '错题母题本复盘攻克' };
+    }
+    return { category: 'arcade', highlight: '' };
+  }
+
+  function recordActivity(xpReward, categoryOverride, highlightOverride) {
+    const today = getTodayStr();
     if (state.lastStudyDate !== today) { state.todayActions = 0; state.lastStudyDate = today; }
     state.todayActions += 1;
+    const log = ensureTodayLog();
+    const inferred = inferActivityMeta();
+    const cat = categoryOverride || inferred.category;
+    if (cat && Object.prototype.hasOwnProperty.call(log, cat)) {
+      log[cat] = (log[cat] || 0) + 1;
+    }
+    if (xpReward) log.xpEarned = (log.xpEarned || 0) + xpReward;
+    const hl = highlightOverride || (xpReward > 0 ? inferred.highlight : '');
+    if (hl && !log.highlights.includes(hl)) {
+      log.highlights.push(hl);
+      if (log.highlights.length > 10) log.highlights = log.highlights.slice(-10);
+    }
     if (xpReward) addXp(xpReward);
     else { checkAndUnlockBadges(); saveState(); }
+  }
+
+  function performDailyCheckin() {
+    const today = getTodayStr();
+    state.checkedInDates = state.checkedInDates || {};
+    const already = Boolean(state.checkedInDates[today]);
+    if (already) {
+      showToast(`✅ 今天已经完成打卡啦！当前已连续打卡 ${computeStreak()} 天`);
+      return false;
+    }
+    state.checkedInDates[today] = new Date().toISOString();
+    const log = ensureTodayLog();
+    log.xpEarned = (log.xpEarned || 0) + 30;
+    if (state.lastStudyDate !== today) { state.todayActions = 0; state.lastStudyDate = today; }
+    state.todayActions += 1;
+    playSfxFanfare();
+    addXp(30);
+    if (state.activeTab === 'dashboard') renderDashboard();
+    showToast(`🎉 今日微信打卡签到成功！（+30 XP · 已连续打卡 ${computeStreak()} 天）`);
+    return true;
+  }
+
+  function copyToClipboard(text, successMsg) {
+    const str = String(text || '');
+    const done = () => showToast(successMsg || '已复制到剪贴板！');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(str).then(done, () => fallbackCopy(str, done));
+    } else {
+      fallbackCopy(str, done);
+    }
+  }
+
+  function fallbackCopy(str, onDone) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (onDone) onDone();
+    } catch (e) {
+      showToast('请手动长按或全选复制文案');
+    }
+  }
+
+  function reloadForCurrentUser() {
+    stopAllAudio();
+    stopAllTimers();
+    clearBuzzerShortcut();
+    matchBoard = { level: -1, left: [], right: [], selectedLeft: null, matchedIds: {}, combo: 0, lastMatch: null };
+    state = loadState();
+    updateHeaderAndBadges();
+    switchTab(state.activeTab || 'dashboard');
+    if (window.IDCheckin && window.IDCheckin.refreshModalViews) {
+      window.IDCheckin.refreshModalViews();
+    }
   }
 
   function ensureTypeProgress(typeId) {
@@ -3682,7 +3890,16 @@
       `).join('')}
     `;
 
-    container.querySelectorAll('[data-vault-toggle]').forEach(btn => btn.addEventListener('click', () => { const m = state.mistakes[btn.dataset.vaultToggle]; if (m) { m.resolved = !m.resolved; saveState(); renderVault(); } }));
+    container.querySelectorAll('[data-vault-toggle]').forEach(btn => btn.addEventListener('click', () => {
+      const m = state.mistakes[btn.dataset.vaultToggle];
+      if (m) {
+        const becomingResolved = !m.resolved;
+        m.resolved = becomingResolved;
+        if (becomingResolved) recordActivity(5, 'mockVault', `攻克错题：${m.typeCode} ${m.trapType || ''}`.trim());
+        else saveState();
+        renderVault();
+      }
+    }));
     container.querySelectorAll('[data-vault-goto-transfer]').forEach(btn => btn.addEventListener('click', () => {
       const code = btn.dataset.vaultGotoTransfer;
       if (code.startsWith('L')) { state.activeListeningType = code; state.activeListeningStage = 'transfer'; switchTab('listening'); }
@@ -3705,7 +3922,50 @@
     document.getElementById('kpi-read-done').textContent = `${rDone}/${rTypes.length}`;
     document.getElementById('kpi-transfer-done').textContent = String(transferDone);
     document.getElementById('kpi-accuracy').textContent = totalQs ? `${Math.round((totalScore / totalQs) * 100)}%` : '--%';
-    document.getElementById('dash-streak-pill').textContent = `今日已互动 ${state.todayActions} 次`;
+    document.getElementById('dash-streak-pill').textContent = `今日互动 ${state.todayActions} 次 · 连签 ${computeStreak()} 天`;
+
+    // Render Dashboard Daily WeChat Check-in Strip
+    const streakDays = computeStreak();
+    const todayStr = getTodayStr();
+    const signedToday = Boolean(state.checkedInDates && state.checkedInDates[todayStr]);
+    const daily = getTodaySummary();
+    const authUser = window.IDAuth && window.IDAuth.getCurrentUser ? window.IDAuth.getCurrentUser() : null;
+    const streakEl = document.getElementById('dash-streak-days');
+    if (streakEl) streakEl.textContent = String(streakDays);
+    const subEl = document.getElementById('dash-checkin-sub');
+    if (subEl) {
+      subEl.textContent = authUser
+        ? `当前档案：${authUser.displayName}（目标 Band ${authUser.targetBand}）· 今日已获 +${daily.xpEarned} XP · 自动记录每日 5 项听读目标`
+        : `当前为游客模式（点击右上角可创建独立账号存档）· 今日已获 +${daily.xpEarned} XP`;
+    }
+    const dashSignBtn = document.getElementById('btn-dash-daily-sign');
+    if (dashSignBtn) {
+      dashSignBtn.textContent = signedToday ? `✅ 今日已签到（连签 ${streakDays} 天）` : '✅ 今日打卡签到 (+30 XP)';
+      dashSignBtn.classList.toggle('is-signed', signedToday);
+    }
+    const goalsWrap = document.getElementById('dash-checkin-goals');
+    if (goalsWrap) {
+      const goals = [
+        { label: '🎧 听力精练/雷达', cur: daily.listen, target: 2, cls: 'goal-listen' },
+        { label: '📖 阅读精练/题型', cur: daily.read, target: 2, cls: 'goal-read' },
+        { label: '🎮 趣味闯关/拍灯', cur: daily.arcade, target: 3, cls: 'goal-gold' },
+        { label: '🎭 提分专训/预判', cur: daily.accuracy, target: 2, cls: 'goal-examiner' },
+        { label: '⏱️ 配速模考/错题', cur: daily.mockVault, target: 1, cls: 'goal-trap' }
+      ];
+      goalsWrap.innerHTML = goals.map(g => {
+        const pct = Math.min(100, Math.round((g.cur / g.target) * 100));
+        const done = g.cur >= g.target;
+        return `
+          <div class="dash-goal-chip ${g.cls} ${done ? 'is-done' : ''}">
+            <div class="dash-goal-row">
+              <span>${g.label}</span>
+              <strong>${g.cur}/${g.target}${done ? ' ✓' : ''}</strong>
+            </div>
+            <div class="dash-goal-track"><div class="dash-goal-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join('');
+    }
 
     const unlockedCount = BADGES.filter(b => state.badgesUnlocked[b.id]).length;
     const badgeSummary = document.getElementById('dash-badge-summary');
@@ -3777,6 +4037,28 @@
     if (sfxBtn) { sfxBtn.textContent = state.sfxOn ? '音效 开' : '音效 关'; sfxBtn.classList.toggle('active', state.sfxOn); }
     const hlBtn = document.getElementById('btn-highlight-help');
     if (hlBtn) { hlBtn.textContent = state.highlighterOn ? '荧光笔 开' : '荧光笔 关'; hlBtn.classList.toggle('active', state.highlighterOn); }
+
+    // Update Account & WeChat Check-in Header Pills
+    const acctBtn = document.getElementById('btn-account-center');
+    if (acctBtn) {
+      const authUser = window.IDAuth && window.IDAuth.getCurrentUser ? window.IDAuth.getCurrentUser() : null;
+      if (authUser) {
+        acctBtn.textContent = `👤 ${authUser.displayName} · 目标${authUser.targetBand || '7.0'}`;
+        acctBtn.classList.add('is-logged-in');
+      } else {
+        acctBtn.textContent = '👤 游客 · 登录存档';
+        acctBtn.classList.remove('is-logged-in');
+      }
+    }
+    const checkinBtn = document.getElementById('btn-open-checkin');
+    if (checkinBtn) {
+      const streak = computeStreak();
+      const signed = Boolean(state.checkedInDates && state.checkedInDates[getTodayStr()]);
+      checkinBtn.textContent = signed
+        ? `✅ 已打卡 · 连签${streak}天`
+        : (streak > 0 ? `📅 微信打卡 · 连签${streak}天` : '📅 微信打卡');
+      checkinBtn.classList.toggle('is-signed', signed);
+    }
   }
 
   /* ==================== TAB 6: EXAMINER PLAYBOOK & PREDICTION LAB ==================== */
@@ -4042,6 +4324,16 @@
     const rulesBody = document.getElementById('exam-rules-body');
     if (toggleRules && rulesBody) toggleRules.addEventListener('click', () => rulesBody.classList.toggle('hidden'));
 
+    // Dashboard WeChat Check-in Strip Quick Actions
+    const dashSign = document.getElementById('btn-dash-daily-sign');
+    if (dashSign) dashSign.addEventListener('click', () => performDailyCheckin());
+    const dashPoster = document.getElementById('btn-dash-open-poster');
+    if (dashPoster) dashPoster.addEventListener('click', () => { if (window.IDCheckin) window.IDCheckin.openCheckinModal('poster'); });
+    const dashShort = document.getElementById('btn-dash-copy-short');
+    if (dashShort) dashShort.addEventListener('click', () => { if (window.IDCheckin) copyToClipboard(window.IDCheckin.buildShortReport(false), '✅ 微信精简打卡日报已复制！'); });
+    const dashChain = document.getElementById('btn-dash-copy-chain');
+    if (dashChain) dashChain.addEventListener('click', () => { if (window.IDCheckin) copyToClipboard(window.IDCheckin.buildChainReport(), '✅ 微信群单行 #接龙 已复制！'); });
+
     document.getElementById('btn-global-speed').addEventListener('click', () => {
       state.playbackSpeed = SPEEDS[(SPEEDS.indexOf(state.playbackSpeed) + 1) % SPEEDS.length];
       saveState();
@@ -4089,6 +4381,24 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href = url; a.download = filename; a.click(); URL.revokeObjectURL(url);
   }
+
+  window.IDApp = {
+    getState: () => state,
+    saveState,
+    reloadForCurrentUser,
+    getTodayStr,
+    computeStreak,
+    getTodaySummary,
+    performDailyCheckin,
+    getLevelInfo,
+    getMergedListeningTypes,
+    getMergedReadingTypes,
+    isTypeMastered,
+    copyToClipboard,
+    showToast,
+    playSfxFanfare,
+    BADGES
+  };
 
   document.addEventListener('DOMContentLoaded', init);
 })();

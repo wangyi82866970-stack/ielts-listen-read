@@ -3539,3 +3539,364 @@ button, input, select, textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== V2.3 AUTH STORAGE & WECHAT CHECK-IN STUDIO ==================== */
+.checkin-pill-btn {
+  background: #eaf7f0;
+  border-color: #9bd7b6;
+  color: #16653d;
+  font-weight: 800;
+}
+
+.checkin-pill-btn:hover {
+  background: #daf2e5;
+  border-color: #5ebd8d;
+}
+
+.checkin-pill-btn.is-signed {
+  background: #1d6f5c;
+  border-color: #1d6f5c;
+  color: #ffffff;
+}
+
+.acct-pill-btn {
+  background: #eef4fc;
+  border-color: #b7d0ec;
+  color: var(--listen);
+  font-weight: 800;
+}
+
+.acct-pill-btn:hover {
+  background: #dfebfa;
+  border-color: var(--listen);
+}
+
+.acct-pill-btn.is-logged-in {
+  background: #192434;
+  border-color: #192434;
+  color: #ffe3a3;
+}
+
+/* Dashboard WeChat Daily Check-in Strip */
+.dash-checkin-card {
+  border-left: 5px solid #1d6f5c;
+  background: linear-gradient(135deg, #ffffff 0%, #f5fbf7 100%);
+}
+
+.dash-checkin-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.dash-checkin-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn.is-signed {
+  background: #e7f6ee;
+  color: #16653d;
+  border: 1.5px solid #8fd6b1;
+}
+
+.dash-checkin-goals {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dash-goal-chip {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+}
+
+.dash-goal-chip.is-done {
+  border-color: #8fd6b1;
+  background: #f2fbf6;
+}
+
+.dash-goal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.2px;
+  margin-bottom: 7px;
+  color: var(--ink-2);
+}
+
+.dash-goal-row strong {
+  font-size: 12.2px;
+  color: var(--ink);
+}
+
+.dash-goal-chip.is-done .dash-goal-row strong {
+  color: var(--green);
+}
+
+.dash-goal-track {
+  height: 7px;
+  border-radius: 999px;
+  background: #ece7dd;
+  overflow: hidden;
+}
+
+.dash-goal-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.28s ease;
+}
+
+.goal-listen .dash-goal-fill { background: var(--listen); }
+.goal-read .dash-goal-fill { background: var(--read); }
+.goal-gold .dash-goal-fill { background: var(--gold); }
+.goal-examiner .dash-goal-fill { background: #5b35b5; }
+.goal-trap .dash-goal-fill { background: var(--accent); }
+.dash-goal-chip.is-done .dash-goal-fill { background: var(--green); }
+
+/* Auth Gate & Account Center Modals */
+.modal-card.modal-wide {
+  max-width: 660px;
+  width: min(660px, 94vw);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.auth-card {
+  max-width: 560px;
+  width: min(560px, 94vw);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.auth-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.auth-mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.auth-form {
+  display: none;
+  gap: 12px;
+}
+
+.auth-form.active {
+  display: grid;
+}
+
+.auth-field {
+  display: grid;
+  gap: 5px;
+  font-size: 12.6px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.auth-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.auth-saved-users {
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.auth-saved-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-3);
+  margin-bottom: 7px;
+}
+
+.auth-saved-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.auth-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--listen-border);
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 12.4px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.auth-user-chip:hover {
+  background: var(--listen-soft);
+  border-color: var(--listen);
+}
+
+.auth-user-chip small {
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+.auth-chip-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--listen);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.auth-error {
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--red-soft);
+  border: 1px solid #ebb0b0;
+  color: var(--red);
+  font-size: 12.8px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.auth-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.acct-section {
+  margin: 6px 0;
+}
+
+.acct-subhead {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.acct-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 14px 0;
+}
+
+.sync-textarea {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  resize: vertical;
+}
+
+/* WeChat Check-In Studio Modal */
+.checkin-sign-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #eef8f3;
+  border: 1px solid #b6e0ca;
+  margin-bottom: 12px;
+}
+
+.checkin-subpanel {
+  display: none;
+}
+
+.checkin-subpanel.active {
+  display: block;
+}
+
+.checkin-poster-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  border-radius: 14px;
+  background: #f3ede2;
+  border: 1px solid var(--border);
+}
+
+.checkin-poster-img {
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(24, 34, 48, 0.16);
+  display: block;
+}
+
+.toggle-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.report-preview {
+  margin: 0 0 12px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: #17212f;
+  color: #f4f7fb;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border: 1px solid #2b3a4f;
+}
+
+@media (max-width: 960px) {
+  .dash-checkin-goals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .auth-row-2,
+  .auth-mode-tabs,
+  .dash-checkin-goals {
+    grid-template-columns: 1fr;
+  }
+}
