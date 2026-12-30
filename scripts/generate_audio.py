@@ -2,6 +2,7 @@
 """Generate authentic multi-speaker UK/AU/US IELTS Listening MP3 clips + exact line & paraphrase timestamps."""
 import asyncio
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -14,8 +15,20 @@ TIMINGS_OUT = ROOT / "data" / "audio-timings.js"
 JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc"
 
 CONCURRENCY = 6
-# edge-tts outputs 24kHz mono 48kbps CBR MP3 (exact 6000 bytes/sec, 144 bytes per 24ms frame)
 BYTES_PER_SEC = 6000.0
+
+
+def load_existing_timings() -> dict:
+    if not TIMINGS_OUT.exists():
+        return {"dialogues": {}, "paraphrases": {}}
+    text = TIMINGS_OUT.read_text(encoding="utf-8")
+    m = re.search(r"window\.IELTS_AUDIO_TIMINGS\s*=\s*(\{.*\})\s*;", text, re.S)
+    if not m:
+        return {"dialogues": {}, "paraphrases": {}}
+    try:
+        return json.loads(m.group(1))
+    except Exception:
+        return {"dialogues": {}, "paraphrases": {}}
 
 
 def extract_jobs() -> tuple[list[dict], list[dict]]:
@@ -23,6 +36,7 @@ def extract_jobs() -> tuple[list[dict], list[dict]]:
     var window = {};
     load("data/listening-data.js");
     try { load("data/listening-expansion.js"); } catch(e) {}
+    try { load("data/answer-window-data.js"); } catch(e) {}
     load("data/reading-data.js");
     try { load("data/reading-expansion.js"); } catch(e) {}
     load("data/gym-mock-data.js");
@@ -49,6 +63,18 @@ def extract_jobs() -> tuple[list[dict], list[dict]]:
         (ex.extraVariants || []).forEach(function(v) { pushJob(v.audioId, v.lines); });
       }
     });
+
+    var aw = window.IELTS_ANSWER_WINDOW_DATA || {};
+    if (aw.L0_type) {
+      var l0 = aw.L0_type;
+      if (l0.lesson) pushJob(l0.lesson.audioId, l0.lesson.lines);
+      (l0.practiceSets || []).forEach(function(s) { pushJob(s.audioId, s.lines); });
+      if (l0.transfer && l0.transfer.variants) {
+        l0.transfer.variants.forEach(function(v) { pushJob(v.audioId, v.lines); });
+      }
+    }
+    (aw.buzzerLevels || []).forEach(function(b) { pushJob(b.audioId, b.lines); });
+    (aw.bracketLevels || []).forEach(function(b) { pushJob(b.audioId, b.lines); });
 
     var gm = window.IELTS_GYM_MOCK_DATA || {};
     var gmExp = window.IELTS_GYM_MOCK_EXPANSION || {};
@@ -140,48 +166,55 @@ async def build_paraphrase_atlas(sem: asyncio.Semaphore, batch_idx: int, items: 
 
 
 async def main() -> None:
+    force = "--force" in sys.argv
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     jobs, paraphrases = extract_jobs()
-    print(f"Found {len(jobs)} listening audio tracks + {len(paraphrases)} paraphrase items...")
+    existing = {"dialogues": {}, "paraphrases": {}} if force else load_existing_timings()
+    dialogue_timings = dict(existing.get("dialogues", {}))
+    para_timings = dict(existing.get("paraphrases", {}))
+
+    missing_jobs = [
+        j for j in jobs
+        if force or j["audioId"] not in dialogue_timings or not (AUDIO_DIR / f"{j['audioId']}.mp3").exists()
+    ]
+    print(f"Total listening tracks: {len(jobs)} | Reusing cached: {len(jobs) - len(missing_jobs)} | Synthesizing new: {len(missing_jobs)}")
 
     sem = asyncio.Semaphore(CONCURRENCY)
-    dialogue_timings = {}
-    para_timings = {}
-    total_bytes = 0
+    new_bytes = 0
 
-    # Build all listening tracks
-    d_tasks = [build_dialogue_job(sem, j) for j in jobs]
-    done = 0
-    for coro in asyncio.as_completed(d_tasks):
-        aid, size, meta = await coro
-        done += 1
-        total_bytes += size
-        dialogue_timings[aid] = meta
-        if done % 10 == 0 or done == len(jobs):
-            print(f"  [Listening {done:02d}/{len(jobs):02d}] {aid}.mp3 ({size / 1024:.1f} KB)")
+    if missing_jobs:
+        d_tasks = [build_dialogue_job(sem, j) for j in missing_jobs]
+        done = 0
+        for coro in asyncio.as_completed(d_tasks):
+            aid, size, meta = await coro
+            done += 1
+            new_bytes += size
+            dialogue_timings[aid] = meta
+            if done % 10 == 0 or done == len(missing_jobs):
+                print(f"  [Listening {done:02d}/{len(missing_jobs):02d}] {aid}.mp3 ({size / 1024:.1f} KB)")
 
-    # Build paraphrase MP3 atlases (15 items per small batch MP3 so each is ~150 KB)
     batch_size = 15
     p_batches = [paraphrases[i:i + batch_size] for i in range(0, len(paraphrases), batch_size)]
-    p_tasks = [build_paraphrase_atlas(sem, idx + 1, batch) for idx, batch in enumerate(p_batches)]
-    p_done = 0
-    for coro in asyncio.as_completed(p_tasks):
-        atlas_id, size, tmap = await coro
-        p_done += 1
-        total_bytes += size
-        para_timings.update(tmap)
-        print(f"  [Paraphrase {p_done:02d}/{len(p_batches):02d}] {atlas_id}.mp3 ({size / 1024:.1f} KB)")
+    missing_batches = [
+        (idx + 1, batch)
+        for idx, batch in enumerate(p_batches)
+        if force or not (AUDIO_DIR / f"para_batch_{idx + 1:02d}.mp3").exists() or any(it["id"] not in para_timings for it in batch)
+    ]
+    if missing_batches:
+        p_tasks = [build_paraphrase_atlas(sem, idx, batch) for idx, batch in missing_batches]
+        for coro in asyncio.as_completed(p_tasks):
+            atlas_id, size, tmap = await coro
+            new_bytes += size
+            para_timings.update(tmap)
+            print(f"  [Paraphrase] {atlas_id}.mp3 ({size / 1024:.1f} KB)")
 
-    payload = {
-        "dialogues": dialogue_timings,
-        "paraphrases": para_timings,
-    }
+    payload = {"dialogues": dialogue_timings, "paraphrases": para_timings}
     TIMINGS_OUT.write_text(
         "/* Auto-generated exact MP3 segment timestamps for per-line & paraphrase playback */\n"
         f"window.IELTS_AUDIO_TIMINGS = {json.dumps(payload, ensure_ascii=False, separators=(',', ':'))};\n",
         encoding="utf-8",
     )
-    print(f"Done! Wrote {TIMINGS_OUT.name}, total audio size: {total_bytes / (1024 * 1024):.2f} MB.")
+    print(f"Done! Wrote {TIMINGS_OUT.name} ({len(dialogue_timings)} dialogues + {len(para_timings)} paraphrases), new audio: {new_bytes / (1024 * 1024):.2f} MB.")
 
 
 if __name__ == "__main__":

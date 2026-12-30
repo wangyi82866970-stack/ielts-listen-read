@@ -23,6 +23,13 @@
   ];
 
   const DIAG_RECOMMENDATIONS = {
+    window: {
+      text: '听听力最忌 30 分钟全程紧绷！掌握「上边界开窗 → 3秒黄金抓词窗 → 下边界关窗止损」，就能精准知道哪一句要出答案、把范围死死框住！建议先学 L0 出答案雷达，再玩 12 关「听音拍灯·抓答案窗」练出耳朵条件反射！',
+      actions: [
+        { label: '🚨 立刻玩「听音拍灯·抓答案窗」', tab: 'gym', gymSub: 'buzzer' },
+        { label: '🎯 进入 L0 出答案雷达专训', tab: 'listening', typeId: 'L0', stage: 'playbook' }
+      ]
+    },
     distractor: {
       text: '你的核心痛点是「听力干扰项排雷」：说话人经常先抛旧选项再用 actually / wait / used to 推翻。建议先刷 40 题「陷阱闪电排雷」热身，再攻 L1/L2 的 Band 5.5 vs 8.5 诊所与 24 段实听拆弹！',
       actions: [
@@ -62,9 +69,10 @@
 
   /* ==================== DATA MERGER (CORE + 5X EXPANSION) ==================== */
   function getMergedListeningTypes() {
+    const aw = window.IELTS_ANSWER_WINDOW_DATA || {};
     const base = window.IELTS_LISTENING_TYPES || [];
     const exp = window.IELTS_LISTENING_EXPANSION || {};
-    return base.map(t => {
+    const mergedBase = base.map(t => {
       const e = exp[t.id] || {};
       const setA = Object.assign({
         setId: `${t.id}_A`,
@@ -84,6 +92,10 @@
         transfer: transferMerged
       });
     });
+    if (aw.L0_type) {
+      return [aw.L0_type].concat(mergedBase);
+    }
+    return mergedBase;
   }
 
   function getMergedReadingTypes() {
@@ -115,7 +127,10 @@
   function getMergedGymMock() {
     const base = window.IELTS_GYM_MOCK_DATA || {};
     const exp = window.IELTS_GYM_MOCK_EXPANSION || {};
+    const aw = window.IELTS_ANSWER_WINDOW_DATA || {};
     return {
+      buzzerLevels: aw.buzzerLevels || [],
+      bracketLevels: aw.bracketLevels || [],
       paraphraseBank: (base.paraphraseBank || []).concat(exp.extraParaphraseBank || []),
       trapBlitzCards: (base.trapBlitzCards || []).concat(exp.extraTrapBlitzCards || []),
       distractorClips: (base.distractorClips || []).concat(exp.extraDistractorClips || []),
@@ -130,13 +145,13 @@
   function defaultState() {
     return {
       activeTab: 'dashboard',
-      activeListeningType: 'L1',
+      activeListeningType: 'L0',
       activeListeningStage: 'playbook',
       activeListeningSetIdx: {}, // typeId -> 0|1|2
       activeReadingType: 'R1',
       activeReadingStage: 'playbook',
       activeReadingSetIdx: {}, // typeId -> 0|1|2
-      activeGymSub: 'match',
+      activeGymSub: 'buzzer',
       activeMockSub: 'listening-mock',
       activeListeningMockIdx: 0,
       activeReadingMockIdx: 0,
@@ -155,6 +170,13 @@
       userHighlights: {},
       mistakes: {},
       gymStats: {
+        buzzerIndex: 0,
+        buzzerCombo: 0,
+        buzzerSolved: {},
+        buzzerFollowUp: {},
+        bracketIndex: 0,
+        bracketDraft: {},
+        bracketSolved: {},
         matchLevel: 0,
         matchCleared: {},
         blitzIndex: 0,
@@ -185,8 +207,13 @@
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
       const base = defaultState();
+      const baseGym = Object.assign({}, base.gymStats);
       const merged = Object.assign(base, parsed);
-      merged.gymStats = Object.assign(base.gymStats, parsed.gymStats || {});
+      merged.gymStats = Object.assign(baseGym, parsed.gymStats || {});
+      merged.gymStats.buzzerSolved = merged.gymStats.buzzerSolved || {};
+      merged.gymStats.buzzerFollowUp = merged.gymStats.buzzerFollowUp || {};
+      merged.gymStats.bracketDraft = merged.gymStats.bracketDraft || {};
+      merged.gymStats.bracketSolved = merged.gymStats.bracketSolved || {};
       merged.activeListeningSetIdx = merged.activeListeningSetIdx || {};
       merged.activeReadingSetIdx = merged.activeReadingSetIdx || {};
       merged.conceptDrillAnswers = merged.conceptDrillAnswers || {};
@@ -1200,7 +1227,8 @@
     bar.innerHTML = types.map(t => {
       const active = t.id === state.activeListeningType;
       const done = isTypeMastered(t.id);
-      return `<button type="button" class="type-chip ${active ? 'active-listen' : ''}" data-l-type="${t.id}"><span class="chip-code">${t.code}</span><span>${escapeHtml(t.name)}</span>${done ? '<span class="chip-check">✓</span>' : ''}</button>`;
+      const featCls = t.featuredBadge ? 'type-chip-featured' : '';
+      return `<button type="button" class="type-chip ${featCls} ${active ? 'active-listen' : ''}" data-l-type="${t.id}"><span class="chip-code">${t.code}</span><span>${escapeHtml(t.name)}</span>${t.featuredBadge ? `<span class="featured-star">${escapeHtml(t.featuredBadge)}</span>` : ''}${done ? '<span class="chip-check">✓</span>' : ''}</button>`;
     }).join('');
     bar.querySelectorAll('[data-l-type]').forEach(btn => {
       btn.addEventListener('click', () => { stopAllAudio(); state.activeListeningType = btn.dataset.lType; saveState(); renderListeningStudio(); });
@@ -2191,7 +2219,445 @@
     });
   }
 
+  /* ==================== GAME 3: ANSWER-WINDOW BUZZER (听音拍灯·抓答案窗) ==================== */
+  let buzzerKeyHandler = null;
+  function clearBuzzerShortcut() {
+    if (buzzerKeyHandler) {
+      document.removeEventListener('keydown', buzzerKeyHandler);
+      buzzerKeyHandler = null;
+    }
+  }
+
+  function renderBuzzerGame(container) {
+    clearBuzzerShortcut();
+    const levels = getMergedGymMock().buzzerLevels || [];
+    if (!levels.length) { container.innerHTML = '<div class="card">出答案雷达题库加载中...</div>'; return; }
+    const curIdx = Math.min(levels.length - 1, Math.max(0, state.gymStats.buzzerIndex || 0));
+    const lv = levels[curIdx];
+    const solvedMap = state.gymStats.buzzerSolved || {};
+    const fuMap = state.gymStats.buzzerFollowUp || {};
+    const res = solvedMap[lv.id] || null;
+    const fuRes = fuMap[lv.id] || null;
+    const hitCount = Object.values(solvedMap).filter(x => x && x.verdict === 'perfect').length;
+    const timing = getDialogueTiming(lv.audioId);
+    const totalDur = (timing && timing.duration) ? timing.duration : 20;
+
+    // Build visual timeline segments if already buzzed
+    let timelineHtml = '';
+    if (res && timing && timing.lines) {
+      const roleLabel = { cruise: '巡航', bait: '假窗陷阱', opener: '开窗信号', answer: '🎯答案窗', closer: '关窗' };
+      const segs = lv.lines.map(ln => {
+        const sp = timing.lines[ln.id];
+        if (!sp) return '';
+        const leftPct = Math.min(100, (sp[0] / totalDur) * 100);
+        const widthPct = Math.max(2, ((sp[1] - sp[0]) / totalDur) * 100);
+        const r = ln.role || 'cruise';
+        return `<div class="bt-seg bt-seg-${r}" style="left:${leftPct.toFixed(2)}%;width:${widthPct.toFixed(2)}%;" title="${escapeHtml(roleLabel[r] || r)} (${sp[0].toFixed(1)}s–${sp[1].toFixed(1)}s)">${roleLabel[r] || ''}</div>`;
+      }).join('');
+      const pinPct = Math.min(99, Math.max(1, (res.hitSec / totalDur) * 100));
+      timelineHtml = `
+        <div class="buzzer-timeline-wrap">
+          <div style="font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:5px;">📊 你的拍灯时机雷达（黑线 = 你在 ${res.hitSec.toFixed(1)}s 拍下按钮）</div>
+          <div class="buzzer-timeline">
+            ${segs}
+            <div class="bt-marker" style="left:${pinPct.toFixed(2)}%;" title="你的拍灯时刻：${res.hitSec.toFixed(1)}s"></div>
+          </div>
+          <div class="bt-legend">
+            <span>⬜ 巡航背景</span>
+            <span>🟥 假窗陷阱</span>
+            <span>🟦 开窗信号</span>
+            <span>🟩 黄金答案窗</span>
+            <span>🟨 关窗下一题</span>
+          </div>
+        </div>
+      `;
+    }
+
+    const verdictBanner = res ? (() => {
+      if (res.verdict === 'perfect') return `<span class="fb-status-ok" style="font-size:15.5px;">🎯 黄金窗口精准命中！（${res.hitSec.toFixed(1)}s · +20 XP）</span>`;
+      if (res.verdict === 'bait') return `<span class="fb-status-no" style="font-size:15.5px;">💣 踩进假答案窗口啦！（${res.hitSec.toFixed(1)}s）— 考官先抛出干扰，真正开窗还在后头！</span>`;
+      if (res.verdict === 'early') return `<span style="color:var(--gold);font-weight:800;font-size:15.5px;">⏳ 拍早了一点！（${res.hitSec.toFixed(1)}s）— 现在还在巡航背景区，耐心等前锚点落地再开机！</span>`;
+      return `<span class="fb-status-no" style="font-size:15.5px;">⏰ 拍晚了一步！（${res.hitSec.toFixed(1)}s）— 窗口已经关闭滑进下一题了！</span>`;
+    })() : '';
+
+    container.innerHTML = `
+      <div class="arcade-hud">
+        <div>
+          <strong style="font-size:16px;">🚨 听音拍灯 · 抓出答案窗口（第 ${curIdx + 1} / ${levels.length} 关）</strong>
+          <div style="font-size:12.5px;color:#cbd5e1;margin-top:2px;">先看清题干 → 点 ▶ 播放真实录音 → 一听到“即将出答案的开窗信号或答案本身”，立刻拍下红按钮（或按空格键）！</div>
+        </div>
+        <div class="hud-stats">
+          <span class="hud-chip">精准命中：${hitCount} / ${levels.length}</span>
+          <span class="hud-chip hud-chip-combo">🔥 连击 ×${state.gymStats.buzzerCombo || 0}</span>
+          <button type="button" class="audio-mini-btn" id="btn-bw-prev">◀ 上一关</button>
+          <button type="button" class="audio-mini-btn" id="btn-bw-next">下一关 ▶</button>
+        </div>
+      </div>
+
+      <div class="card buzzer-card">
+        <div class="card-head-row" style="margin-bottom:10px;">
+          <div>
+            <span class="matrix-code matrix-code-listen">${escapeHtml(lv.part)}</span>
+            <strong style="margin-left:7px;font-size:15.5px;">${escapeHtml(lv.title)}</strong>
+          </div>
+          <span class="soft-pill" style="background:var(--gold-soft);color:var(--gold);">窗口类型：${escapeHtml(lv.windowType)}</span>
+        </div>
+
+        <div class="buzzer-stem-box">
+          <div class="buzzer-stem-label">📌 目标考题（只盯这一题，过滤一切无关闲聊！）</div>
+          <div class="buzzer-stem-text">${escapeHtml(lv.questionStem)}</div>
+          <div style="font-size:12.5px;color:var(--ink-2);margin-top:5px;">💡 雷达提示：${escapeHtml(lv.targetHint)}</div>
+        </div>
+
+        ${renderAudioPlayer(lv.audioId, `拍灯实战 #${curIdx + 1} · ${lv.title}`, lv.accentLabel)}
+
+        <div class="buzzer-arena">
+          <button type="button" class="buzzer-big-btn" id="btn-hit-buzzer" ${res ? 'disabled' : ''}>
+            ${res ? '✅ 本关已完成拍灯判定（可点下方重玩本关）' : '🚨 答案要来了！点击锁定窗口（或按 Space 空格键）'}
+          </button>
+          <div class="muted-note" id="buzzer-live-hint">
+            ${res ? '查看下方时间轴与原文拆解，确认你听到了真正的开窗信号！' : '操作：① 先点上方 ▶ 播放音频 → ② 听到开窗词/答案瞬间立刻拍灯！'}
+          </div>
+          ${timelineHtml}
+        </div>
+
+        ${res ? `
+          <div class="q-feedback" style="margin-top:12px;">
+            <div class="q-fb-head">${verdictBanner}</div>
+            <div class="paraphrase-bridge" style="margin:8px 0;">
+              <span style="font-weight:800;color:var(--listen);">🚪 开窗上边界</span>
+              <span class="pb-term">${escapeHtml(lv.openerCue)}</span>
+              <span class="pb-arrow">→</span>
+              <span style="font-weight:800;color:var(--accent);">🚧 关窗下边界</span>
+              <span class="pb-term">${escapeHtml(lv.closerCue)}</span>
+            </div>
+
+            ${lv.followUpQ ? `
+              <div class="micro-drill-box" style="margin:10px 0;">
+                <div class="micro-drill-q">🎯 乘胜追击：${escapeHtml(lv.followUpQ.prompt)}</div>
+                <div class="micro-drill-opts">
+                  ${lv.followUpQ.options.map(opt => {
+                    const key = opt.split('.')[0].trim();
+                    let cls = '';
+                    if (fuRes) {
+                      if (key === lv.followUpQ.answer) cls = 'is-right';
+                      else if (key === fuRes.picked) cls = 'is-wrong';
+                    }
+                    return `<button type="button" class="micro-opt-btn ${cls}" data-bw-fu="${escapeHtml(key)}">${escapeHtml(opt)}</button>`;
+                  }).join('')}
+                </div>
+                ${fuRes ? `<div style="margin-top:7px;font-size:12.6px;font-weight:700;color:${fuRes.correct ? 'var(--green)' : 'var(--accent)'};">${fuRes.correct ? '✅ 抓词也满分！（+10 XP）' : `💡 正确答案是 ${lv.followUpQ.answer}：`}${escapeHtml(lv.followUpQ.explanation)}</div>` : ''}
+              </div>
+            ` : ''}
+
+            <details open style="margin-top:10px;">
+              <summary style="cursor:pointer;font-size:12.8px;font-weight:800;color:var(--listen);">查看逐句窗口分解（支持点击任意「🔊 精听此句」回听开窗信号）</summary>
+              <div style="margin-top:8px;">
+                ${renderTranscriptHtml(lv.lines, { showTags: true, blind: false, idPrefix: `bw_${lv.id}`, audioId: lv.audioId })}
+              </div>
+            </details>
+
+            <div style="margin-top:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-bw-retry">↺ 重玩本关</button>
+              <button type="button" class="btn btn-gold" id="btn-bw-next-main">${curIdx < levels.length - 1 ? '挑战下一关 →' : '回到第 1 关循环训练 ↺'}</button>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+
+    bindAudioPlayers(container);
+
+    const evaluateBuzz = () => {
+      state.gymStats.buzzerSolved = state.gymStats.buzzerSolved || {};
+      state.gymStats.buzzerFollowUp = state.gymStats.buzzerFollowUp || {};
+      if (state.gymStats.buzzerSolved[lv.id]) return;
+      const audioEl = container.querySelector(`[data-audio-el="${lv.audioId}"]`);
+      if (!audioEl || (audioEl.currentTime <= 0.05 && audioEl.paused)) {
+        showToast('🎧 请先点上方 ▶ 播放录音，听到信号再拍灯！');
+        return;
+      }
+      const hitSec = audioEl.currentTime;
+      try { audioEl.pause(); } catch (e) {}
+
+      let verdict = 'early';
+      if (timing && timing.lines) {
+        const openerSpans = lv.lines.filter(l => l.role === 'opener').map(l => timing.lines[l.id]).filter(Boolean);
+        const ansSpans = lv.lines.filter(l => l.role === 'answer').map(l => timing.lines[l.id]).filter(Boolean);
+        const baitSpans = lv.lines.filter(l => l.role === 'bait').map(l => timing.lines[l.id]).filter(Boolean);
+        const closerSpans = lv.lines.filter(l => l.role === 'closer').map(l => timing.lines[l.id]).filter(Boolean);
+
+        const winStart = openerSpans.length ? openerSpans[0][0] : (ansSpans.length ? ansSpans[0][0] : 0);
+        const winEnd = ansSpans.length ? (ansSpans[ansSpans.length - 1][1] + 0.8) : totalDur;
+
+        if (hitSec >= winStart - 0.35 && hitSec <= winEnd) {
+          verdict = 'perfect';
+        } else if (baitSpans.some(sp => hitSec >= sp[0] - 0.2 && hitSec <= sp[1] + 0.2)) {
+          verdict = 'bait';
+        } else if (closerSpans.length && hitSec >= closerSpans[0][0]) {
+          verdict = 'late';
+        } else if (hitSec > winEnd) {
+          verdict = 'late';
+        } else {
+          verdict = 'early';
+        }
+      }
+
+      state.gymStats.buzzerSolved[lv.id] = { hitSec, verdict };
+      if (verdict === 'perfect') {
+        state.gymStats.buzzerCombo = (state.gymStats.buzzerCombo || 0) + 1;
+        if (state.gymStats.buzzerCombo > state.maxCombo) state.maxCombo = state.gymStats.buzzerCombo;
+        playSfxCorrect(state.gymStats.buzzerCombo + 1);
+        recordActivity(20);
+      } else {
+        state.gymStats.buzzerCombo = 0;
+        playSfxWrong();
+        recordActivity(5);
+      }
+      renderBuzzerGame(container);
+    };
+
+    const buzzBtn = container.querySelector('#btn-hit-buzzer');
+    if (buzzBtn) buzzBtn.addEventListener('click', evaluateBuzz);
+
+    if (!res) {
+      buzzerKeyHandler = (e) => {
+        if (e.code === 'Space' && state.activeTab === 'gym' && state.activeGymSub === 'buzzer') {
+          const tag = (document.activeElement && document.activeElement.tagName) || '';
+          if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+            e.preventDefault();
+            evaluateBuzz();
+          }
+        }
+      };
+      document.addEventListener('keydown', buzzerKeyHandler);
+    }
+
+    container.querySelectorAll('[data-bw-fu]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.gymStats.buzzerFollowUp = state.gymStats.buzzerFollowUp || {};
+        const picked = btn.dataset.bwFu;
+        const first = !state.gymStats.buzzerFollowUp[lv.id];
+        const ok = picked === lv.followUpQ.answer;
+        state.gymStats.buzzerFollowUp[lv.id] = { picked, correct: ok };
+        if (ok) playSfxCorrect(2); else playSfxWrong();
+        recordActivity(first && ok ? 10 : 0);
+        renderBuzzerGame(container);
+      });
+    });
+
+    const goLv = (n) => {
+      stopAllAudio();
+      state.gymStats.buzzerIndex = ((n % levels.length) + levels.length) % levels.length;
+      saveState();
+      renderBuzzerGame(container);
+    };
+    container.querySelector('#btn-bw-prev').addEventListener('click', () => goLv(curIdx - 1));
+    container.querySelector('#btn-bw-next').addEventListener('click', () => goLv(curIdx + 1));
+    const nextMain = container.querySelector('#btn-bw-next-main');
+    if (nextMain) nextMain.addEventListener('click', () => goLv(curIdx + 1));
+    const retryBtn = container.querySelector('#btn-bw-retry');
+    if (retryBtn) retryBtn.addEventListener('click', () => {
+      delete state.gymStats.buzzerSolved[lv.id];
+      delete state.gymStats.buzzerFollowUp[lv.id];
+      saveState();
+      renderBuzzerGame(container);
+    });
+  }
+
+  /* ==================== GAME 4: BRACKET THE ZONE (划出答案范围·实听框句营) ==================== */
+  function renderBracketGame(container) {
+    clearBuzzerShortcut();
+    const levels = getMergedGymMock().bracketLevels || [];
+    if (!levels.length) { container.innerHTML = '<div class="card">划范围训练题库加载中...</div>'; return; }
+    const curIdx = Math.min(levels.length - 1, Math.max(0, state.gymStats.bracketIndex || 0));
+    const lv = levels[curIdx];
+    const draftMap = state.gymStats.bracketDraft || {};
+    const draft = draftMap[lv.id] || { openerId: '', answerId: '', word: '' };
+    const solvedMap = state.gymStats.bracketSolved || {};
+    const res = solvedMap[lv.id] || null;
+    const perfectCount = Object.values(solvedMap).filter(x => x && x.zoneOk && x.wordOk).length;
+
+    container.innerHTML = `
+      <div class="arcade-hud">
+        <div>
+          <strong style="font-size:16px;">🖍️ 划出答案范围 · 实听框句训练营（第 ${curIdx + 1} / ${levels.length} 关）</strong>
+          <div style="font-size:12.5px;color:#cbd5e1;margin-top:2px;">边听真实音频，边亲手标出「🚪 开窗定位句（上边界）」与「🎯 答案所在句（划出范围）」，再填出窗口里的关键词！</div>
+        </div>
+        <div class="hud-stats">
+          <span class="hud-chip">精准框词：${perfectCount} / ${levels.length}</span>
+          <button type="button" class="audio-mini-btn" id="btn-br-prev">◀ 上一关</button>
+          <button type="button" class="audio-mini-btn" id="btn-br-next">下一关 ▶</button>
+        </div>
+      </div>
+
+      <div class="card buzzer-card">
+        <div class="card-head-row" style="margin-bottom:10px;">
+          <div>
+            <span class="matrix-code matrix-code-listen">${escapeHtml(lv.part)}</span>
+            <strong style="margin-left:7px;font-size:15.5px;">${escapeHtml(lv.title)}</strong>
+          </div>
+          <span class="soft-pill" style="background:var(--read-soft);color:var(--read);">技巧：${escapeHtml(lv.strategyTag)}</span>
+        </div>
+
+        <div class="buzzer-stem-box">
+          <div class="buzzer-stem-label">📌 目标填空题干</div>
+          <div class="buzzer-stem-text">${escapeHtml(lv.questionStem)}</div>
+        </div>
+
+        ${renderAudioPlayer(lv.audioId, `划范围实战 #${curIdx + 1} · ${lv.title}`, lv.accentLabel)}
+
+        <div style="margin:12px 0 8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <strong style="font-size:14px;">📝 步骤 1：点击句子右侧按钮，划出「开窗句」与「答案范围句」</strong>
+          <span class="muted-note">可先盲听一遍，再对照文本划定上下边界</span>
+        </div>
+
+        <div class="transcript-box" style="margin-bottom:14px;">
+          ${lv.lines.map((line, i) => {
+            const isOp = draft.openerId === line.id;
+            const isAn = draft.answerId === line.id;
+            let pickCls = '';
+            if (isOp && isAn) pickCls = 'picked-both';
+            else if (isAn) pickCls = 'picked-answer';
+            else if (isOp) pickCls = 'picked-opener';
+
+            let truthCls = '';
+            let truthBadge = '';
+            if (res) {
+              if (line.id === lv.answerLineId) { truthCls = 'truth-answer'; truthBadge += '<span class="line-note-chip line-note-answer">✅ 黄金答案范围</span>'; }
+              if (line.id === lv.openerLineId) { truthCls = truthCls || 'truth-opener'; truthBadge += '<span class="line-note-chip line-note-anchor">🚪 上边界开窗句</span>'; }
+              if (line.id === lv.closerLineId) { truthCls = 'truth-closer'; truthBadge += '<span class="line-note-chip line-note-trap">🚧 下边界关窗句（跳下一题！）</span>'; }
+            }
+
+            return `
+              <div class="bracket-line-card transcript-line ${pickCls} ${truthCls}" data-line-id="${escapeHtml(line.id)}">
+                <div class="line-header">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span class="speaker-badge ${i % 2 === 1 ? 'alt' : ''}">第 ${i + 1} 句 · ${escapeHtml(line.speaker)}</span>
+                    <button type="button" class="line-play-btn" data-play-audio-id="${escapeHtml(lv.audioId)}" data-play-line-id="${escapeHtml(line.id)}">🔊 精听此句</button>
+                  </div>
+                  <div class="bracket-actions">
+                    <button type="button" class="bracket-tag-btn ${isOp ? 'active-opener' : ''}" data-br-opener="${escapeHtml(line.id)}" ${res ? 'disabled' : ''}>🚪 标为开窗句</button>
+                    <button type="button" class="bracket-tag-btn ${isAn ? 'active-answer' : ''}" data-br-answer="${escapeHtml(line.id)}" ${res ? 'disabled' : ''}>🎯 框为答案句</button>
+                  </div>
+                </div>
+                <div class="line-text">${res ? formatTaggedLine(line) : escapeHtml(line.text)}</div>
+                ${res && line.zh ? `<div class="line-zh">${escapeHtml(line.zh)}</div>` : ''}
+                ${truthBadge ? `<div class="line-notes-list">${truthBadge}</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div style="padding:14px 16px;border-radius:12px;background:var(--surface-tint);border:1px solid var(--border);margin-bottom:14px;">
+          <strong style="display:block;font-size:13.8px;margin-bottom:7px;">✍️ 步骤 2：在你框出的答案范围内，填入听到的准确答案词</strong>
+          <input type="text" class="q-input" id="input-br-word" value="${escapeHtml(draft.word || '')}" placeholder="输入英文答案词..." ${res ? 'disabled' : ''} autocomplete="off" spellcheck="false" />
+        </div>
+
+        <div class="practice-submit-bar">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-listen" id="btn-submit-br" ${res ? 'disabled' : ''}>提交范围划定 &amp; 核验答案</button>
+            <button type="button" class="btn btn-ghost" id="btn-reset-br">重划本关</button>
+          </div>
+          <button type="button" class="btn btn-gold" id="btn-br-next-main">${curIdx < levels.length - 1 ? '下一关划范围 →' : '回到第 1 关 ↺'}</button>
+        </div>
+
+        ${res ? `
+          <div class="q-feedback" style="margin-top:12px;">
+            <div class="q-fb-head">
+              <span class="${(res.zoneOk && res.wordOk) ? 'fb-status-ok' : 'fb-status-no'}" style="font-size:15px;">
+                ${(res.zoneOk && res.wordOk) ? '🎯 完美！开窗范围与抓词双双命中！（+25 XP）' : '📊 范围与抓词诊断结果：'}
+              </span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin:7px 0;font-size:12.8px;font-weight:700;">
+              <span class="soft-pill" style="background:${res.openerOk ? 'var(--green-soft)' : 'var(--red-soft)'};color:${res.openerOk ? 'var(--green)' : 'var(--red)'};">${res.openerOk ? '✅ 上边界开窗句准确' : '❌ 上边界开窗句偏了'}</span>
+              <span class="soft-pill" style="background:${res.zoneOk ? 'var(--green-soft)' : 'var(--red-soft)'};color:${res.zoneOk ? 'var(--green)' : 'var(--red)'};">${res.zoneOk ? '✅ 答案范围句精准' : '❌ 答案范围句框偏了'}</span>
+              <span class="soft-pill" style="background:${res.wordOk ? 'var(--green-soft)' : 'var(--red-soft)'};color:${res.wordOk ? 'var(--green)' : 'var(--red)'};">${res.wordOk ? `✅ 答案词正确（${escapeHtml(lv.answerWord)}）` : `❌ 正确答案词：${escapeHtml(lv.answerWord)}`}</span>
+            </div>
+            <p class="wt-analysis" style="font-size:13.5px;">🧭 <strong>上下边界拆解：</strong>${escapeHtml(lv.boundaryExplain)}</p>
+          </div>
+        ` : ''}
+      </div>
+    `;
+
+    bindAudioPlayers(container);
+
+    const saveDraft = (patch) => {
+      state.gymStats.bracketDraft = state.gymStats.bracketDraft || {};
+      state.gymStats.bracketDraft[lv.id] = Object.assign({}, draft, patch);
+      saveState();
+    };
+
+    container.querySelectorAll('[data-br-opener]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playTone(480, 0.06, 'sine', 0.07, 0);
+        saveDraft({ openerId: btn.dataset.brOpener });
+        renderBracketGame(container);
+      });
+    });
+
+    container.querySelectorAll('[data-br-answer]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playTone(580, 0.06, 'sine', 0.07, 0);
+        saveDraft({ answerId: btn.dataset.brAnswer });
+        renderBracketGame(container);
+      });
+    });
+
+    const wordInp = container.querySelector('#input-br-word');
+    if (wordInp) {
+      wordInp.addEventListener('input', () => saveDraft({ word: wordInp.value }));
+    }
+
+    const submitBtn = container.querySelector('#btn-submit-br');
+    if (submitBtn) {
+      submitBtn.addEventListener('click', () => {
+        state.gymStats.bracketSolved = state.gymStats.bracketSolved || {};
+        const curD = (state.gymStats.bracketDraft && state.gymStats.bracketDraft[lv.id]) || draft;
+        if (!curD.answerId) {
+          showToast('请先点击某一句的「🎯 框为答案句」划出答案范围！');
+          return;
+        }
+        const openerOk = curD.openerId === lv.openerLineId;
+        const zoneOk = curD.answerId === lv.answerLineId;
+        const accepted = [lv.answerWord].concat(lv.acceptedAnswers || []).map(normalizeAns);
+        const wordOk = accepted.includes(normalizeAns(curD.word));
+        const firstTry = !state.gymStats.bracketSolved[lv.id];
+        state.gymStats.bracketSolved[lv.id] = { openerOk, zoneOk, wordOk };
+        if (zoneOk && wordOk) {
+          playSfxFanfare();
+          recordActivity(firstTry ? 25 : 0);
+        } else if (zoneOk || wordOk) {
+          playSfxCorrect(1);
+          recordActivity(firstTry ? 10 : 0);
+        } else {
+          playSfxWrong();
+          recordActivity(0);
+        }
+        renderBracketGame(container);
+      });
+    }
+
+    container.querySelector('#btn-reset-br').addEventListener('click', () => {
+      if (state.gymStats.bracketSolved) delete state.gymStats.bracketSolved[lv.id];
+      if (state.gymStats.bracketDraft) delete state.gymStats.bracketDraft[lv.id];
+      saveState();
+      renderBracketGame(container);
+    });
+
+    const goLv = (n) => {
+      stopAllAudio();
+      state.gymStats.bracketIndex = ((n % levels.length) + levels.length) % levels.length;
+      saveState();
+      renderBracketGame(container);
+    };
+    container.querySelector('#btn-br-prev').addEventListener('click', () => goLv(curIdx - 1));
+    container.querySelector('#btn-br-next').addEventListener('click', () => goLv(curIdx + 1));
+    container.querySelector('#btn-br-next-main').addEventListener('click', () => goLv(curIdx + 1));
+  }
+
   function renderGym() {
+    clearBuzzerShortcut();
     const data = getMergedGymMock();
     document.querySelectorAll('#gym-subtab-bar .subtab-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.gym === state.activeGymSub);
@@ -2199,7 +2665,11 @@
     const container = document.getElementById('gym-content');
     stopAllAudio();
 
-    if (state.activeGymSub === 'match') {
+    if (state.activeGymSub === 'buzzer') {
+      renderBuzzerGame(container);
+    } else if (state.activeGymSub === 'bracket') {
+      renderBracketGame(container);
+    } else if (state.activeGymSub === 'match') {
       renderMatchArcade(container);
     } else if (state.activeGymSub === 'blitz') {
       renderTrapBlitz(container);
@@ -2667,6 +3137,7 @@
   function switchTab(tabId) {
     stopAllAudio();
     stopAllTimers();
+    clearBuzzerShortcut();
     state.activeTab = tabId;
     saveState();
 

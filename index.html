@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IELTS Decode · 雅思听读破题工坊（要领 · 精讲 · 实战 · 举一反三）</title>
   <meta name="description" content="专注雅思听力6大题型与阅读7大题型的做题要领技巧、互动范例精讲、真题级实战演练与举一反三变式迁移训练网站。" />
-  <link rel="stylesheet" href="styles.css?v=2.0.0" />
+  <link rel="stylesheet" href="styles.css?v=2.1.0" />
 </head>
 <body>
   <div class="app-shell">
@@ -52,7 +52,7 @@
       <button type="button" class="nav-tab nav-tab-listen" data-tab="listening" role="tab" aria-selected="false">
         <span class="nav-num">02</span>
         <span class="nav-label">听力题型工坊</span>
-        <span class="nav-tag">6 类</span>
+        <span class="nav-tag">7 模块</span>
       </button>
       <button type="button" class="nav-tab nav-tab-read" data-tab="reading" role="tab" aria-selected="false">
         <span class="nav-num">03</span>
@@ -117,9 +117,10 @@
               </div>
             </div>
             <div class="hero-actions">
-              <button type="button" class="btn btn-gold" data-jump-arcade="match">🎮 先玩 1 分钟同替连连看</button>
-              <button type="button" class="btn btn-listen" data-jump-tab="listening">🎧 听力 6 大题型 →</button>
-              <button type="button" class="btn btn-read" data-jump-tab="reading">📖 阅读 7 大题型 →</button>
+              <button type="button" class="btn btn-accent" data-jump-arcade="buzzer">🚨 听音拍灯·抓出答案窗口</button>
+              <button type="button" class="btn btn-gold" data-jump-arcade="match">🎮 同替连连看闯关</button>
+              <button type="button" class="btn btn-listen" data-jump-tab="listening">🎧 听力工坊 →</button>
+              <button type="button" class="btn btn-read" data-jump-tab="reading">📖 阅读工坊 →</button>
             </div>
           </div>
 
@@ -150,6 +151,7 @@
             <div class="diagnostic-box">
               <div class="diag-title">🎯 30 秒短板定位：你现在最头疼哪类情况？</div>
               <div class="diag-chips" id="diag-chips">
+                <button type="button" class="diag-chip" data-diag="window">🎯 听力总不知道哪句出答案、划不出范围</button>
                 <button type="button" class="diag-chip" data-diag="distractor">听力总被“先说后改”带跑</button>
                 <button type="button" class="diag-chip" data-diag="map">听力地图题听着就迷路</button>
                 <button type="button" class="diag-chip" data-diag="tfng">阅读 FALSE / NOT GIVEN 傻傻分不清</button>
@@ -311,7 +313,9 @@
         </div>
 
         <div class="subtab-bar" id="gym-subtab-bar">
-          <button type="button" class="subtab-btn active" data-gym="match">🎮 同替连连看（30关）</button>
+          <button type="button" class="subtab-btn active" data-gym="buzzer">🚨 听音拍灯·抓答案窗（12关）</button>
+          <button type="button" class="subtab-btn" data-gym="bracket">🖍️ 划出答案范围·框句营（12关）</button>
+          <button type="button" class="subtab-btn" data-gym="match">🎮 同替连连看（30关）</button>
           <button type="button" class="subtab-btn" data-gym="blitz">⚡ 陷阱闪电排雷（40题）</button>
           <button type="button" class="subtab-btn" data-gym="concepts">📚 概念百科随堂测（24题）</button>
           <button type="button" class="subtab-btn" data-gym="distractor">💣 听力实听拆弹（24段真音）</button>
@@ -386,14 +390,15 @@
   <!-- Toast Notification -->
   <div class="toast hidden" id="app-toast" role="status" aria-live="polite"></div>
 
-  <!-- Data & Application Scripts (v2.0 5x Expansion + Exact Audio Timings) -->
-  <script src="data/listening-data.js?v=2.0.0"></script>
-  <script src="data/listening-expansion.js?v=2.0.0"></script>
-  <script src="data/reading-data.js?v=2.0.0"></script>
-  <script src="data/reading-expansion.js?v=2.0.0"></script>
-  <script src="data/gym-mock-data.js?v=2.0.0"></script>
-  <script src="data/gym-mock-expansion.js?v=2.0.0"></script>
-  <script src="data/audio-timings.js?v=2.0.0"></script>
-  <script src="app.js?v=2.0.0"></script>
+  <!-- Data & Application Scripts (v2.1 Answer-Window Radar + 5x Expansion) -->
+  <script src="data/answer-window-data.js?v=2.1.0"></script>
+  <script src="data/listening-data.js?v=2.1.0"></script>
+  <script src="data/listening-expansion.js?v=2.1.0"></script>
+  <script src="data/reading-data.js?v=2.1.0"></script>
+  <script src="data/reading-expansion.js?v=2.1.0"></script>
+  <script src="data/gym-mock-data.js?v=2.1.0"></script>
+  <script src="data/gym-mock-expansion.js?v=2.1.0"></script>
+  <script src="data/audio-timings.js?v=2.1.0"></script>
+  <script src="app.js?v=2.1.0"></script>
 </body>
 </html>
