@@ -1,0 +1,48 @@
+name: Weekly Auto-Update IELTS Decode Content
+
+on:
+  schedule:
+    # Every Monday at 00:00 UTC = 08:00 Beijing Time (CST)
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "weekly-auto-update"
+  cancel-in-progress: false
+
+jobs:
+  weekly-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python 3.11 & edge-tts
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install edge-tts for multi-accent neural MP3 synthesis
+        run: pip install -q edge-tts
+
+      - name: Publish next weekly IELTS expansion pack & synthesize MP3 audio
+        run: |
+          python3 weekly-automation/run_weekly_update.py --target-dir . --bump-version
+
+      - name: Commit & push weekly upgrade to main (auto-redeploys GitHub Pages)
+        run: |
+          NEW_VER=$(python3 -c 'import json; print(json.load(open("weekly-automation/state.json"))["version"])')
+          THEME=$(python3 -c 'import json; h=json.load(open("weekly-automation/state.json"))["history"]; print(h[0]["theme"] if h else "Weekly Expansion")')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/weekly-drops.js data/audio-timings.js audio/ index.html weekly-automation/state.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(weekly): auto-upgrade ${NEW_VER} - ${THEME}"
+          git push origin main

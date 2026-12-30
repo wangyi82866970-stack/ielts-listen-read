@@ -1,0 +1,28 @@
+{
+  "version": "v2.4.0",
+  "patchNumber": 0,
+  "publishedWeeks": [
+    1
+  ],
+  "lastUpdated": "2026-12-30 13:26",
+  "scheduleNote": "每周一早 08:00 (北京时间) 云端自动上新拓展",
+  "history": [
+    {
+      "week": 1,
+      "theme": "环保再生能源与城市绿色交通",
+      "summary": "新增「环保再生能源与城市绿色交通」全套听读扩容：涵盖英/澳双口音氢能巴士与屋顶光伏实战听力、再生制动热管理20秒扫读，以及5组零碳交通高频同义替换。",
+      "date": "2026-12-30",
+      "updatedAt": "2026-12-30 13:26",
+      "version": "v2.4.0",
+      "stats": {
+        "buzzer": 1,
+        "distractor": 1,
+        "blitz": 2,
+        "tfng": 2,
+        "paraphrases": 5,
+        "scanner": 1,
+        "examiner": 2
+      }
+    }
+  ]
+}

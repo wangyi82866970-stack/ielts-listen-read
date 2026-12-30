@@ -3925,6 +3925,7 @@
     document.getElementById('dash-streak-pill').textContent = `今日互动 ${state.todayActions} 次 · 连签 ${computeStreak()} 天`;
 
     // Render Dashboard Daily WeChat Check-in Strip
+    renderWeeklyBanner();
     const streakDays = computeStreak();
     const todayStr = getTodayStr();
     const signedToday = Boolean(state.checkedInDates && state.checkedInDates[todayStr]);
@@ -4059,6 +4060,124 @@
         : (streak > 0 ? `📅 微信打卡 · 连签${streak}天` : '📅 微信打卡');
       checkinBtn.classList.toggle('is-signed', signed);
     }
+
+    syncDynamicContentCounts();
+  }
+
+  function syncDynamicContentCounts() {
+    const W = window.IELTS_WEEKLY_DROPS;
+    if (W) {
+      const hdrVer = document.getElementById('hdr-site-version');
+      const ftrVer = document.getElementById('ftr-site-version');
+      const ftrUpd = document.getElementById('ftr-site-updated');
+      const ftrWk = document.getElementById('ftr-site-week');
+      const ftrSch = document.getElementById('ftr-site-schedule');
+      const latest = (W.history && W.history[0]) || null;
+      if (hdrVer && W.version) hdrVer.textContent = W.version;
+      if (ftrVer && W.version) ftrVer.textContent = W.version;
+      if (ftrUpd && W.updatedAt) ftrUpd.textContent = `最近更新：${W.updatedAt} (北京时间)`;
+      if (ftrWk && latest) ftrWk.textContent = `第 ${latest.week} 期 · ${latest.theme}`;
+      if (ftrSch && W.scheduleNote) ftrSch.textContent = W.scheduleNote;
+    }
+
+    // Keep all sub-tab counters automatically synced as weekly drops expand the banks
+    const gm = getMergedGymMock();
+    const ap = window.IELTS_ACCURACY_PACING_DATA || {};
+    const ep = window.IELTS_EXAMINER_PLAYBOOK || {};
+    const setSubText = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
+    const matchLevels = Math.floor((gm.paraphraseBank || []).length / 5);
+    setSubText('#gym-subtab-bar [data-gym="buzzer"]', `🚨 听音拍灯·抓答案窗（${(gm.buzzerLevels || []).length}关）`);
+    setSubText('#gym-subtab-bar [data-gym="bracket"]', `🖍️ 划出答案范围·框句营（${(gm.bracketLevels || []).length}关）`);
+    setSubText('#gym-subtab-bar [data-gym="match"]', `🎮 同替连连看（${matchLevels}关）`);
+    setSubText('#gym-subtab-bar [data-gym="blitz"]', `⚡ 陷阱闪电排雷（${(gm.trapBlitzCards || []).length}题）`);
+    setSubText('#gym-subtab-bar [data-gym="concepts"]', `📚 概念百科随堂测（${(gm.conceptMicroQuizzes || []).length}题）`);
+    setSubText('#gym-subtab-bar [data-gym="distractor"]', `💣 听力实听拆弹（${(gm.distractorClips || []).length}段真音）`);
+    setSubText('#gym-subtab-bar [data-gym="tfng"]', `⚖️ T/F/NG & Y/N/NG 沙盒（${(gm.tfngArena || []).length}题）`);
+    setSubText('#gym-subtab-bar [data-gym="paraphrase"]', `🔁 ${(gm.paraphraseBank || []).length}组同替速查（真音）`);
+    setSubText('#mock-subtab-bar [data-mock="read-scanner"]', `🎯 阅读20秒极速扫读（${(ap.readingScanner || []).length}关）`);
+    setSubText('#examiner-subtab-bar [data-examiner="predict"]', `🔮 考前盲猜预判实战（${(ep.preflightPredictors || []).length}关）`);
+    setSubText('#examiner-subtab-bar [data-examiner="roleplay"]', `🎭 今天我当雅思出题考官（${(ep.beTheExaminer || []).length}关）`);
+  }
+
+  function renderWeeklyBanner() {
+    const banner = document.getElementById('weekly-drop-banner');
+    const W = window.IELTS_WEEKLY_DROPS;
+    if (!banner || !W || !W.history || !W.history.length) return;
+    const latest = W.history[0];
+    const st = latest.stats || {};
+    const totalNew = (st.buzzer || 0) + (st.distractor || 0) + (st.blitz || 0) + (st.tfng || 0) + (st.paraphrases || 0) + (st.scanner || 0) + (st.examiner || 0);
+    const gm = getMergedGymMock();
+    const ap = window.IELTS_ACCURACY_PACING_DATA || {};
+
+    banner.classList.remove('hidden');
+    banner.innerHTML = `
+      <div class="weekly-drop-top">
+        <div>
+          <div class="weekly-eyebrow-row">
+            <span class="weekly-live-pill">🚀 每周自动上新 · ${escapeHtml(W.version || 'v2.4.0')}</span>
+            <span class="soft-pill">已自动拓展 ${W.totalPublishedWeeks || 1} / ${W.totalQueueWeeks || 16} 期专题</span>
+            <span class="muted-note">${escapeHtml(W.scheduleNote || '每周一早 08:00 云端自动上新')} · 更新于 ${escapeHtml(W.updatedAt || latest.date || '')}</span>
+          </div>
+          <h3 class="weekly-title">第 ${latest.week} 期专题上新：${escapeHtml(latest.theme)}</h3>
+          <p class="weekly-summary">${escapeHtml(latest.summary)}</p>
+          ${totalNew > 0 ? `
+            <div class="weekly-stat-chips">
+              ${st.buzzer ? `<span class="weekly-chip">🚨 +${st.buzzer} 关听音拍灯(真音)</span>` : ''}
+              ${st.distractor ? `<span class="weekly-chip">💣 +${st.distractor} 段实听拆弹(真音)</span>` : ''}
+              ${st.paraphrases ? `<span class="weekly-chip">🔁 +${st.paraphrases} 组同替(+1关连连看)</span>` : ''}
+              ${st.blitz ? `<span class="weekly-chip">⚡ +${st.blitz} 题闪电排雷</span>` : ''}
+              ${st.tfng ? `<span class="weekly-chip">⚖️ +${st.tfng} 题 T/F/NG</span>` : ''}
+              ${st.scanner ? `<span class="weekly-chip">🎯 +${st.scanner} 关 20s 扫读</span>` : ''}
+              ${st.examiner ? `<span class="weekly-chip">🎭 +${st.examiner} 关考官预判/命题</span>` : ''}
+            </div>
+          ` : ''}
+        </div>
+        <div class="weekly-actions">
+          <button type="button" class="btn btn-accent btn-sm" id="btn-wk-go-buzzer">🚨 玩本周新拍灯</button>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-wk-go-match">🎮 刷本周新连连看</button>
+          <button type="button" class="btn btn-read btn-sm" id="btn-wk-go-scan">🎯 测本周 20s 扫读</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-wk-go-examiner">🎭 考官新预判</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-wk-toggle-log">📜 上新日志 (${W.history.length})</button>
+        </div>
+      </div>
+      <div class="weekly-history-drawer hidden" id="weekly-history-drawer">
+        ${W.history.map(h => `
+          <div class="weekly-history-item">
+            <span class="weekly-hist-ver">${escapeHtml(h.version || '')}</span>
+            <strong>第 ${h.week} 期 · ${escapeHtml(h.theme)}</strong>
+            <span class="muted-note">${escapeHtml(h.updatedAt || h.date || '')}</span>
+            <p style="margin:3px 0 0;font-size:12.6px;color:var(--ink-2);">${escapeHtml(h.summary || '')}</p>
+          </div>
+        `).join('')}
+      </div>
+    `;
+
+    const bind = (id, fn) => { const el = banner.querySelector(id); if (el) el.addEventListener('click', fn); };
+    bind('#btn-wk-go-buzzer', () => {
+      state.gymStats.buzzerIndex = Math.max(0, (gm.buzzerLevels || []).length - 1);
+      state.activeGymSub = 'buzzer';
+      switchTab('gym');
+    });
+    bind('#btn-wk-go-match', () => {
+      const totalLv = Math.max(1, Math.floor((gm.paraphraseBank || []).length / 5));
+      state.gymStats.matchLevel = totalLv - 1;
+      matchBoard.level = -1;
+      state.activeGymSub = 'match';
+      switchTab('gym');
+    });
+    bind('#btn-wk-go-scan', () => {
+      state.proStats.scanIdx = Math.max(0, (ap.readingScanner || []).length - 1);
+      state.activeMockSub = 'read-scanner';
+      switchTab('mock');
+    });
+    bind('#btn-wk-go-examiner', () => {
+      state.activeExaminerSub = 'predict';
+      switchTab('examiner');
+    });
+    bind('#btn-wk-toggle-log', () => {
+      const d = banner.querySelector('#weekly-history-drawer');
+      if (d) d.classList.toggle('hidden');
+    });
   }
 
   /* ==================== TAB 6: EXAMINER PLAYBOOK & PREDICTION LAB ==================== */

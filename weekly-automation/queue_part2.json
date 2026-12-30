@@ -1,0 +1,2600 @@
+[
+  {
+    "week": 9,
+    "theme": "语言演化、双语大脑与濒危语种",
+    "summary": "本周上新「语言演化、双语大脑与濒危语种」专题：新增 Part 4 濒危语种田野录音拍灯关、澳音双语采样拆弹、神经语言学 20 秒扫读、5 组高频同义替换与考官实战命题。",
+    "buzzerLevel": {
+      "id": "bw_w09",
+      "audioId": "bw_w09",
+      "part": "Part 4",
+      "accentLabel": "英音 · UK",
+      "windowType": "路标换段窗",
+      "title": "濒危语种田野档案收集重心",
+      "questionStem": "Early twentieth-century field linguists mostly recorded traditional ________ rather than casual daily speech.",
+      "targetHint": "盯住「早期田野语言学家主要记录的内容」，防范语法词典炮灰！",
+      "openerCue": "Turning now to what early twentieth-century field linguists actually chose to capture",
+      "closerCue": "Moving on to modern smartphone archives",
+      "lines": [
+        {
+          "id": "bw_w09_1",
+          "speaker": "Lecturer",
+          "voice": "en-GB-RyanNeural",
+          "text": "Roughly half of the world's seven thousand spoken languages could vanish within a century as younger generations shift toward dominant national tongues.",
+          "zh": "随着年轻一代转向主流国家语言，全球七千种口头语言中约有一半可能在一个世纪内消失。",
+          "role": "cruise",
+          "tags": [
+            {
+              "phrase": "seven thousand spoken languages",
+              "type": "anchor",
+              "note": "开场背景数据巡航区，尚未进入本题考点"
+            }
+          ]
+        },
+        {
+          "id": "bw_w09_2",
+          "speaker": "Lecturer",
+          "voice": "en-GB-RyanNeural",
+          "text": "Turning now to what early twentieth-century field linguists actually chose to capture, you might expect heavy wax cylinders filled with dry grammar charts.",
+          "zh": "现在转向二十世纪初的田野语言学家实际选择记录的内容，你可能以为厚重的蜡筒里装满了枯燥的语法表。",
+          "role": "opener",
+          "tags": [
+            {
+              "phrase": "Turning now to what early twentieth-century field linguists actually chose to capture",
+              "type": "anchor",
+              "note": "路标换段词精准对齐题干上边界"
+            },
+            {
+              "phrase": "grammar charts",
+              "type": "trap",
+              "note": "you might expect 引出的预期干扰项"
+            }
+          ]
+        },
+        {
+          "id": "bw_w09_3",
+          "speaker": "Lecturer",
+          "voice": "en-GB-RyanNeural",
+          "text": "In practice, however, those pioneers overwhelmingly documented traditional folklore, leaving spontaneous kitchen-table conversations almost entirely absent from university collections.",
+          "zh": "然而在实践中，那些先驱压倒性地记录了传统民间故事，导致日常餐桌闲谈几乎完全缺席大学馆藏。",
+          "role": "answer",
+          "tags": [
+            {
+              "phrase": "overwhelmingly documented",
+              "type": "anchor",
+              "note": "同义替换题干 mostly recorded，答案窗全开"
+            },
+            {
+              "phrase": "folklore",
+              "type": "answer",
+              "note": "黄金答案词：原词搬运 folklore"
+            }
+          ]
+        },
+        {
+          "id": "bw_w09_4",
+          "speaker": "Lecturer",
+          "voice": "en-GB-RyanNeural",
+          "text": "Moving on to modern smartphone archives, community volunteers can now upload recipes, jokes, and market bargaining sessions within minutes.",
+          "zh": "接着来看现代智能手机档案库，社区志愿者如今能在几分钟内上传菜谱、笑话和集市讨价还价的录音。",
+          "role": "closer",
+          "tags": [
+            {
+              "phrase": "Moving on to modern smartphone archives",
+              "type": "anchor",
+              "note": "下边界关窗路标，本题彻底结束"
+            }
+          ]
+        }
+      ],
+      "followUpQ": {
+        "prompt": "刚才的黄金答案窗中，二十世纪初语言学家主要收集保存了什么语料？",
+        "options": [
+          "A. 传统民间故事（folklore）",
+          "B. 枯燥的语法对照表（grammar charts）",
+          "C. 集市讨价还价录音（market bargaining）"
+        ],
+        "answer": "A",
+        "explanation": "grammar charts 是由 you might expect 抛出的预期炮灰；In practice, however 之后用 overwhelmingly documented 锁定真正答案 folklore；market bargaining 属于下一段现代档案内容。"
+      }
+    },
+    "distractorClip": {
+      "id": "d_w09",
+      "audioId": "gym_d_w09",
+      "accentLabel": "澳音 · AU",
+      "trapCategory": "双人观点反转",
+      "scenario": "双语儿童认知实验的测试场地敲定",
+      "lines": [
+        {
+          "id": "dw09_1",
+          "speaker": "Chloe",
+          "voice": "en-AU-NatashaNeural",
+          "text": "For our bilingual toddler study, running the picture-naming tasks inside the university sound booth would eliminate background street noise completely.",
+          "zh": "对于我们的双语幼儿研究，在大学隔音室里做看图命名任务可以彻底消除街头背景噪音。",
+          "tags": [
+            {
+              "phrase": "university sound booth",
+              "type": "trap",
+              "note": "一方先提出的实验室理想方案，注意看搭档是否否决"
+            }
+          ]
+        },
+        {
+          "id": "dw09_2",
+          "speaker": "Liam",
+          "voice": "en-AU-WilliamNeural",
+          "text": "True, though three-year-olds often freeze up in unfamiliar labs. Dr. Patel suggested recording them at their local nursery during storytime instead, and I think we'll get far more natural responses there.",
+          "zh": "确实，但三岁孩子在陌生实验室里经常紧张发僵。帕特尔博士建议改在他们当地托儿所讲故事时段录音，我觉得那样能收集到自然得多的反应。",
+          "tags": [
+            {
+              "phrase": "True, though",
+              "type": "anchor",
+              "note": "Part 3 典型先肯定后转折否决信号"
+            },
+            {
+              "phrase": "local nursery",
+              "type": "answer",
+              "note": "结合导师建议确定的最终录制地点"
+            }
+          ]
+        }
+      ],
+      "question": "Why does Liam prefer conducting the bilingual toddler sessions at a local nursery?",
+      "options": [
+        "A. The university sound booth has too much street noise.",
+        "B. Young children tend to behave more naturally in familiar surroundings.",
+        "C. Dr. Patel is unavailable to supervise campus lab bookings."
+      ],
+      "answer": "B",
+      "paraphrasePair": [
+        "freeze up in unfamiliar labs ... far more natural responses there",
+        "behave more naturally in familiar surroundings"
+      ],
+      "trapExplanation": "A 颠倒了事实（隔音室本来就能隔绝噪音）；C 无中生有（导师只是给出了场地建议）；B 精准转述了孩子在陌生实验室会紧张、在熟悉托儿所反应更自然的逻辑。"
+    },
+    "trapBlitzCards": [
+      {
+        "id": "tb_w09_1",
+        "skill": "听力 · 比例与年代双干扰",
+        "source": "音频原话：\"In 1995, around 42 percent of island households spoke the heritage dialect daily; by our latest census, that figure has dropped to barely 18 percent.\"",
+        "claim": "题干问最新人口普查中每日使用传统方言的家庭比例 → 拟填：42%",
+        "isTrap": true,
+        "trapLabel": "💣 过去旧数据抢跑陷阱",
+        "plainExplain": "42% 是 1995 年的历史旧值，题干锁定 latest census（最新普查），真正答案是句尾的 18%！"
+      },
+      {
+        "id": "tb_w09_2",
+        "skill": "阅读 · 绝对化限定词陷阱",
+        "source": "原文：\"Lifelong bilingualism has been associated with a delayed onset of certain dementia symptoms, though researchers stress it does not prevent the underlying physical pathology.\"",
+        "claim": "题干：\"Speaking two languages throughout life prevents the physical brain changes linked to dementia.\" → 判为 FALSE",
+        "isTrap": false,
+        "trapLabel": "✅ 精准识破「推迟症状」与「阻止病变」偷换！",
+        "plainExplain": "原文明确写出 does not prevent the underlying physical pathology，与题干 prevents 构成正面反义冲突，果断判 FALSE 满分！"
+      }
+    ],
+    "tfngItems": [
+      {
+        "id": "a_w09_1",
+        "topic": "程度与持续性反杀（FALSE）",
+        "passage": "While bilingual toddlers sometimes show a slightly smaller vocabulary in each individual language at age two, their combined conceptual vocabulary matches monolingual peers and any single-language gap typically vanishes by early primary school.",
+        "statement": "Bilingual children permanently maintain a smaller single-language vocabulary than monolingual children throughout their schooling.",
+        "answer": "FALSE",
+        "trapType": "暂时现象偷换为永久差距（vanishes vs permanently maintain）",
+        "keyDiff": "原文说单语词汇差距通常在小学低年级就消失了（typically vanishes），题干却改成整个学龄期永久存在（permanently maintain）。",
+        "explanation": "permanently maintain throughout their schooling 与 typically vanishes by early primary school 直接矛盾，选 FALSE。"
+      },
+      {
+        "id": "a_w09_2",
+        "topic": "未提及跨对象比较（NOT GIVEN）",
+        "passage": "Both Classical Latin and Sanskrit survived long after they ceased to be everyday spoken languages because scholars, priests, and administrators preserved them in formal written texts.",
+        "statement": "Sanskrit remained in everyday spoken use for a longer period than Classical Latin.",
+        "answer": "NOT GIVEN",
+        "trapType": "并列共性硬造比较级（Both A and B → A longer than B）",
+        "keyDiff": "原文只说明拉丁语和梵语都因书面文献得以留存，从未比较哪一种口语消亡得更晚。",
+        "explanation": "剑雅高频 NG 模型：原文把两个对象并列陈述共同原因，题干强行加出时间长短比较（for a longer period than），原文查无依据，选 NOT GIVEN。"
+      }
+    ],
+    "paraphrasePairs": [
+      {
+        "id": "pw09_1",
+        "category": "趋势与变化",
+        "skill": "听&读",
+        "original": "language attrition",
+        "paraphrase": "gradual loss of native fluency",
+        "contextEn": "Migrants with few local peers often experience subtle language attrition over decades.",
+        "contextZh": "缺少同乡交流环境的移民在数十年间往往会出现细微的母语磨蚀。",
+        "note": "attrition = 逐步消耗/衰退（常考语言或人员流失）"
+      },
+      {
+        "id": "pw09_2",
+        "category": "因果与机制",
+        "skill": "阅读",
+        "original": "executive control",
+        "paraphrase": "mental management of competing tasks",
+        "contextEn": "Constantly suppressing one vocabulary strengthens the brain's executive control network.",
+        "contextZh": "持续抑制另一套词汇系统会强化大脑的执行控制网络。",
+        "note": "认知语言学高频核心词：注意力与切换调控"
+      },
+      {
+        "id": "pw09_3",
+        "category": "观点与态度",
+        "skill": "听&读",
+        "original": "linguistic purism",
+        "paraphrase": "resistance to borrowed foreign terms",
+        "contextEn": "Strict linguistic purism rarely succeeds in stopping teenagers from adopting slang.",
+        "contextZh": "严苛的语言纯洁主义很少能阻止青少年吸收外来俚语。",
+        "note": "purism = 排斥外来词、坚持传统规范的态度"
+      },
+      {
+        "id": "pw09_4",
+        "category": "学术与环保",
+        "skill": "阅读",
+        "original": "revitalisation initiative",
+        "paraphrase": "programme to revive an endangered tongue",
+        "contextEn": "Maori immersion preschools became a global model for every revitalisation initiative.",
+        "contextZh": "毛利语沉浸式幼儿园成为全球濒危语种复兴项目的典范。",
+        "note": "revitalise / revive = 重焕生机、复兴"
+      },
+      {
+        "id": "pw09_5",
+        "category": "数量与范围",
+        "skill": "听力",
+        "original": "a handful of fluent elders",
+        "paraphrase": "very few remaining proficient speakers",
+        "contextEn": "Only a handful of fluent elders still remember the mountain valley's ceremonial chants.",
+        "contextZh": "如今只剩寥寥数位流利的长者还记得这座山谷的仪式吟唱。",
+        "note": "a handful of = 极少数（听力数量同替高频）"
+      }
+    ],
+    "readingScanner": {
+      "id": "rs_w09",
+      "topic": "神经语言学 · Neurolinguistics",
+      "difficulty": "进阶 7.0",
+      "targetSec": 14,
+      "title": "How the Bilingual Brain Prevents Constant Word Collisions",
+      "questionStem": "Which sentence explains the specific neural mechanism that stops bilinguals from uttering words in the wrong language?",
+      "scanAnchors": [
+        "neural mechanism（大脑区域或抑制机制）",
+        "wrong language / unintended",
+        "stops / suppresses / filters"
+      ],
+      "sentences": [
+        {
+          "id": "rs_w09_s1",
+          "text": "Early twentieth-century psychologists often pictured a bilingual mind as two sealed filing cabinets that stayed neatly separate."
+        },
+        {
+          "id": "rs_w09_s2",
+          "text": "Modern eye-tracking and brain-imaging experiments have overturned that metaphor, proving that both languages remain simultaneously active even during a monolingual chat."
+        },
+        {
+          "id": "rs_w09_s3",
+          "text": "When a Spanish-English speaker spots a picture of a candle, lexical candidates from both vocabularies fire within milliseconds."
+        },
+        {
+          "id": "rs_w09_s4",
+          "text": "To keep the unintended language from slipping out, the dorsolateral prefrontal cortex continuously sends inhibitory signals that dampen competing words before speech muscles activate."
+        },
+        {
+          "id": "rs_w09_s5",
+          "text": "Interestingly, switching back into a speaker's dominant mother tongue actually requires slightly more neural effort than shifting into a weaker second language."
+        },
+        {
+          "id": "rs_w09_s6",
+          "text": "This asymmetric switching cost occurs because the stronger language had to be suppressed more forcefully in the preceding moment."
+        }
+      ],
+      "targetSentenceId": "rs_w09_s4",
+      "eyeScanPath": "跳过前 3 句历史隐喻与蜡烛例子，眼睛 3 秒向下扫出脑区专有名词 dorsolateral prefrontal cortex 与核心动词 inhibitory signals / dampen，瞬间命中第 4 句！",
+      "paraphraseBridge": [
+        "stops bilinguals from uttering words in the wrong language",
+        "keep the unintended language from slipping out ... sends inhibitory signals"
+      ],
+      "verifyQ": {
+        "prompt": "精准度二级核验：根据第 4 句，双语者不会脱口而出错误语言的关键脑神经动作是什么？",
+        "options": [
+          "A. 在开口前完全关闭第二语言的记忆储存区域",
+          "B. 背外侧前额叶皮层持续发出抑制信号，在发音肌肉启动前压低竞争词汇的活跃度",
+          "C. 先用母语默念整句话再在脑中逐字翻译成目标语"
+        ],
+        "answer": "B",
+        "explanation": "第 4 句清楚写出 dorsolateral prefrontal cortex continuously sends inhibitory signals that dampen competing words before speech muscles activate，说明两套词库始终激活，靠抑制信号筛选而非关闭词库。"
+      }
+    },
+    "preflightPredictor": {
+      "id": "pp_w09",
+      "skill": "听力预判",
+      "questionType": "L1 填空",
+      "stemOnly": "Community language app now includes interactive ______ recorded by local teenagers. (ONE WORD ONLY)",
+      "predictPrompt": "还没听录音！看清题干语法结构 `includes interactive ______ recorded by local teenagers`，考前 3 秒你能锁死哪项精准预判？",
+      "options": [
+        "A. 空格前有形容词 interactive，因此应填一个副词修饰 recorded。",
+        "B. 空格前无冠词 a/an，答案几乎必定是可被录制（recorded）的复数名词或不可数名词（如 dialogues / stories / podcasts），且需警惕音频先提「长者录制的内容」再切到 local teenagers！",
+        "C. 空格一定填一个具体人名或青少年的年龄数字。"
+      ],
+      "correctIndex": 1,
+      "actualExcerpt": "\"Our first release featured formal proverbs read aloud by village elders, but the latest update adds interactive dialogues recorded by local teenagers using their own phones.\"",
+      "actualAnswer": "dialogues",
+      "whyPredictionWins": "预判「无冠词 = 复数/不可数音频内容名词」+「警惕 elders 炮灰干扰」，听到 proverbs read by elders 立刻无视，紧盯 local teenagers 稳拿复数 dialogues！"
+    },
+    "beTheExaminer": {
+      "id": "be_w09",
+      "skill": "担任阅读考官",
+      "mission": "命题任务：根据下面这段关于加那利群岛口哨语（Silbo Gomero）的原文，编写 1 道最符合剑桥标准的「NOT GIVEN 判断题题干」（不能与原文矛盾，也不能被原文证实，必须精准卡在信息盲区）",
+      "sourceText": "\"Developed on the mountainous island of La Gomera to carry messages across deep ravines up to three kilometres wide, the whistled language Silbo Gomero became a compulsory school subject in 1999 to prevent its extinction.\"",
+      "options": [
+        "A. \"Silbo Gomero was made an optional after-school club in La Gomera in 1999.\" (Intended: NOT GIVEN)",
+        "B. \"Silbo Gomero enabled islanders to communicate over distances of several kilometres across steep valleys.\" (Intended: NOT GIVEN)",
+        "C. \"Most students on La Gomera initially disliked being required to learn Silbo Gomero at school.\" (Intended: NOT GIVEN)"
+      ],
+      "correctIndex": 2,
+      "examinerNote": "考官评审点评：C 完美达标！原文仅交代 1999 年将其列为必修课（compulsory school subject），完全未提及学生主观喜好，属于教科书级态度盲区 NOT GIVEN。A 属于严重错判：optional 与原文 compulsory 直接矛盾，实为 FALSE；B 则是原文 carry messages across deep ravines up to three kilometres wide 的精准同义改写，实为 TRUE。"
+    }
+  },
+  {
+    "week": 10,
+    "theme": "航空航天、商业卫星与太空垃圾",
+    "summary": "本周上新「航空航天、商业卫星与太空垃圾」专题：新增 Part 3 立方星轨道方案反转拍灯、英音发射窗口预算拆弹、低轨阻力清障 20 秒扫读、5 组航天同替与考官实战命题。",
+    "buzzerLevel": {
+      "id": "bw_w10",
+      "audioId": "bw_w10",
+      "part": "Part 3",
+      "accentLabel": "美音 · US",
+      "windowType": "二号反转窗",
+      "title": "立方星轨道案例研究选定",
+      "questionStem": "For their orbital debris report, the students finally agree to focus on satellites operating at ________ kilometres.",
+      "targetHint": "听清两人讨论不同轨道高度时谁推翻了初始提案，抓最终一致同意的数字！",
+      "openerCue": "Actually, if we look at the five-year de-orbit rule",
+      "closerCue": "Before we wrap up, have you checked the citation format",
+      "lines": [
+        {
+          "id": "bw_w10_1",
+          "speaker": "Maya",
+          "voice": "en-US-JennyNeural",
+          "text": "I finally finished downloading the European Space Agency catalogue for our orbital sustainability seminar, and the collision charts look remarkably clear.",
+          "zh": "我终于把欧空局的数据目录下载好了，用来做我们的轨道可持续性研讨报告，里面的碰撞图表非常清晰。",
+          "role": "cruise",
+          "tags": [
+            {
+              "phrase": "European Space Agency catalogue",
+              "type": "anchor",
+              "note": "开场闲聊进度，巡航跟听即可"
+            }
+          ]
+        },
+        {
+          "id": "bw_w10_2",
+          "speaker": "Ethan",
+          "voice": "en-US-GuyNeural",
+          "text": "Awesome! For our main case study, I drafted an outline covering weather satellites cruising at twelve hundred kilometres because debris stays up there for centuries.",
+          "zh": "太棒了！关于核心案例研究，我草拟了个提纲去分析在 1200 公里轨道运行的气象卫星，因为那里的碎片会停留好几个世纪。",
+          "role": "bait",
+          "tags": [
+            {
+              "phrase": "twelve hundred kilometres",
+              "type": "trap",
+              "note": "一号提案炮灰数字，注意搭档接下来的修正"
+            }
+          ]
+        },
+        {
+          "id": "bw_w10_3",
+          "speaker": "Maya",
+          "voice": "en-US-JennyNeural",
+          "text": "Actually, if we look at the five-year de-orbit rule, focusing on commercial constellations at five hundred kilometres makes a far tighter comparison—shall we switch?",
+          "zh": "其实如果看五年离轨新规的话，聚焦在 500 公里运行的商业星座对比会紧凑得多——我们换这个吧？",
+          "role": "answer",
+          "tags": [
+            {
+              "phrase": "Actually, if we look at the five-year de-orbit rule",
+              "type": "anchor",
+              "note": "二号反转窗开启，直接推翻 1200 公里提案"
+            },
+            {
+              "phrase": "five hundred kilometres",
+              "type": "answer",
+              "note": "黄金答案数字：500"
+            }
+          ]
+        },
+        {
+          "id": "bw_w10_4",
+          "speaker": "Ethan",
+          "voice": "en-US-GuyNeural",
+          "text": "Good call, five hundred it is. Before we wrap up, have you checked the citation format Professor Grant requested for technical annexes?",
+          "zh": "好主意，就定 500 公里。收尾之前，你查过格兰特教授要求的技术附录引用格式了吗？",
+          "role": "closer",
+          "tags": [
+            {
+              "phrase": "five hundred it is",
+              "type": "anchor",
+              "note": "搭档明确拍板确认 500"
+            },
+            {
+              "phrase": "Before we wrap up, have you checked the citation format",
+              "type": "anchor",
+              "note": "下边界关窗：切去引用格式新话题"
+            }
+          ]
+        }
+      ],
+      "followUpQ": {
+        "prompt": "两位学生最终一致同意在报告中聚焦哪个轨道高度的卫星？",
+        "options": [
+          "A. 1200 公里气象卫星",
+          "B. 500 公里商业卫星星座",
+          "C. 50 公里高空气球"
+        ],
+        "answer": "B",
+        "explanation": "Ethan 先抛出的 1200 公里是草稿炮灰，Maya 用 Actually 引出 500 公里商业星座并获 Ethan 一句 Good call, five hundred it is 确认。"
+      }
+    },
+    "distractorClip": {
+      "id": "d_w10",
+      "audioId": "gym_d_w10",
+      "accentLabel": "英音 · UK",
+      "trapCategory": "预算与时间反转",
+      "scenario": "高校微卫星共享搭载费用与发射期核对",
+      "lines": [
+        {
+          "id": "dw10_1",
+          "speaker": "Coordinator",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Our university rideshare slot was initially priced at £34,000 for an October liftoff, but because the launch broker offered an educational grant and shifted the flight to December, our department only has to pay £26,000.",
+          "zh": "我们学校的拼车搭载位原本十月发射报价 34,000 英镑，但因为发射代理商提供了教育资助并将发射推迟到十二月，我们系最终只需支付 26,000 英镑。",
+          "tags": [
+            {
+              "phrase": "£34,000",
+              "type": "trap",
+              "note": "补贴前的原始报价干扰项"
+            },
+            {
+              "phrase": "October",
+              "type": "trap",
+              "note": "原定发射月份已改期"
+            },
+            {
+              "phrase": "December",
+              "type": "answer",
+              "note": "最终发射月份"
+            },
+            {
+              "phrase": "£26,000",
+              "type": "answer",
+              "note": "扣除资助后系里实际支付金额"
+            }
+          ]
+        }
+      ],
+      "question": "When is the university microsatellite now scheduled to launch, and how much will the department pay?",
+      "options": [
+        "A. October, £26,000",
+        "B. December, £34,000",
+        "C. December, £26,000"
+      ],
+      "answer": "C",
+      "paraphrasePair": [
+        "shifted the flight to December ... only has to pay £26,000",
+        "now scheduled to launch ... department pay"
+      ],
+      "trapExplanation": "典型双变量联动更新：时间由 October 推迟至 December，费用因教育资助从 £34,000 降至 £26,000，A/B 各混入一个旧值，选 C！"
+    },
+    "trapBlitzCards": [
+      {
+        "id": "tb_w10_1",
+        "skill": "听力 · 尺寸与数量偷换",
+        "source": "音频原话：\"Ground radar routinely tracks roughly 36,000 debris objects wider than ten centimetres, whereas fragments smaller than a marble number in the millions and remain largely invisible.\"",
+        "claim": "题干：Radar currently monitors approximately ______ pieces of space junk larger than 10 cm. → 拟填：millions",
+        "isTrap": true,
+        "trapLabel": "💣 群体错位陷阱（把微小碎片数量安到雷达追踪项）",
+        "plainExplain": "millions 指的是 radar 看不见的弹珠级微小碎片；题干明确限定 radar monitors + larger than 10 cm，应填 36,000！"
+      },
+      {
+        "id": "tb_w10_2",
+        "skill": "阅读 · 因果方向反转",
+        "source": "原文：\"Intense solar storms heat Earth's upper atmosphere, causing it to expand outward and increase aerodynamic drag on low-altitude satellites.\"",
+        "claim": "题干：\"Increased drag from low-altitude satellites heats the upper atmosphere during solar storms.\" → 判为 FALSE",
+        "isTrap": false,
+        "trapLabel": "✅ 精准抓获因果倒置！",
+        "plainExplain": "原文因果链是：太阳风暴加热高层大气 → 大气膨胀 → 增加卫星阻力；题干把卫星阻力倒写成加热大气的原因，直接判 FALSE！"
+      }
+    ],
+    "tfngItems": [
+      {
+        "id": "a_w10_1",
+        "topic": "学术同义转化（TRUE）",
+        "passage": "Proposed ground-based laser stations would not vaporise derelict rocket stages; instead, brief optical pulses would nudge each fragment slightly off course so it re-enters and burns up in the atmosphere.",
+        "statement": "The suggested laser facilities are designed to push defunct rocket debris into a lower trajectory rather than destroy it outright in orbit.",
+        "answer": "TRUE",
+        "trapType": "否定对比双同替（not vaporise = rather than destroy outright；nudge = push）",
+        "keyDiff": "derelict rocket stages = defunct rocket debris；nudge slightly off course so it re-enters = push into a lower trajectory。",
+        "explanation": "原句“不气化、而是轻推使其再入大气层烧毁”与题干“推入更低轨道而非在轨直接摧毁”语义完全一致，选 TRUE。"
+      },
+      {
+        "id": "a_w10_2",
+        "topic": "经济成本直接打脸（FALSE）",
+        "passage": "Although refurbishing a landed first-stage booster requires specialised inspections, commercial operators have demonstrated that reusing rockets substantially undercuts the per-kilogram launch cost of expendable vehicles.",
+        "statement": "Inspection expenses make reusable first-stage boosters more costly per kilogram than single-use rockets.",
+        "answer": "FALSE",
+        "trapType": "让步从句混淆主句结论（Although inspection... yet undercuts）",
+        "keyDiff": "undercuts the per-kilogram launch cost 意为“大幅低于”，与题干 more costly 直接相反。",
+        "explanation": "尽管检修需要专业流程，但主句明写重复使用每公斤发射成本远低于一次性火箭（expendable vehicles），与题干完全相反，选 FALSE。"
+      }
+    ],
+    "paraphrasePairs": [
+      {
+        "id": "pw10_1",
+        "category": "因果与机制",
+        "skill": "阅读",
+        "original": "cascading collisions",
+        "paraphrase": "chain reaction of successive impacts",
+        "contextEn": "Scientists warn that dense orbital shells could trigger cascading collisions known as Kessler syndrome.",
+        "contextZh": "科学家警告，密集轨道层可能触发被称为凯斯勒综合症的连锁碰撞。",
+        "note": "cascade = 级联/瀑布般连续触发"
+      },
+      {
+        "id": "pw10_2",
+        "category": "趋势与变化",
+        "skill": "听&读",
+        "original": "plummeting launch costs",
+        "paraphrase": "sharply falling prices to reach orbit",
+        "contextEn": "Plummeting launch costs enabled university labs to deploy shoebox-sized satellites.",
+        "contextZh": "急剧下降的发射成本让高校实验室也能部署鞋盒大小的卫星。",
+        "note": "plummet / plunge = 骤降（剑雅图表与阅读高频词）"
+      },
+      {
+        "id": "pw10_3",
+        "category": "学术与环保",
+        "skill": "阅读",
+        "original": "decommissioned spacecraft",
+        "paraphrase": "retired satellites no longer in service",
+        "contextEn": "International guidelines urge operators to move decommissioned spacecraft into graveyard orbits.",
+        "contextZh": "国际指南敦促运营商将退役航天器移入坟墓轨道。",
+        "note": "decommission = 使退役/停用（也常考核电站与船舶）"
+      },
+      {
+        "id": "pw10_4",
+        "category": "数量与范围",
+        "skill": "听&读",
+        "original": "congested low-Earth orbit",
+        "paraphrase": "overcrowded zone close to the planet",
+        "contextEn": "Mega-constellations have turned low-Earth orbit into an increasingly congested corridor.",
+        "contextZh": "巨型星座使近地轨道变成一条愈发拥挤的走廊。",
+        "note": "congested = 拥堵密集的（交通与航天通用）"
+      },
+      {
+        "id": "pw10_5",
+        "category": "听力高频场景",
+        "skill": "听力",
+        "original": "postponed due to crosswinds",
+        "paraphrase": "delayed because of strong sideways gusts",
+        "contextEn": "Yesterday's rocket launch was postponed due to crosswinds high above the coastal pad.",
+        "contextZh": "昨天的火箭发射因海岸发射台上空侧风过强而推迟。",
+        "note": "postpone / put off / reschedule = 推迟改期"
+      }
+    ],
+    "readingScanner": {
+      "id": "rs_w10",
+      "topic": "航天工程 · Aerospace Engineering",
+      "difficulty": "高难 8.0",
+      "targetSec": 15,
+      "title": "Why Solar Activity Acts as an Unexpected Orbital Broom",
+      "questionStem": "Which sentence explains why dead satellites in lower orbits disappear more rapidly during peaks in the sun's eleven-year cycle?",
+      "scanAnchors": [
+        "eleven-year cycle / solar maximum",
+        "disappear more rapidly / shorter lifetime",
+        "dead satellites / derelict"
+      ],
+      "sentences": [
+        {
+          "id": "rs_w10_s1",
+          "text": "Space above 100 kilometres is commonly described as a vacuum, yet faint wisps of oxygen and nitrogen atoms extend hundreds of kilometres further out."
+        },
+        {
+          "id": "rs_w10_s2",
+          "text": "Every spacecraft circling below 600 kilometres continually collides with these sparse gas molecules, losing a tiny fraction of its forward speed on each lap."
+        },
+        {
+          "id": "rs_w10_s3",
+          "text": "Operational satellites compensate for this gradual braking by firing compact electric thrusters every few weeks to climb back to their assigned altitude."
+        },
+        {
+          "id": "rs_w10_s4",
+          "text": "Astronomers have tracked a regular eleven-year rhythm in solar flares and ultraviolet radiation since the nineteenth century."
+        },
+        {
+          "id": "rs_w10_s5",
+          "text": "During solar maximum—the peak of that eleven-year cycle—extra ultraviolet energy puffs the thermosphere outward, thickening the residual air so derelict satellites below 500 kilometres spiral down and incinerate years ahead of schedule."
+        },
+        {
+          "id": "rs_w10_s6",
+          "text": "Unfortunately, fragments stranded above 1,000 kilometres experience virtually zero atmospheric thickening and therefore remain hazardous for centuries."
+        }
+      ],
+      "targetSentenceId": "rs_w10_s5",
+      "eyeScanPath": "扫出数字锚点 eleven-year（第 4 句只讲观测历史，别停！），继续下移 1 行撞见第 5 句 During solar maximum—the peak of that eleven-year cycle—与 derelict satellites ... spiral down and incinerate，瞬间锁死！",
+      "paraphraseBridge": [
+        "dead satellites in lower orbits disappear more rapidly",
+        "derelict satellites below 500 kilometres spiral down and incinerate years ahead of schedule"
+      ],
+      "verifyQ": {
+        "prompt": "精准度二级核验：根据第 5 句，太阳极大期为何能加速低轨失效卫星的清除？",
+        "options": [
+          "A. 太阳耀斑直接用高温熔化了卫星的金属外壳",
+          "B. 增强的紫外辐射使热层向外膨胀、残余空气变稠密，从而加大阻力使卫星提前坠落烧毁",
+          "C. 地球磁场反转将低轨碎片全部甩向深空"
+        ],
+        "answer": "B",
+        "explanation": "第 5 句明确写出 extra ultraviolet energy puffs the thermosphere outward, thickening the residual air so derelict satellites ... spiral down and incinerate。"
+      }
+    },
+    "preflightPredictor": {
+      "id": "pp_w10",
+      "skill": "阅读预判",
+      "questionType": "R4 摘要",
+      "stemOnly": "To keep track of dark debris fragments, engineers have begun testing optical telescopes fitted with sensitive ______ that detect faint flashes of reflected sunlight. (ONE WORD ONLY)",
+      "predictPrompt": "还没看文章！先拆摘要空前后的语法结构 `fitted with sensitive ______ that detect...`，你应该去原文里专抓什么词？",
+      "options": [
+        "A. 抓一个复数名词（因定语从句动词 detect 是复数原形且空前无冠词），语义上属于安装在望远镜上用来感光探测的硬件元件（如 sensors / cameras / detectors）。",
+        "B. 抓一个单数抽象名词（如 visibility），因为前面有形容词 sensitive。",
+        "C. 抓一个表示太阳光颜色的形容词，修饰后面的 that 从句。"
+      ],
+      "correctIndex": 0,
+      "actualExcerpt": "\"Alongside traditional radar dishes, mountain observatories now equip wide-field optical telescopes with ultra-sensitive sensors capable of catching brief glints of sunlight off tumbling bolts.\"",
+      "actualAnswer": "sensors",
+      "whyPredictionWins": "主谓一致（detect 无 -s）+ 无冠词直接锁定「复数硬件名词」，扫读时目光直接过滤动词与抽象词，一秒精准擒获 sensors！"
+    },
+    "beTheExaminer": {
+      "id": "be_w10",
+      "skill": "担任听力考官",
+      "mission": "命题任务：为下面这道 Part 3 选题撰写一段最地道的「礼貌否决并达成共识」对话脚本（目标答案：选 B——用拖曳帆而非机械臂清理小卫星）。",
+      "sourceText": "Question: Which end-of-life disposal device do the two engineering students choose for their CubeSat design? A. robotic gripper  B. deployable drag sail  C. liquid fuel thruster",
+      "options": [
+        "A. Student 1: \"Should we pick the drag sail?\" Student 2: \"Yes, the drag sail is best. Forget the robotic gripper and liquid fuel thruster.\"",
+        "B. Student 1: \"A miniature liquid thruster would let us steer down precisely, wouldn't it?\" Student 2: \"In theory, yes, though storing pressurised fuel inside a ten-centimetre cube adds huge safety paperwork. A folded thin-film drag sail weighs almost nothing and needs zero propellant.\" Student 1: \"Good point—let's build the sail into our spec.\"",
+        "C. Student 1: \"I love the folded drag sail idea, and a liquid thruster sounds equally practical, so we could include either one in our final slide.\""
+      ],
+      "correctIndex": 1,
+      "examinerNote": "考官评审点评：B 是典范级剑桥 Part 3 脚本——先由一方抛出看似专业的干扰项（liquid thruster），另一方先礼貌认可（In theory, yes）再以具体工程约束否决，提出零燃料且轻量的同义替代方案（thin-film drag sail）并获第一人拍板确认！A 过于直白生硬、零思考陷阱；C 未做出唯一抉择，会导致多解废题。"
+    }
+  },
+  {
+    "week": 11,
+    "theme": "公共卫生、微生物组与疫苗史",
+    "summary": "本周上新「公共卫生、微生物组与疫苗史」专题：新增 Part 4 十九世纪疫苗运输拍灯关、美音菌群临床筛选拆弹、霍乱供水史 20 秒扫读、5 组医卫同替与考官实战命题。",
+    "buzzerLevel": {
+      "id": "bw_w11",
+      "audioId": "bw_w11",
+      "part": "Part 4",
+      "accentLabel": "澳音 · AU",
+      "windowType": "夹心范围窗",
+      "title": "十九世纪跨洋疫苗保活方式",
+      "questionStem": "Before refrigeration existed, nineteenth-century ships kept smallpox lymph active on long voyages by using sealed glass ________.",
+      "targetHint": "用上边界 Before refrigeration 与下边界 Later in the century 夹紧中间的玻璃容器名词！",
+      "openerCue": "Long before electric refrigeration reached merchant vessels",
+      "closerCue": "Later in the century, glycerol preservatives transformed storage",
+      "lines": [
+        {
+          "id": "bw_w11_1",
+          "speaker": "Lecturer",
+          "voice": "en-AU-NatashaNeural",
+          "text": "When Edward Jenner published his cowpox findings in 1798, physicians immediately wondered how fragile biological material could survive tropical ocean crossings.",
+          "zh": "1798 年爱德华·琴纳发表牛痘研究后，医生们立刻思考脆弱的生物样本要如何熬过热带远洋航行。",
+          "role": "cruise",
+          "tags": [
+            {
+              "phrase": "Edward Jenner published his cowpox findings in 1798",
+              "type": "anchor",
+              "note": "开场历史背景，保持巡航状态"
+            }
+          ]
+        },
+        {
+          "id": "bw_w11_2",
+          "speaker": "Lecturer",
+          "voice": "en-AU-NatashaNeural",
+          "text": "Long before electric refrigeration reached merchant vessels, doctors first tried soaking linen threads in vaccine fluid, yet humid sea air ruined most samples within days.",
+          "zh": "早在电力冷藏登上商船之前，医生们最初尝试用亚麻线浸泡疫苗液体，但潮湿海风几天内就毁掉了大部分样本。",
+          "role": "bait",
+          "tags": [
+            {
+              "phrase": "Long before electric refrigeration reached merchant vessels",
+              "type": "anchor",
+              "note": "上边界开窗词精准落地"
+            },
+            {
+              "phrase": "linen threads",
+              "type": "trap",
+              "note": "失败的早期方案，且不符合题干 glass 限定"
+            }
+          ]
+        },
+        {
+          "id": "bw_w11_3",
+          "speaker": "Lecturer",
+          "voice": "en-AU-NatashaNeural",
+          "text": "A far more dependable method involved trapping tiny droplets inside flame-sealed glass tubes, which protected the live lymph from heat and moisture during six-week voyages.",
+          "zh": "一种可靠得多的方法是将微小液滴封入火焰熔封的玻璃管内，在长达六周的航程中保护活性淋巴液免受高温和潮气侵蚀。",
+          "role": "answer",
+          "tags": [
+            {
+              "phrase": "flame-sealed glass",
+              "type": "anchor",
+              "note": "紧扣题干 sealed glass，下一词必出答案"
+            },
+            {
+              "phrase": "tubes",
+              "type": "answer",
+              "note": "黄金答案词：复数 tubes"
+            }
+          ]
+        },
+        {
+          "id": "bw_w11_4",
+          "speaker": "Lecturer",
+          "voice": "en-AU-NatashaNeural",
+          "text": "Later in the century, glycerol preservatives transformed storage once again, allowing national laboratories to manufacture standardised batches for rural clinics.",
+          "zh": "到了那个世纪晚些时候，甘油防腐剂再次彻底改变了储存方式，使国家实验室得以向乡村诊所生产标准化批次疫苗。",
+          "role": "closer",
+          "tags": [
+            {
+              "phrase": "Later in the century, glycerol preservatives transformed storage",
+              "type": "anchor",
+              "note": "下边界时间推进路标，本题立刻关窗"
+            }
+          ]
+        }
+      ],
+      "followUpQ": {
+        "prompt": "在电力冷藏出现之前，远洋商船最终靠哪种更可靠的玻璃容器保持疫苗活性？",
+        "options": [
+          "A. 浸泡过的亚麻线（linen threads）",
+          "B. 火焰熔封的玻璃管（glass tubes）",
+          "C. 甘油防腐罐（glycerol jars）"
+        ],
+        "answer": "B",
+        "explanation": "linen threads 很快在海风中失效，glycerol 属于世纪末的新技术；只有第 3 句的 flame-sealed glass tubes 严丝合缝命中题干。"
+      }
+    },
+    "distractorClip": {
+      "id": "d_w11",
+      "audioId": "gym_d_w11",
+      "accentLabel": "美音 · US",
+      "trapCategory": "人群归属错位",
+      "scenario": "高校肠道菌群饮食试验志愿者招募要求",
+      "lines": [
+        {
+          "id": "dw11_1",
+          "speaker": "Researcher",
+          "voice": "en-US-GuyNeural",
+          "text": "We welcome adults aged twenty to fifty for our eight-week fibre study. Vegetarians are fine to apply, and moderate coffee drinkers are eligible too, but anyone who has taken oral antibiotics during the past three months cannot join because their baseline gut flora is still recovering.",
+          "zh": "我们欢迎 20 至 50 岁的成年人参加为期八周的膳食纤维研究。素食者可以申请，适量喝咖啡的人也符合资格，但过去三个月内服用过口服抗生素的人不能参加，因为他们的基线肠道菌群仍在恢复中。",
+          "tags": [
+            {
+              "phrase": "Vegetarians are fine",
+              "type": "trap",
+              "note": "允许参加群体，不是排除对象"
+            },
+            {
+              "phrase": "moderate coffee drinkers are eligible",
+              "type": "trap",
+              "note": "同样符合资格，排除干扰"
+            },
+            {
+              "phrase": "taken oral antibiotics during the past three months cannot join",
+              "type": "answer",
+              "note": "真正被排除的群体"
+            }
+          ]
+        }
+      ],
+      "question": "Which group of people is excluded from taking part in the eight-week gut microbiome trial?",
+      "options": [
+        "A. adults following a vegetarian diet",
+        "B. volunteers who drink coffee regularly",
+        "C. individuals who recently completed a course of antibiotics"
+      ],
+      "answer": "C",
+      "paraphrasePair": [
+        "taken oral antibiotics during the past three months cannot join",
+        "excluded ... recently completed a course of antibiotics"
+      ],
+      "trapExplanation": "题干问 excluded（被排除者），录音用 are fine 和 are eligible 放行了素食者（A）与咖啡饮用者（B），转折词 but 后明确将近三个月服过抗生素者排除在外，选 C！"
+    },
+    "trapBlitzCards": [
+      {
+        "id": "tb_w11_1",
+        "skill": "听力 · 日期与诊所服务错配",
+        "source": "音频原话：\"Our walk-in travel vaccination desk operates on Mondays and Thursdays from 9 a.m., though yellow-fever certificates can only be issued on Thursdays when Dr. Okafor is on duty.\"",
+        "claim": "题干问办理黄热病疫苗证书（yellow-fever certificate）的开放日 → 拟填：Monday and Thursday",
+        "isTrap": true,
+        "trapLabel": "💣 泛泛营业时间替代专项服务日陷阱",
+        "plainExplain": "周一和周四是普通旅行疫苗接种台时间，但 yellow-fever certificates 明确受 only on Thursdays 限定，多写 Monday 直接判错！"
+      },
+      {
+        "id": "tb_w11_2",
+        "skill": "阅读 · 最初用途细节核验",
+        "source": "原文：\"Louis Pasteur originally developed mild heat treatment in the 1860s to stop French wine and beer from turning sour, well before the technique was adapted for commercial milk supplies.\"",
+        "claim": "题干：\"Pasteurisation was first created to preserve alcoholic beverages rather than milk.\" → 判为 TRUE",
+        "isTrap": false,
+        "trapLabel": "✅ 精准对应 wine and beer ⇄ alcoholic beverages！",
+        "plainExplain": "原文清晰交代巴氏消毒法最初是为了防止葡萄酒和啤酒变酸，远早于应用到牛奶上，与题干完全吻合，判 TRUE 稳拿分！"
+      }
+    ],
+    "tfngItems": [
+      {
+        "id": "a_w11_1",
+        "topic": "无依据地域销量比较（NOT GIVEN）",
+        "passage": "Traditional fermented foods such as kefir in Eastern Europe and kimchi in Korea deliver live microbial cultures that nutritionists increasingly examine for their role in digestive comfort.",
+        "statement": "Consumers in Korea buy a wider variety of fermented foods than shoppers in Eastern Europe.",
+        "answer": "NOT GIVEN",
+        "trapType": "举例并列强行比较（such as A and B → B wider than A）",
+        "keyDiff": "原文只是举了东欧克菲尔与韩国泡菜两个例子，压根没有提及消费种类多少或购买量对比。",
+        "explanation": "文中既未比较两地消费者的购买行为，也未比较发酵食品的品类丰富度，属于典型的无中生有比较，选 NOT GIVEN。"
+      },
+      {
+        "id": "a_w11_2",
+        "topic": "机制同义精准还原（TRUE）",
+        "passage": "Because the harmless cowpox virus shares closely related surface proteins with the deadly smallpox virus, exposure to cowpox trained human immune cells to recognise and neutralise smallpox on later contact.",
+        "statement": "Structural similarities between the two viruses allowed an infection with cowpox to build defence against smallpox.",
+        "answer": "TRUE",
+        "trapType": "科学机制多词同替（shares closely related surface proteins = structural similarities）",
+        "keyDiff": "trained human immune cells to recognise and neutralise = build defence against。",
+        "explanation": "表面蛋白高度相似即结构相似，训练免疫细胞识别中和即建立防御，因果链严丝合缝，选 TRUE。"
+      }
+    ],
+    "paraphrasePairs": [
+      {
+        "id": "pw11_1",
+        "category": "因果与机制",
+        "skill": "阅读",
+        "original": "herd immunity",
+        "paraphrase": "community-wide resistance to infection",
+        "contextEn": "High childhood vaccination rates maintain herd immunity that shields vulnerable infants.",
+        "contextZh": "高儿童接种率维持群体免疫，从而保护脆弱的婴儿群体。",
+        "note": "公共卫生高频术语：群体免疫屏障"
+      },
+      {
+        "id": "pw11_2",
+        "category": "学术与环保",
+        "skill": "阅读",
+        "original": "symbiotic microbes",
+        "paraphrase": "mutually beneficial microorganisms",
+        "contextEn": "Human digestion depends heavily on symbiotic microbes that break down complex plant fibres.",
+        "contextZh": "人类消化高度依赖分解复杂植物纤维的共生微生物。",
+        "note": "symbiotic = 共生互利的（生态与医学高频）"
+      },
+      {
+        "id": "pw11_3",
+        "category": "趋势与变化",
+        "skill": "听&读",
+        "original": "eradicated globally",
+        "paraphrase": "completely wiped out worldwide",
+        "contextEn": "Smallpox remains the only human infectious disease officially eradicated globally.",
+        "contextZh": "天花至今仍是唯一被官方宣布在全球根除的人类传染病。",
+        "note": "eradicate / eliminate / wipe out = 彻底根除"
+      },
+      {
+        "id": "pw11_4",
+        "category": "数量与范围",
+        "skill": "听&读",
+        "original": "widespread sanitation",
+        "paraphrase": "broad access to clean water and sewage systems",
+        "contextEn": "Widespread sanitation halved urban infant mortality decades before penicillin arrived.",
+        "contextZh": "在青霉素问世前的数十年，普及卫生设施就已将城市婴儿死亡率减半。",
+        "note": "sanitation = 公共环境卫生与排污供水系统"
+      },
+      {
+        "id": "pw11_5",
+        "category": "观点与态度",
+        "skill": "阅读",
+        "original": "initially met with ridicule",
+        "paraphrase": "was mocked by peers at first",
+        "contextEn": "Ignaz Semmelweis's insistence on handwashing was initially met with ridicule by senior surgeons.",
+        "contextZh": "塞麦尔维斯坚持洗手的提议最初遭到了资深外科医生的嘲笑。",
+        "note": "ridicule / mockery / derision = 嘲弄质疑"
+      }
+    ],
+    "readingScanner": {
+      "id": "rs_w11",
+      "topic": "医学史与微生物学 · Medical History",
+      "difficulty": "进阶 7.0",
+      "targetSec": 14,
+      "title": "How Victorian Sewers Beat Cholera Before Germ Theory",
+      "questionStem": "Which sentence explains why nineteenth-century sanitary engineers succeeded in reducing cholera even though their medical theory about its cause was wrong?",
+      "scanAnchors": [
+        "wrong / mistaken theory（miasma / bad air）",
+        "cholera / reducing",
+        "succeeded / accidentally / by"
+      ],
+      "sentences": [
+        {
+          "id": "rs_w11_s1",
+          "text": "During the mid-nineteenth century, repeated cholera epidemics swept across rapidly industrialising London, killing thousands within a single summer."
+        },
+        {
+          "id": "rs_w11_s2",
+          "text": "Most doctors at the time rejected the idea of invisible waterborne microbes, insisting instead that diseases arose spontaneously from foul-smelling 'miasma' vapours."
+        },
+        {
+          "id": "rs_w11_s3",
+          "text": "Ironically, because engineers built vast underground brick sewers and moved drinking-water intakes upstream to banish foul odours, they inadvertently severed the faecal-oral transmission route of cholera bacteria decades before microscopes proved its existence."
+        },
+        {
+          "id": "rs_w11_s4",
+          "text": "Physician John Snow had already mapped fatal cases around the Broad Street pump in 1854, pointing directly to contaminated well water."
+        },
+        {
+          "id": "rs_w11_s5",
+          "text": "Yet Snow's statistical evidence convinced only a minority of hospital trustees during his lifetime."
+        },
+        {
+          "id": "rs_w11_s6",
+          "text": "It was not until Robert Koch isolated the comma-shaped Vibrio cholerae bacterium in 1883 that medical textbooks universally accepted waterborne infection."
+        }
+      ],
+      "targetSentenceId": "rs_w11_s3",
+      "eyeScanPath": "扫出转折副词 Ironically（第 3 句开头）以及 inadvertently severed the faecal-oral transmission route，立刻对应“理论错了却歪打正着切断霍乱传播”的核心解释！",
+      "paraphraseBridge": [
+        "succeeded in reducing cholera even though their medical theory about its cause was wrong",
+        "to banish foul odours, they inadvertently severed the faecal-oral transmission route of cholera"
+      ],
+      "verifyQ": {
+        "prompt": "精准度二级核验：根据第 3 句，维多利亚时代的工程师最初修建下水道并上移取水口的真正动机是什么？",
+        "options": [
+          "A. 为了彻底消灭显微镜下发现的霍乱弧菌",
+          "B. 为了驱散他们以为致病的恶臭气体（瘴气），结果无意中切断了病菌的水源传播链",
+          "C. 为了执行约翰·斯诺在 1854 年制定的国家卫生法"
+        ],
+        "answer": "B",
+        "explanation": "第 3 句明写 to banish foul odours（为了驱散恶臭），结果 inadvertently（无意中）切断了霍乱菌传播途径，完美体现“错误理论带来正确工程结果”。"
+      }
+    },
+    "preflightPredictor": {
+      "id": "pp_w11",
+      "skill": "听力预判",
+      "questionType": "L3 多选",
+      "stemOnly": "Which TWO factors does the lecturer say most strongly reduce gut microbiome diversity in urban populations? (Choose TWO letters, A–E)\nA. high consumption of ultra-processed snacks\nB. drinking filtered tap water\nC. frequent exposure to household pets\nD. repeated courses of broad-spectrum antibiotics\nE. exercising indoors during winter",
+      "predictPrompt": "还没听录音！扫一眼 L3 五选二题干和五个选项，开听前应如何快速给选项排雷？",
+      "options": [
+        "A. 只要录音里念到 A–E 任意一个词组，就可以立刻勾选，不需要听动词态度。",
+        "B. 因为是常识题，不听录音直接凭生活经验选两个就行，录音只是走过场。",
+        "C. 听前紧盯题干方向词 `reduce diversity`（降低多样性）！像 C（宠物）往往在录音中以反方向出现（反而增加多样性），而 B/E 极可能被讲者明确排除（no measurable drop / little impact），真正答案常以同义词呈现。"
+      ],
+      "correctIndex": 2,
+      "actualExcerpt": "\"Interestingly, living with dogs or cats tends to enrich microbial variety rather than diminish it, and filtered municipal water shows negligible impact. The two clearest culprits behind shrinking diversity are heavily refined convenience foods low in plant fibre and repeated prescriptions of wide-acting antibiotics.\"",
+      "actualAnswer": "A, D",
+      "whyPredictionWins": "先圈定方向词 reduce，就能在录音提到 dogs or cats 时瞬间辨出方向相反（enrich ≠ reduce），再把 heavily refined convenience foods → A、wide-acting antibiotics → D 稳稳收入囊中！"
+    },
+    "beTheExaminer": {
+      "id": "be_w11",
+      "skill": "担任阅读考官",
+      "mission": "命题任务：基于下面这段关于抗生素耐药性的原文，设计 1 道高质量的「FALSE 判断题题干」（不能用生硬的 not 强行取反，必须通过精准的语义/归因反转考察理解）。",
+      "sourceText": "\"While hospital overprescribing remains a serious driver of drug-resistant infections, veterinary reports estimate that more than two-thirds of antibiotics manufactured globally are administered to livestock rather than human patients.\"",
+      "options": [
+        "A. \"Human medical care accounts for the majority of worldwide antibiotic consumption.\" (Intended: FALSE)",
+        "B. \"Hospitals have completely solved the problem of antibiotic overprescribing.\" (Intended: FALSE)",
+        "C. \"Veterinary researchers have developed cheaper alternatives to livestock antibiotics.\" (Intended: FALSE)"
+      ],
+      "correctIndex": 0,
+      "examinerNote": "考官评审点评：A 是纯正剑桥高分段 FALSE 命题——原文说超过三分之二用于牲畜（more than two-thirds ... livestock），言下之意人类医疗占比不足三分之一，因此 A 声称人类医疗占大多数（majority）构成严密数理矛盾！B 用极端词 completely solved 太廉价，一眼就能蒙对；C 原文未提，实际是 NOT GIVEN 错当 FALSE。"
+    }
+  },
+  {
+    "week": 12,
+    "theme": "博物馆策展、数字修复与艺术真伪",
+    "summary": "本周上新「博物馆策展、数字修复与艺术真伪」专题：新增 Part 2 美术馆红外扫画导览拍灯、英音颜料鉴定反转拆弹、橡木年轮艺术鉴证 20 秒扫读、5 组策展同替与考官实战命题。",
+    "buzzerLevel": {
+      "id": "bw_w12",
+      "audioId": "bw_w12",
+      "part": "Part 2",
+      "accentLabel": "英音 · UK",
+      "windowType": "问句抛球窗",
+      "title": "数字修复特展的红外扫描发现",
+      "questionStem": "Infrared imaging beneath the portrait's dark varnish revealed a hidden ________ beside the merchant's chair.",
+      "targetHint": "听导览员抛出自问自答句，忽略最初猜测，抓红外扫描真正显露出的隐藏物体！",
+      "openerCue": "So what did our infrared cameras actually uncover beneath that heavy dark varnish?",
+      "closerCue": "If you follow the blue arrows into Room Four",
+      "lines": [
+        {
+          "id": "bw_w12_1",
+          "speaker": "Curator",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Welcome everyone to our conservation gallery, where we pair seventeenth-century Dutch oil portraits with high-resolution digital reconstructions right beside the frames.",
+          "zh": "欢迎各位来到文物保护展厅，在这里我们将十七世纪荷兰油画肖像与画框旁的高清数字复原图并排展出。",
+          "role": "cruise",
+          "tags": [
+            {
+              "phrase": "seventeenth-century Dutch oil portraits",
+              "type": "anchor",
+              "note": "开场欢迎词巡航区，先瞄准题干 infrared"
+            }
+          ]
+        },
+        {
+          "id": "bw_w12_2",
+          "speaker": "Curator",
+          "voice": "en-GB-SoniaNeural",
+          "text": "So what did our infrared cameras actually uncover beneath that heavy dark varnish? Curators had long assumed the blurred outline beside the chair was a folded cloak.",
+          "zh": "那么我们的红外相机在厚重的深色清漆下面究竟发现了什么？策展人长期以来以为椅子旁那团模糊轮廓是一件折叠的斗篷。",
+          "role": "opener",
+          "tags": [
+            {
+              "phrase": "So what did our infrared cameras actually uncover beneath that heavy dark varnish?",
+              "type": "anchor",
+              "note": "问句抛球开窗信号，立刻进入抓词状态！"
+            },
+            {
+              "phrase": "folded cloak",
+              "type": "trap",
+              "note": "long assumed 引出的旧误判干扰项"
+            }
+          ]
+        },
+        {
+          "id": "bw_w12_3",
+          "speaker": "Curator",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Once the scan penetrated the yellowed glaze, however, it clearly exposed a seated spaniel painted over decades later by a subsequent owner.",
+          "zh": "然而当扫描穿透泛黄的釉面后，它清晰地显露出一只端坐的猎犬，是数十年后某位后任藏家涂盖掉的。",
+          "role": "answer",
+          "tags": [
+            {
+              "phrase": "clearly exposed",
+              "type": "anchor",
+              "note": "同义替换题干 revealed，紧盯后面名词"
+            },
+            {
+              "phrase": "spaniel",
+              "type": "answer",
+              "note": "黄金答案词：spaniel（猎犬）"
+            }
+          ]
+        },
+        {
+          "id": "bw_w12_4",
+          "speaker": "Curator",
+          "voice": "en-GB-SoniaNeural",
+          "text": "If you follow the blue arrows into Room Four, you can test our interactive lighting screen to compare pigments under daylight and candlelight.",
+          "zh": "如果大家沿着蓝色箭头走进四号展厅，可以体验我们的交互式灯光屏，对比颜料在日光和烛光下的差别。",
+          "role": "closer",
+          "tags": [
+            {
+              "phrase": "If you follow the blue arrows into Room Four",
+              "type": "anchor",
+              "note": "下边界移动路线指令，本题关窗"
+            }
+          ]
+        }
+      ],
+      "followUpQ": {
+        "prompt": "红外相机穿透深色清漆后，在商人椅子旁边真正发现了什么被涂盖的隐藏图像？",
+        "options": [
+          "A. 一件折叠的斗篷（folded cloak）",
+          "B. 一只端坐的猎犬（spaniel）",
+          "C. 一盏十七世纪烛台（candlestick）"
+        ],
+        "answer": "B",
+        "explanation": "folded cloak 只是策展人过去的猜测（long assumed），真正被 clearly exposed 显露出来的是 seated spaniel。"
+      }
+    },
+    "distractorClip": {
+      "id": "d_w12",
+      "audioId": "gym_d_w12",
+      "accentLabel": "英音 · UK",
+      "trapCategory": "先说后改陷阱",
+      "scenario": "油画真伪实验室颜料检测结论反转",
+      "lines": [
+        {
+          "id": "dw12_1",
+          "speaker": "Conservator",
+          "voice": "en-GB-RyanNeural",
+          "text": "At first glance, the brushwork and linen weave looked authentically seventeenth century, and even the wooden stretcher frame passed radiocarbon dating. What finally exposed the canvas as a twentieth-century forgery was a trace of titanium white pigment, a synthetic compound unavailable until the 1920s.",
+          "zh": "乍一看，笔触和亚麻布织法像是地道的十七世纪作品，连木质内框都通过了放射性碳定年。最终揭穿这幅画是二十世纪赝品的，是微量钛白颜料——一种直到二十世纪二十年代才问世的合成化合物。",
+          "tags": [
+            {
+              "phrase": "wooden stretcher frame passed radiocarbon dating",
+              "type": "trap",
+              "note": "画框本身是古董旧木，容易误导考生以为材质测年露馅"
+            },
+            {
+              "phrase": "titanium white pigment",
+              "type": "answer",
+              "note": "真正暴露时代穿帮的现代合成颜料"
+            }
+          ]
+        }
+      ],
+      "question": "What ultimately proved that the painting was a modern forgery?",
+      "options": [
+        "A. The wooden frame proved to be too recent during carbon testing.",
+        "B. The canvas contained a white paint invented in the twentieth century.",
+        "C. The woven linen pattern failed to match seventeenth-century looms."
+      ],
+      "answer": "B",
+      "paraphrasePair": [
+        "titanium white pigment, a synthetic compound unavailable until the 1920s",
+        "white paint invented in the twentieth century"
+      ],
+      "trapExplanation": "造假者特意用了老木框和旧风格亚麻布，所以 A、C 均已通过检验（passed / looked authentic）；真正露馅的是 1920 年代才出现的钛白颜料，对应 B！"
+    },
+    "trapBlitzCards": [
+      {
+        "id": "tb_w12_1",
+        "skill": "听力 · 展厅搬迁方位核验",
+        "source": "音频原话：\"Please note that our ceramics collection is no longer on the mezzanine; it has been relocated to the ground-floor West Wing beside the sculpture courtyard.\"",
+        "claim": "题干问陶瓷展品目前所在区域 → 拟选：ground-floor West Wing",
+        "isTrap": false,
+        "trapLabel": "✅ 完美避开夹层旧址，锁定现址！",
+        "plainExplain": "no longer on the mezzanine 立刻淘汰旧址，relocated to 精准送出新位置 ground-floor West Wing，选择完全正确！"
+      },
+      {
+        "id": "tb_w12_2",
+        "skill": "阅读 · 技术工具张冠李戴",
+        "source": "原文：\"While ultraviolet lamps highlight recent surface retouching, only X-ray fluorescence can map metallic elements embedded in the deepest primer layers.\"",
+        "claim": "题干：\"Ultraviolet lighting is used by conservators to identify metals deep inside the primer layer.\" → 判为 TRUE",
+        "isTrap": true,
+        "trapLabel": "💣 工具功能互换陷阱（UV vs X-ray）",
+        "plainExplain": "紫外灯只看表层补笔（surface retouching），探测深层金属元素的是 X-ray fluorescence！把 B 工具的功能硬安给 A 工具，应判 FALSE！"
+      }
+    ],
+    "tfngItems": [
+      {
+        "id": "a_w12_1",
+        "topic": "全称限定词反杀（FALSE）",
+        "passage": "Although Renaissance master painters routinely delegated background drapery and architectural borders to studio apprentices, surviving workshop contracts frequently stipulated that faces and hands had to be executed by the master himself.",
+        "statement": "During the Renaissance, master artists handed over every stage of a painting to their workshop apprentices.",
+        "answer": "FALSE",
+        "trapType": "部分分工偷换为全部外包（drapery/borders vs every stage）",
+        "keyDiff": "原文合同明文规定人物面部和手部须由大师亲自绘制（executed by the master himself），与 every stage 直接矛盾。",
+        "explanation": "学徒只负责背景服饰与建筑边框，关键部位仍由大师亲笔完成，因此 every stage 明显违背原文，选 FALSE。"
+      },
+      {
+        "id": "a_w12_2",
+        "topic": "技术局限同义确认（TRUE）",
+        "passage": "Virtual restoration projects allow curators to project missing pigment digitally onto faded frescoes, enabling visitors to see original colours without touching the fragile plaster underneath.",
+        "statement": "Digital light projection lets museum audiences view reconstructed hues on damaged wall paintings in a non-invasive way.",
+        "answer": "TRUE",
+        "trapType": "具象动作转学术词（without touching fragile plaster = non-invasive way）",
+        "keyDiff": "faded frescoes = damaged wall paintings；project missing pigment digitally = digital light projection。",
+        "explanation": "不触碰脆弱灰泥层即可投射还原色彩，精准对应 non-invasive way，信息完全一致，选 TRUE。"
+      }
+    ],
+    "paraphrasePairs": [
+      {
+        "id": "pw12_1",
+        "category": "观点与态度",
+        "skill": "阅读",
+        "original": "provenance records",
+        "paraphrase": "documented history of an artwork's ownership",
+        "contextEn": "Auction houses now scrutinise provenance records before accepting high-value antiquities.",
+        "contextZh": "拍卖行如今在接收高价值古董前会严格审查其流传来源记录。",
+        "note": "provenance = 文物/艺术品出处与收藏流传史"
+      },
+      {
+        "id": "pw12_2",
+        "category": "听力高频场景",
+        "skill": "听&读",
+        "original": "curatorial caption",
+        "paraphrase": "explanatory label beside an exhibit",
+        "contextEn": "A clear curatorial caption helps non-specialists appreciate why a cracked vessel matters.",
+        "contextZh": "清晰的策展说明牌能帮助非专业观众理解一件开裂器皿为何珍贵。",
+        "note": "curate / curatorial = 策展（博物馆高频词根）"
+      },
+      {
+        "id": "pw12_3",
+        "category": "学术与环保",
+        "skill": "阅读",
+        "original": "irreversible degradation",
+        "paraphrase": "permanent physical decay",
+        "contextEn": "Excessive flash photography accelerates irreversible degradation of delicate silk dyes.",
+        "contextZh": "过度的闪光灯拍摄会加速精细丝绸染料的不可逆退化。",
+        "note": "degrade / deteriorate = 退化、劣化"
+      },
+      {
+        "id": "pw12_4",
+        "category": "因果与机制",
+        "skill": "听&读",
+        "original": "anachronistic material",
+        "paraphrase": "substance from the wrong historical period",
+        "contextEn": "Detecting an anachronistic material immediately invalidates a painting's claimed date.",
+        "contextZh": "只要检出不合时代的材料，画作声称的创作年代就会立刻失效。",
+        "note": "anachronistic = 时代错置的（鉴伪核心高阶词）"
+      },
+      {
+        "id": "pw12_5",
+        "category": "数量与范围",
+        "skill": "听力",
+        "original": "timed-entry quota",
+        "paraphrase": "strict hourly limit on visitor numbers",
+        "contextEn": "A timed-entry quota prevents humidity from spiking inside the medieval manuscript vault.",
+        "contextZh": "分时段限流配额可防止中世纪手稿库房内湿度飙升。",
+        "note": "quota / cap = 配额上限"
+      }
+    ],
+    "readingScanner": {
+      "id": "rs_w12",
+      "topic": "艺术鉴证 · Art Forensics",
+      "difficulty": "高难 8.0",
+      "targetSec": 15,
+      "title": "Reading Tree Rings to Unmask Forged Old Masters",
+      "questionStem": "Which sentence explains the key limitation that keeps tree-ring analysis from pinning down the exact year an oak panel painting was completed?",
+      "scanAnchors": [
+        "limitation / cannot / only",
+        "exact year / completed",
+        "sapwood / seasoning（木材加工耗时线索）"
+      ],
+      "sentences": [
+        {
+          "id": "rs_w12_s1",
+          "text": "Before stretched linen canvas became standard across Northern Europe, fifteenth- and sixteenth-century painters regularly worked on smooth boards sawn from Baltic oak."
+        },
+        {
+          "id": "rs_w12_s2",
+          "text": "Because annual growth rings vary in width according to seasonal rainfall and temperature, wood specialists can match a board's ring sequence against master regional chronologies."
+        },
+        {
+          "id": "rs_w12_s3",
+          "text": "If the tree rings match an oak felled in 1640, any portrait allegedly painted on that panel in 1580 is exposed instantaneously as a fake."
+        },
+        {
+          "id": "rs_w12_s4",
+          "text": "Nevertheless, because carpenters stripped away the soft outer sapwood rings and stacked boards to dry for years before priming, dendrochronology can establish only an earliest possible creation date rather than the exact year the brush touched wood."
+        },
+        {
+          "id": "rs_w12_s5",
+          "text": "Conservators therefore combine tree-ring dating with pigment chemistry and archival guild stamps before issuing a formal attribution report."
+        },
+        {
+          "id": "rs_w12_s6",
+          "text": "In several celebrated cases, panels once dismissed as copies were upgraded to genuine workshop originals after ring sequences matched oak planks used in the artist's verified masterpieces."
+        }
+      ],
+      "targetSentenceId": "rs_w12_s4",
+      "eyeScanPath": "扫出强转折词 Nevertheless（第 4 句开头），迅速瞄到 only an earliest possible creation date rather than the exact year，3 秒锁定答案句！",
+      "paraphraseBridge": [
+        "keeps tree-ring analysis from pinning down the exact year an oak panel painting was completed",
+        "dendrochronology can establish only an earliest possible creation date rather than the exact year the brush touched wood"
+      ],
+      "verifyQ": {
+        "prompt": "精准度二级核验：根据第 4 句，年轮测年法为什么只能定出“最早可能创作年代”而非精准完工年份？",
+        "options": [
+          "A. 波罗的海橡树在干旱年份不会长出任何年轮",
+          "B. 木匠会刨掉外层边材年轮并将木板堆放风干多年后才打底作画",
+          "C. 颜料中的铅白成分会渗入木纹导致年轮无法辨认"
+        ],
+        "answer": "B",
+        "explanation": "第 4 句清楚交代了两个时间差来源：刨除柔软外层边材（stripped away the soft outer sapwood rings）以及堆放晾干数年（stacked boards to dry for years）。"
+      }
+    },
+    "preflightPredictor": {
+      "id": "pp_w12",
+      "skill": "阅读预判",
+      "questionType": "R1 判断",
+      "stemOnly": "Museum curators unanimously agreed that removing centuries of darkened varnish improved the visual appeal of the Renaissance altar panel.",
+      "predictPrompt": "还没看原文！仅凭题干里醒目的高频考点词 `unanimously agreed`，老练的 8 分考生立刻会拉响什么警报？",
+      "options": [
+        "A. 原文一定逐字写着 everyone unanimously agreed，可以直接盲选 TRUE。",
+        "B. 出现 `unanimously`（一致同意）这类极端一致性副词时，必须优先回原文找是否暗藏争议或反对派（如 critics / some art historians / sparked heated debate）；只要哪怕一小批学者反对，立刻果断判 FALSE！",
+        "C. 只要原文没提 altar panel 的具体价格，就可以直接选 NOT GIVEN。"
+      ],
+      "correctIndex": 1,
+      "actualExcerpt": "\"While many conservators applauded the vivid blues revealed beneath the yellowed varnish, several prominent art historians argued that stripping the aged patina left the altarpiece looking harsh and flattened.\"",
+      "actualAnswer": "FALSE",
+      "whyPredictionWins": "看到 unanimously / all / solely 等极端词立刻切换「找反例模式」，进原文一眼撞见 several prominent art historians argued 存在明显分歧，3 秒稳杀 FALSE！"
+    },
+    "beTheExaminer": {
+      "id": "be_w12",
+      "skill": "担任听力考官",
+      "mission": "命题任务：为下面这道 Part 2 美术馆平面图配对题，写一段最标准的「方位参照 + 旧址排雷」导览脚本（目标：将 Audio Guide Desk 精准锁定在入口右侧售票亭对面，而不是大厅中央雕塑旁）。",
+      "sourceText": "Map Layout: Main Entrance (South) → Ticket Kiosk (East/Right of Entrance) → Opposite Ticket Kiosk across corridor: Room B (Target: Audio Guide Desk). Centre of Hall: Bronze Fountain.",
+      "options": [
+        "A. \"The Audio Guide Desk is in Room B. Please write B on your map next to Audio Guide Desk.\"",
+        "B. \"You might pick up an audio guide somewhere near the main entrance or perhaps by the central bronze fountain depending on staff availability.\"",
+        "C. \"When you step through the main entrance, ignore the circular desk beside the central bronze fountain—that's strictly for group check-in now. Instead, look immediately to your right past the ticket kiosk, and you'll spot the Audio Guide Desk directly opposite it across the corridor.\""
+      ],
+      "correctIndex": 2,
+      "examinerNote": "考官评审点评：C 是标准剑桥 Part 2 地图脚本——先从起点（main entrance）出发，用显性地标（bronze fountain）埋设一个被明确否决的旧/邻近干扰点（strictly for group check-in），再通过清晰方向链（right → ticket kiosk → directly opposite）唯一锁定目标！A 毫无地图方位语言；B 含糊其辞导致位置不唯一。"
+    }
+  },
+  {
+    "week": 13,
+    "theme": "行为经济学、消费心理与共享经济",
+    "summary": "本周上新「行为经济学、消费心理与共享经济」专题：新增 Part 3 共享工具库定价拍灯、美音消费实验礼貌否决拆弹、诱饵定价 20 秒扫读、5 组经管同替与考官实战命题。",
+    "buzzerLevel": {
+      "id": "bw_w13",
+      "audioId": "bw_w13",
+      "part": "Part 3",
+      "accentLabel": "澳音 · AU",
+      "windowType": "礼貌否决窗",
+      "title": "共享工具库会员定价模型拍板",
+      "questionStem": "To discourage late tool returns without deterring new sign-ups, the students choose a ________ system.",
+      "targetHint": "监听一方礼貌肯定后如何推翻罚款方案，锁定两人最终采纳的激励机制词！",
+      "openerCue": "I see the logic behind daily late fines, though behavioural studies show",
+      "closerCue": "Next, let's divide the slides on maintenance costs",
+      "lines": [
+        {
+          "id": "bw_w13_1",
+          "speaker": "Noah",
+          "voice": "en-AU-WilliamNeural",
+          "text": "Our case report on Melbourne's neighbourhood tool library is almost ready, and the usage figures for cordless drills and pressure washers are surprisingly high.",
+          "zh": "我们关于墨尔本社区工具图书馆的案例报告快写完了，充电电钻和高压清洗机的借用数据高得惊人。",
+          "role": "cruise",
+          "tags": [
+            {
+              "phrase": "neighbourhood tool library",
+              "type": "anchor",
+              "note": "开场背景巡航，尚未讨论逾期归还机制"
+            }
+          ]
+        },
+        {
+          "id": "bw_w13_2",
+          "speaker": "Sophie",
+          "voice": "en-AU-NatashaNeural",
+          "text": "To keep members from hoarding power tools past the weekend, I thought recommending a strict daily fine would be the most straightforward policy.",
+          "zh": "为了防止会员过了周末还囤着电动工具不还，我原本想建议实行严格的按日罚款作为最直接的政策。",
+          "role": "bait",
+          "tags": [
+            {
+              "phrase": "strict daily fine",
+              "type": "trap",
+              "note": "初始方案诱饵，小心接下来的行为经济学反转"
+            }
+          ]
+        },
+        {
+          "id": "bw_w13_3",
+          "speaker": "Noah",
+          "voice": "en-AU-WilliamNeural",
+          "text": "I see the logic behind daily late fines, though behavioural studies show small penalties make people treat lateness as a paid rental; a deposit system works far better.",
+          "zh": "我理解按日罚款的逻辑，但行为研究表明小额罚款会让人把逾期当成付费续租；押金制度效果好得多。",
+          "role": "answer",
+          "tags": [
+            {
+              "phrase": "I see the logic behind daily late fines, though behavioural studies show",
+              "type": "anchor",
+              "note": "礼貌肯定 + though 否决，真答案窗开启"
+            },
+            {
+              "phrase": "deposit",
+              "type": "answer",
+              "note": "黄金答案词：deposit（押金）"
+            }
+          ]
+        },
+        {
+          "id": "bw_w13_4",
+          "speaker": "Sophie",
+          "voice": "en-AU-NatashaNeural",
+          "text": "Fair enough, refunding a deposit on timely return taps into loss aversion nicely. Next, let's divide the slides on maintenance costs.",
+          "zh": "有道理，按时归还退押金正好利用了损失厌恶心理。接下来，我们分工做一下维护成本那几页幻灯片吧。",
+          "role": "closer",
+          "tags": [
+            {
+              "phrase": "Fair enough, refunding a deposit",
+              "type": "anchor",
+              "note": "搭档二次确认 deposit 方案"
+            },
+            {
+              "phrase": "Next, let's divide the slides on maintenance costs",
+              "type": "anchor",
+              "note": "下边界关窗路标，切向幻灯片分工"
+            }
+          ]
+        }
+      ],
+      "followUpQ": {
+        "prompt": "两位学生最终推荐社区工具图书馆采用哪种制度来减少逾期不还？",
+        "options": [
+          "A. 按日累进罚款制（daily fine）",
+          "B. 按时归还退还的押金制（deposit system）",
+          "C. 取消周末热门工具借阅资格"
+        ],
+        "answer": "B",
+        "explanation": "Noah 先用行为研究指出小额罚款反倒让人心安理得花钱逾期，随后提出 deposit system 并获得 Sophie 以 Fair enough 认可。"
+      }
+    },
+    "distractorClip": {
+      "id": "d_w13",
+      "audioId": "gym_d_w13",
+      "accentLabel": "美音 · US",
+      "trapCategory": "礼貌否决",
+      "scenario": "消费心理学小组确定问卷抽样对象",
+      "lines": [
+        {
+          "id": "dw13_1",
+          "speaker": "Hannah",
+          "voice": "en-US-JennyNeural",
+          "text": "If we survey first-year undergraduates outside the business hall, we could collect two hundred responses on subscription habits in a single afternoon.",
+          "zh": "如果我们去商学院大楼外面向大一新生发问卷，一个下午就能收齐两百份关于订阅习惯的答卷。",
+          "tags": [
+            {
+              "phrase": "first-year undergraduates",
+              "type": "trap",
+              "note": "省力但缺乏代表性的初步提议"
+            }
+          ]
+        },
+        {
+          "id": "dw13_2",
+          "speaker": "Derek",
+          "voice": "en-US-GuyNeural",
+          "text": "That's tempting when we're short on time, but most eighteen-year-olds share family streaming accounts rather than paying bills themselves. Recruiting salaried commuters at the downtown transit hub will give us much cleaner spending data.",
+          "zh": "赶时间时这挺诱人的，但多数十八岁学生用的是家庭共享流媒体账号而不是自己掏钱。去市中心交通枢纽招募工薪通勤族能给我们干净得多的消费数据。",
+          "tags": [
+            {
+              "phrase": "That's tempting",
+              "type": "anchor",
+              "note": "典型委婉铺垫，后面 but 立刻否决"
+            },
+            {
+              "phrase": "salaried commuters",
+              "type": "answer",
+              "note": "真正具备独立消费决策权的目标样本"
+            }
+          ]
+        }
+      ],
+      "question": "Why does Derek reject surveying first-year university students?",
+      "options": [
+        "A. They rarely use online streaming subscriptions.",
+        "B. Collecting two hundred responses on campus takes too long.",
+        "C. Many of them do not personally pay for their own subscriptions."
+      ],
+      "answer": "C",
+      "paraphrasePair": [
+        "share family streaming accounts rather than paying bills themselves",
+        "do not personally pay for their own subscriptions"
+      ],
+      "trapExplanation": "A 违背常识且录音说他们是用家庭共享账号并非不用；B 与一个下午就能收齐相反；C 准确转述了不亲自买单这一样本偏差原因。"
+    },
+    "trapBlitzCards": [
+      {
+        "id": "tb_w13_1",
+        "skill": "听力 · 会员月费与免押陷阱",
+        "source": "音频原话：\"Our city car-share plan normally charges $18 a month plus a $50 registration fee, though if you sign up through a partner employer, the registration fee is waived and the monthly rate drops to $12.\"",
+        "claim": "题干问合作企业员工的月费（monthly fee）→ 拟填：$18",
+        "isTrap": true,
+        "trapLabel": "💣 忽略群体优惠折扣陷阱",
+        "plainExplain": "$18 是普通会员常规月费，题干限定合作企业员工（partner employer），月费降至 $12，注册费全免，填 $18 直接踩坑！"
+      },
+      {
+        "id": "tb_w13_2",
+        "skill": "阅读 · 实验结论精准核对",
+        "source": "原文：\"Shoppers offered six flavours of jam were nearly ten times more likely to make a purchase than those confronted with twenty-four varieties, illustrating the paradox of choice.\"",
+        "claim": "题干：\"Limiting the number of jam options significantly boosted the proportion of shoppers who bought a jar.\" → 判为 TRUE",
+        "isTrap": false,
+        "trapLabel": "✅ 完美对应 6 种 vs 24 种选择过载实验！",
+        "plainExplain": "从 24 种缩减到 6 种（limiting the number）使购买可能性提升近十倍（significantly boosted），逻辑丝滑一致，判 TRUE 满分！"
+      }
+    ],
+    "tfngItems": [
+      {
+        "id": "a_w13_1",
+        "topic": "行为机制同义转换（TRUE）",
+        "passage": "When employers switched workplace pension schemes from an opt-in form to automatic enrolment with an easy opt-out box, participation among new hires climbed from under half to over eighty-five percent.",
+        "statement": "Making pension enrolment the default setting substantially increased the share of newly hired staff contributing to the scheme.",
+        "answer": "TRUE",
+        "trapType": "概念定义同替（automatic enrolment with opt-out = default setting）",
+        "keyDiff": "climbed from under half to over 85% = substantially increased the share。",
+        "explanation": "自动参保加轻松退出正是默认选项（default setting）机制，参保率从不足五成升至八成五以上，选 TRUE。"
+      },
+      {
+        "id": "a_w13_2",
+        "topic": "年龄群体对比未提及（NOT GIVEN）",
+        "passage": "Peer-to-peer tool and clothing rental apps have expanded rapidly across dense European cities where small apartments leave little cupboard space for rarely used items.",
+        "statement": "Younger urban residents trust peer-to-peer rental platforms more readily than older homeowners do.",
+        "answer": "NOT GIVEN",
+        "trapType": "常识脑补年龄差异（原文只谈居住空间，未分年龄）",
+        "keyDiff": "原文解释共享租赁流行是因为小公寓储物空间不足，完全没有按年龄划分或比较信任度。",
+        "explanation": "切忌用日常直觉代替原文！文中未提 younger 或 older，更未比较不同年龄段的平台信任度，选 NOT GIVEN。"
+      }
+    ],
+    "paraphrasePairs": [
+      {
+        "id": "pw13_1",
+        "category": "观点与态度",
+        "skill": "阅读",
+        "original": "loss aversion",
+        "paraphrase": "stronger pain from losing than joy from gaining",
+        "contextEn": "Loss aversion explains why commuters resent a small fee more than they welcome an equal discount.",
+        "contextZh": "损失厌恶解释了为何通勤者对小额收费的反感大于对同等折扣的喜悦。",
+        "note": "行为经济学核心概念：失之痛大于得之喜"
+      },
+      {
+        "id": "pw13_2",
+        "category": "因果与机制",
+        "skill": "听&读",
+        "original": "nudge policy",
+        "paraphrase": "gentle prompt guiding choices without banning options",
+        "contextEn": "Placing fruit at eye level in school canteens is a classic nudge policy.",
+        "contextZh": "在学校食堂把水果摆在与视线齐平的位置是一项经典的助推政策。",
+        "note": "nudge = 温和助推（不强制但改变默认呈现）"
+      },
+      {
+        "id": "pw13_3",
+        "category": "趋势与变化",
+        "skill": "阅读",
+        "original": "collaborative consumption",
+        "paraphrase": "sharing access rather than owning goods outright",
+        "contextEn": "High urban rent has propelled collaborative consumption from cars to designer luggage.",
+        "contextZh": "高昂的城市房租推动协作消费从汽车延伸到了设计师行李箱。",
+        "note": "collaborative consumption = 共享经济/协作消费"
+      },
+      {
+        "id": "pw13_4",
+        "category": "数量与范围",
+        "skill": "听&读",
+        "original": "underutilised asset",
+        "paraphrase": "resource sitting idle most of the time",
+        "contextEn": "Private cars remain an underutilised asset, staying parked for over ninety percent of the week.",
+        "contextZh": "私家车仍是未充分利用的资产，一周超过九成时间都停在原地。",
+        "note": "underutilised = 利用率不足、长期闲置的"
+      },
+      {
+        "id": "pw13_5",
+        "category": "听力高频场景",
+        "skill": "听力",
+        "original": "cancellation penalty",
+        "paraphrase": "extra fee charged for backing out late",
+        "contextEn": "Members can amend van bookings free of charge up to four hours before pickup to avoid a cancellation penalty.",
+        "contextZh": "会员在取车前四小时内免费修改厢式车预订，即可免交取消费。",
+        "note": "penalty / surcharge = 违约金/附加费"
+      }
+    ],
+    "readingScanner": {
+      "id": "rs_w13",
+      "topic": "行为经济学 · Behavioral Economics",
+      "difficulty": "进阶 7.0",
+      "targetSec": 13,
+      "title": "Why Menus and Subscriptions Include an 'Unattractive' Middle Option",
+      "questionStem": "Which sentence describes the concrete experimental finding that proved adding a third option shifted buyers toward the most expensive package?",
+      "scanAnchors": [
+        "experimental finding / percentage /数字比例",
+        "third option / decoy",
+        "most expensive package / print-and-web"
+      ],
+      "sentences": [
+        {
+          "id": "rs_w13_s1",
+          "text": "Classical economic theory assumes that adding an inferior alternative to a shelf should never alter a rational consumer's preference between two existing choices."
+        },
+        {
+          "id": "rs_w13_s2",
+          "text": "In real retail environments, however, marketers routinely insert a carefully priced 'decoy' tier that hardly anyone is expected to buy."
+        },
+        {
+          "id": "rs_w13_s3",
+          "text": "Psychologists term this tactic asymmetric dominance because the decoy is clearly worse than one target option while remaining harder to compare against the cheaper alternative."
+        },
+        {
+          "id": "rs_w13_s4",
+          "text": "Behavioural economist Dan Ariely tested the mechanism using a real magazine offer that listed a web-only subscription at $59, a print-only edition at $125, and a combined print-and-web bundle also at $125."
+        },
+        {
+          "id": "rs_w13_s5",
+          "text": "When all three tiers appeared, 84 percent of student participants selected the $125 combined bundle, whereas removing the redundant print-only decoy caused selection of that exact same $125 bundle to plunge to 32 percent."
+        },
+        {
+          "id": "rs_w13_s6",
+          "text": "Streaming platforms and cinema popcorn counters still rely on the identical anchoring principle to make premium sizes look like irresistible bargains."
+        }
+      ],
+      "targetSentenceId": "rs_w13_s5",
+      "eyeScanPath": "题干问具体实验结果（experimental finding），眼睛跳过第 4 句实验价格设计，直扫第 5 句醒目百分比 84 percent 与 plunge to 32 percent，2 秒精准定位！",
+      "paraphraseBridge": [
+        "adding a third option shifted buyers toward the most expensive package",
+        "When all three tiers appeared, 84 percent ... selected the $125 combined bundle, whereas removing the redundant print-only decoy caused selection ... to plunge to 32 percent"
+      ],
+      "verifyQ": {
+        "prompt": "精准度二级核验：根据第 5 句，删掉无人问津的 $125 纯纸质版“诱饵项”后，选择 $125 纸电合订版的比例发生了什么变化？",
+        "options": [
+          "A. 比例维持在 84% 几乎没有变化",
+          "B. 从 84% 暴跌至 32%",
+          "C. 上升至 100% 因为选项更简洁"
+        ],
+        "answer": "B",
+        "explanation": "第 5 句给出决定性数据对比：有诱饵时 84% 选合订版，去掉冗余的纯纸质诱饵后骤降至 32%（plunge to 32 percent）。"
+      }
+    },
+    "preflightPredictor": {
+      "id": "pp_w13",
+      "skill": "听力预判",
+      "questionType": "L5 匹配",
+      "stemOnly": "What comment does the tutor make about each sharing-economy business model?\nOptions: A. struggles with insurance costs  B. relies heavily on local volunteer upkeep  C. faces seasonal drops in demand\nItems: 21. Cargo-bike co-op  22. Toy library  23. Beach kayak locker",
+      "predictPrompt": "还没听录音！面对 Part 3 的 L5 匹配题，开听前 10 秒最具杀伤力的预判策略是什么？",
+      "options": [
+        "A. 题干编号 21–23 会严格按顺序依次在录音里出现，因此只需把 A/B/C 浓缩成 3 个核心语义锚点（保险费 / 志愿者维护 / 季节淡旺季），一听见某个模型名称就立刻抓取它的核心评价同替！",
+        "B. 录音里会先把 A/B/C 按顺序各讲一遍，题号 21–23 可能是打乱顺序出现的。",
+        "C. 看见 Beach kayak 里有 Beach 就直接提前把 C 填进 23，不需要核实录音。"
+      ],
+      "correctIndex": 0,
+      "actualExcerpt": "\"The cargo-bike co-op is booming, though its third-party liability premiums eat up nearly a third of revenue. The toy library keeps fees tiny purely because retired residents donate hours cleaning and repairing kits. As for the beach kayak lockers, winter storms leave them sitting empty for five months.\"",
+      "actualAnswer": "21-A, 22-B, 23-C",
+      "whyPredictionWins": "L5 匹配题铁律是「题号绝对保序、选项高密度同替」：提前把 A/B/C 压成“保险/志愿/季节”三张标签，听到 liability premiums（A）、retired residents donate hours（B）、winter storms leave them empty（C）立刻一连三中！"
+    },
+    "beTheExaminer": {
+      "id": "be_w13",
+      "skill": "担任阅读考官",
+      "mission": "命题任务：针对下面这段行为经济学原文，编写 1 道最符合剑桥 Band 8 水准的「R6 单选题正确选项」（必须用精准语义概括取代原词照搬）。",
+      "sourceText": "\"Although ride-hailing apps initially promised to slash urban car ownership, travel diaries across four major cities indicate that over half of passengers who hailed a private car would otherwise have taken a bus, subway, or bicycle.\"",
+      "options": [
+        "A. \"Over half of ride-hailing passengers previously owned at least two private cars.\"",
+        "B. \"Ride-hailing services have largely drawn travellers away from greener public and active transport modes.\"",
+        "C. \"Travel diaries across four major cities show over half of passengers would otherwise have taken a bus, subway, or bicycle.\""
+      ],
+      "correctIndex": 1,
+      "examinerNote": "考官评审点评：B 是高水准剑桥正确选项——把 `bus, subway, or bicycle` 优雅升维概括为 `greener public and active transport modes`，把 `would otherwise have taken` 转述为 `drawn travellers away from`，真正测出了读懂大意的能力！A 属于曲解原文；C 几乎逐字抄写原句，缺乏改写区分度，审题组会直接退稿。"
+    }
+  },
+  {
+    "week": 14,
+    "theme": "仿生工程、昆虫力学与材料科学",
+    "summary": "本周上新「仿生工程、昆虫力学与材料科学」专题：新增 Part 4 纳米布甲虫集水仿生拍灯、澳音风洞样本更改拆弹、鲨鱼皮减阻 20 秒扫读、5 组材料同替与考官实战命题。",
+    "buzzerLevel": {
+      "id": "bw_w14",
+      "audioId": "bw_w14",
+      "part": "Part 4",
+      "accentLabel": "英音 · UK",
+      "windowType": "路标换段窗",
+      "title": "纳米布沙漠甲虫的鞘翅集水机理",
+      "questionStem": "The Namib beetle's wing covers combine water-attracting bumps with waxy ________ that channel droplets toward its mouth.",
+      "targetHint": "盯住 bumps 之后的另一类微结构名词，防范光滑平面等错误预期词！",
+      "openerCue": "Looking closely at the beetle's textured wing covers under an electron microscope",
+      "closerCue": "Turning now to architectural trials in northern Chile",
+      "lines": [
+        {
+          "id": "bw_w14_1",
+          "speaker": "Lecturer",
+          "voice": "en-GB-RyanNeural",
+          "text": "In coastal deserts where annual rainfall barely exceeds ten millimetres, morning ocean fog provides a vital lifeline for hardy insects and small reptiles.",
+          "zh": "在年降水量几乎不超过十毫米的沿海沙漠中，清晨海雾为耐旱昆虫和小型爬行动物提供了关键生命线。",
+          "role": "cruise",
+          "tags": [
+            {
+              "phrase": "morning ocean fog",
+              "type": "anchor",
+              "note": "气候背景引入，巡航跟听即可"
+            }
+          ]
+        },
+        {
+          "id": "bw_w14_2",
+          "speaker": "Lecturer",
+          "voice": "en-GB-RyanNeural",
+          "text": "Looking closely at the beetle's textured wing covers under an electron microscope, engineers saw that its shell is not a uniform smooth shield at all.",
+          "zh": "在电子显微镜下细看甲虫带有纹理的鞘翅，工程师发现它的外壳根本不是一块均匀光滑的护盾。",
+          "role": "opener",
+          "tags": [
+            {
+              "phrase": "Looking closely at the beetle's textured wing covers under an electron microscope",
+              "type": "anchor",
+              "note": "路标词精准切入题干 wing covers 考点"
+            },
+            {
+              "phrase": "smooth shield",
+              "type": "trap",
+              "note": "not a... 明确否定的外观干扰词"
+            }
+          ]
+        },
+        {
+          "id": "bw_w14_3",
+          "speaker": "Lecturer",
+          "voice": "en-GB-RyanNeural",
+          "text": "Instead, microscopic water-attracting bumps capture misty droplets until they grow heavy enough to roll down slippery waxy troughs straight toward the insect's tilted mouth.",
+          "zh": "相反，微观亲水凸点会捕获雾气水滴，直到水滴足够重并顺着光滑的蜡质凹槽直接滚向昆虫倾斜的口器。",
+          "role": "answer",
+          "tags": [
+            {
+              "phrase": "water-attracting bumps",
+              "type": "anchor",
+              "note": "题干锚点落地，下一秒抓 waxy 后名词"
+            },
+            {
+              "phrase": "troughs",
+              "type": "answer",
+              "note": "黄金答案词：复数 troughs（凹槽）"
+            }
+          ]
+        },
+        {
+          "id": "bw_w14_4",
+          "speaker": "Lecturer",
+          "voice": "en-GB-RyanNeural",
+          "text": "Turning now to architectural trials in northern Chile, designers have begun weaving mesh fog nets inspired by this exact dual-surface pattern.",
+          "zh": "现在转向智利北部的建筑试验，设计师已开始编织受这种双重表面图案启发的网状捕雾网。",
+          "role": "closer",
+          "tags": [
+            {
+              "phrase": "Turning now to architectural trials in northern Chile",
+              "type": "anchor",
+              "note": "下边界换段路标，本题立刻关窗"
+            }
+          ]
+        }
+      ],
+      "followUpQ": {
+        "prompt": "甲虫鞘翅上与亲水凸点配合、把水滴导入嘴里的蜡质微结构是什么？",
+        "options": [
+          "A. 光滑护盾（smooth shield）",
+          "B. 蜡质凹槽（waxy troughs）",
+          "C. 捕雾网孔（mesh nets）"
+        ],
+        "answer": "B",
+        "explanation": "smooth shield 被 not 否定，mesh nets 属于下一段人类建筑模仿应用；第 3 句中 waxy troughs 直接承接 roll down ... toward the insect's mouth。"
+      }
+    },
+    "distractorClip": {
+      "id": "d_w14",
+      "audioId": "gym_d_w14",
+      "accentLabel": "澳音 · AU",
+      "trapCategory": "先说后改陷阱",
+      "scenario": "仿生机翼风洞测试材料临时变更",
+      "lines": [
+        {
+          "id": "dw14_1",
+          "speaker": "Engineer",
+          "voice": "en-AU-WilliamNeural",
+          "text": "We originally moulded our dragonfly-inspired drone wings out of rigid carbon fibre, which handled high speeds well enough. However, because rigid blades snapped whenever the prototype brushed a branch, we switched to flexible silicone veins for tomorrow's wind-tunnel run.",
+          "zh": "我们最初用刚性碳纤维模压仿蜻蜓无人机机翼，高速下表现尚可。然而因为刚性翼片一碰到树枝就断裂，我们为明天的风洞测试换成了柔性硅胶翅脉。",
+          "tags": [
+            {
+              "phrase": "rigid carbon fibre",
+              "type": "trap",
+              "note": "容易折断的初版材料，已被弃用"
+            },
+            {
+              "phrase": "flexible silicone",
+              "type": "answer",
+              "note": "明天测试最终选用的抗折断材料"
+            }
+          ]
+        }
+      ],
+      "question": "Why did the engineering team replace carbon fibre in their drone wing prototype?",
+      "options": [
+        "A. Carbon fibre was too heavy to generate enough lift.",
+        "B. Rigid wings broke easily after colliding with obstacles.",
+        "C. Silicone was significantly cheaper for wind-tunnel trials."
+      ],
+      "answer": "B",
+      "paraphrasePair": [
+        "rigid blades snapped whenever the prototype brushed a branch",
+        "broke easily after colliding with obstacles"
+      ],
+      "trapExplanation": "A（太重）与 C（更便宜）录音只字未提；snapped whenever it brushed a branch 精准同义替换为 broke easily after colliding with obstacles，选 B！"
+    },
+    "trapBlitzCards": [
+      {
+        "id": "tb_w14_1",
+        "skill": "听力 · 词性原词精准核验",
+        "source": "音频原话：\"By mimicking the serrated leading edge of owl feathers, fan makers managed to cut turbulent airflow noise by nearly forty percent.\"",
+        "claim": "题干：Studying the jagged edges of owl ______ helped engineers make quieter ventilation fans. (ONE WORD ONLY) → 拟填：feathers",
+        "isTrap": false,
+        "trapLabel": "✅ 原词复数无缝贴合，稳拿满分！",
+        "plainExplain": "serrated = jagged，录音原词复数 feathers 与空格完美匹配，严守单字限制与原词搬运铁律！"
+      },
+      {
+        "id": "tb_w14_2",
+        "skill": "阅读 · 比较属性偷换陷阱",
+        "source": "原文：\"Weight for weight, dragline spider silk can absorb roughly three times more impact energy than Kevlar, although synthetic factories still struggle to spin it as cheaply at industrial scale.\"",
+        "claim": "题干：\"Dragline spider silk is currently less expensive to manufacture on an industrial scale than Kevlar.\" → 判为 TRUE",
+        "isTrap": true,
+        "trapLabel": "💣 把「韧性优势」错当「量产成本优势」",
+        "plainExplain": "蜘蛛丝胜在吸能韧性（absorb impact energy），但转折词 although 后明写工厂仍难低成本量产，与题干 less expensive 直接相反，应判 FALSE！"
+      }
+    ],
+    "tfngItems": [
+      {
+        "id": "a_w14_1",
+        "topic": "物理机制反杀（FALSE）",
+        "passage": "Contrary to popular belief, geckos do not secrete sticky glue or rely on tiny suction cups to sprint across glass ceilings; their toe pads cling through millions of microscopic hairs generating weak intermolecular forces.",
+        "statement": "Geckos stay attached to smooth vertical glass primarily by releasing a natural adhesive fluid from their feet.",
+        "answer": "FALSE",
+        "trapType": "辟谣句反杀（do not secrete sticky glue vs releasing adhesive fluid）",
+        "keyDiff": "原文开篇 Contrary to popular belief 就明确否定分泌粘液（do not secrete sticky glue），真正原理是微观纤毛分子间作用力。",
+        "explanation": "sticky glue = natural adhesive fluid，原文明确否定这一常见误解，因此选 FALSE。"
+      },
+      {
+        "id": "a_w14_2",
+        "topic": "未提及工期信息（NOT GIVEN）",
+        "passage": "Inspired by the streamlined beak of a diving kingfisher, Japanese rail engineers redesigned the Shinkansen's nose cone, cutting tunnel exit booms while reducing electricity use by fifteen percent.",
+        "statement": "Adopting the kingfisher-inspired nose design increased the time required to build each Shinkansen train.",
+        "answer": "NOT GIVEN",
+        "trapType": "效果之外硬加生产周期维度",
+        "keyDiff": "原文只汇报了降噪（cutting tunnel exit booms）和省电 15% 两项收益，只字未提制造耗时。",
+        "explanation": "建造工期是否增加在原文中完全没有信息支撑，切忌主观臆断新造型更费工，选 NOT GIVEN。"
+      }
+    ],
+    "paraphrasePairs": [
+      {
+        "id": "pw14_1",
+        "category": "因果与机制",
+        "skill": "阅读",
+        "original": "biomimetic design",
+        "paraphrase": "engineering modelled on natural organisms",
+        "contextEn": "Biomimetic design allows architects to cool offices without energy-hungry chillers.",
+        "contextZh": "仿生设计让建筑师无需高耗能冷水机即可为办公楼降温。",
+        "note": "bio-（生物）+ mimetic（模仿）= 仿生学"
+      },
+      {
+        "id": "pw14_2",
+        "category": "学术与环保",
+        "skill": "阅读",
+        "original": "self-healing polymer",
+        "paraphrase": "plastic capable of sealing its own cracks",
+        "contextEn": "Embedded microcapsules turn an ordinary coating into a self-healing polymer.",
+        "contextZh": "嵌入微胶囊能将普通涂层转化为自修复聚合物。",
+        "note": "polymer = 聚合物/高分子材料"
+      },
+      {
+        "id": "pw14_3",
+        "category": "趋势与变化",
+        "skill": "听&读",
+        "original": "withstand extreme tension",
+        "paraphrase": "resist heavy pulling forces without tearing",
+        "contextEn": "Beetle-shell composites can withstand extreme tension while remaining remarkably light.",
+        "contextZh": "仿甲虫外壳复合材料能在保持极轻重量的同时承受极端拉力。",
+        "note": "withstand / endure = 经受住、耐受"
+      },
+      {
+        "id": "pw14_4",
+        "category": "数量与范围",
+        "skill": "阅读",
+        "original": "nanoscale ridges",
+        "paraphrase": "microscopically tiny raised lines",
+        "contextEn": "Nanoscale ridges on butterfly wings scatter blue wavelengths without any pigment.",
+        "contextZh": "蝴蝶翅膀上的纳米级脊线无需任何色素就能散射出蓝光。",
+        "note": "structural colour 仿生高频微结构描述词"
+      },
+      {
+        "id": "pw14_5",
+        "category": "观点与态度",
+        "skill": "听&读",
+        "original": "commercially viable",
+        "paraphrase": "practical and affordable enough to sell widely",
+        "contextEn": "Lab-grown mycelium foam is finally becoming commercially viable as protective packaging.",
+        "contextZh": "实验室培育的菌丝体泡沫终于作为防护包装具备了商业可行性。",
+        "note": "viable / feasible = 可行的（科研落地必考词）"
+      }
+    ],
+    "readingScanner": {
+      "id": "rs_w14",
+      "topic": "仿生材料学 · Biomimetic Materials",
+      "difficulty": "高难 8.0",
+      "targetSec": 15,
+      "title": "Why Sharkskin Texture Keeps Ship Hulls Clean Without Toxic Paint",
+      "questionStem": "Which sentence explains how microscopic grooves patterned after shark scales prevent barnacles and algae from gripping a vessel's underside?",
+      "scanAnchors": [
+        "barnacles / algae（海洋附着生物具体词）",
+        "microscopic grooves / riblets",
+        "prevent ... from gripping"
+      ],
+      "sentences": [
+        {
+          "id": "rs_w14_s1",
+          "text": "Marine vessels lose up to a fifth of their fuel efficiency once barnacles, mussels, and slimy algae colonise submerged steel hulls."
+        },
+        {
+          "id": "rs_w14_s2",
+          "text": "For decades, shipping fleets fought this build-up by coating hulls with copper-based biocidal paints that slowly leached toxins into coastal harbours."
+        },
+        {
+          "id": "rs_w14_s3",
+          "text": "Materials scientists noticed that fast-swimming sharks stay spotless because their skin is tiled with V-shaped dermal denticles whose tiny ridges move water too swiftly and offer too uneven a foothold for microscopic larvae to anchor."
+        },
+        {
+          "id": "rs_w14_s4",
+          "text": "Engineers replicated this micro-topography on flexible adhesive films that shipyard crews can apply directly over commercial container hulls."
+        },
+        {
+          "id": "rs_w14_s5",
+          "text": "Besides repelling marine organisms mechanically, the aligned grooves calm tiny boundary-layer eddies, trimming hydrodynamic drag by around five percent."
+        },
+        {
+          "id": "rs_w14_s6",
+          "text": "Hospitals have even adapted related micro-patterned plastics for door handles and bed rails to discourage bacteria from forming dense colonies."
+        }
+      ],
+      "targetSentenceId": "rs_w14_s3",
+      "eyeScanPath": "跳过第 1 句问题背景和第 2 句有毒铜漆，第 3 句一眼扫到 sharks stay spotless + because + dermal denticles + uneven a foothold for microscopic larvae to anchor，瞬间秒定！",
+      "paraphraseBridge": [
+        "prevent barnacles and algae from gripping a vessel's underside",
+        "move water too swiftly and offer too uneven a foothold for microscopic larvae to anchor"
+      ],
+      "verifyQ": {
+        "prompt": "精准度二级核验：根据第 3 句，鲨鱼皮肤上的齿状鳞片（dermal denticles）主要通过哪两种物理方式阻止海洋生物幼虫附着？",
+        "options": [
+          "A. 释放微量铜离子毒杀靠近船体的藻类孢子",
+          "B. 让表层水流过快且表面过于崎岖，使微观幼虫找不到稳固立足点",
+          "C. 在高速游动时持续脱落外层黏液带走藤壶"
+        ],
+        "answer": "B",
+        "explanation": "第 3 句给出纯物理机制：move water too swiftly（水流过快）+ too uneven a foothold（立足点过于崎岖），全程无毒无化学涂层。"
+      }
+    },
+    "preflightPredictor": {
+      "id": "pp_w14",
+      "skill": "阅读预判",
+      "questionType": "R6 单选",
+      "stemOnly": "What does the writer suggest is the main obstacle preventing gecko-inspired adhesives from replacing surgical stitches today?\nA. They lose gripping strength immediately on dry surfaces.\nB. Current synthetic pads struggle to bond reliably on wet internal tissues.\nC. Hospitals lack trained specialists to sterilise them.",
+      "predictPrompt": "还没读原文！看清题干核心词 `main obstacle` + `surgical stitches`（外科缝线），你应带着什么靶向雷达进原文扫描？",
+      "options": [
+        "A. 优先去第一段背景里找壁虎脚掌结构数据，无需看后面医疗应用段落。",
+        "B. 选项 C 里出现 hospitals 最贴近医学，可以直接锁定 C。",
+        "C. 迅速在文章后半段定位 surgical / medical / clinical 段落，紧盯转折词（however / yet / major hurdle）后指出的「潮湿环境 vs 干燥表面 vs 消毒难度」中的哪一项才是核心瓶颈！"
+      ],
+      "correctIndex": 2,
+      "actualExcerpt": "\"While dry synthetic gecko pads can hold heavy glass plates effortlessly in laboratory demos, surgeons point out that the main hurdle for clinical use is moisture: liquid films inside living organs weaken the dry intermolecular contact.\"",
+      "actualAnswer": "B",
+      "whyPredictionWins": "提前锁定「医疗应用段 + 转折词 hurdle」雷达，一眼撞见 main hurdle ... is moisture: liquid films inside living organs weaken contact，直接排除 A（干燥表面反而很强）和未提及的 C，秒选 B！"
+    },
+    "beTheExaminer": {
+      "id": "be_w14",
+      "skill": "担任听力考官",
+      "mission": "命题任务：根据下面这段关于白蚁丘仿生建筑（Eastgate Centre）的 Part 4 讲座原文，设计 1 道严守剑桥铁律（原词搬运 + 单字限制 + 题干干净同替）的填空题。",
+      "sourceText": "\"By studying how African termite mounds vent warm air through tall chimneys, architect Mick Pearce designed a Zimbabwean office block that stores cool night air inside thick concrete slabs, slashing energy bills without conventional air conditioning.\"",
+      "options": [
+        "A. \"Inspired by African termite mounds, the Zimbabwean building retains cool overnight air in dense ______ slabs to reduce power use.\" (ONE WORD ONLY — Answer: concrete)",
+        "B. \"Mick Pearce's office block achieves major energy ______ by copying termite ventilation.\" (ONE WORD ONLY — Answer: reduction)",
+        "C. \"The office block avoids installing ______ by mimicking termite chimneys.\" (ONE WORD ONLY — Answer: air conditioning)"
+      ],
+      "correctIndex": 0,
+      "examinerNote": "考官评审点评：A 满分过审！题干将 `stores` 改写为 `retains`、`thick` 改写为 `dense`，同时保证答案 `concrete` 100% 是录音原词且严守单字限制。B 违规迫使考生把动词 `slashing` 脑补改造成录音未出现的名词 `reduction`；C 的答案 `air conditioning` 为两个单词，直接违反 ONE WORD ONLY 规则！"
+    }
+  },
+  {
+    "week": 15,
+    "theme": "校园学术研讨、论文答辩与图书馆检索",
+    "summary": "本周上新「校园学术研讨、论文答辩与图书馆检索」专题：新增 Part 1 档案馆胶片室预约拍灯、英音论文答辩改期改室拆弹、引文追踪检索 20 秒扫读、5 组学术同替与考官实战命题。",
+    "buzzerLevel": {
+      "id": "bw_w15",
+      "audioId": "bw_w15",
+      "part": "Part 1",
+      "accentLabel": "美音 · US",
+      "windowType": "问句抛球窗",
+      "title": "档案馆特藏检索室预约编号",
+      "questionStem": "Archive reading-room seat reservation code: ________",
+      "targetHint": "过滤过期旧卡号，等管理员核对完新系统后报出的最终字母数字编码！",
+      "openerCue": "And what's the confirmation code I'll need at the security desk?",
+      "closerCue": "Lastly, remember you can only bring a pencil",
+      "lines": [
+        {
+          "id": "bw_w15_1",
+          "speaker": "Student",
+          "voice": "en-US-JennyNeural",
+          "text": "Hi, I'm a master's student in history and I'd like to reserve a microfilm reader in the special collections room for Wednesday afternoon.",
+          "zh": "你好，我是历史系硕士生，想预约周三下午特藏阅览室的一台缩微胶片阅读机。",
+          "role": "cruise",
+          "tags": [
+            {
+              "phrase": "microfilm reader",
+              "type": "anchor",
+              "note": "预约背景信息，尚未进入编码核对窗"
+            }
+          ]
+        },
+        {
+          "id": "bw_w15_2",
+          "speaker": "Student",
+          "voice": "en-US-JennyNeural",
+          "text": "And what's the confirmation code I'll need at the security desk? Last semester the library emailed me a reference starting with H-L-four-zero.",
+          "zh": "那我在安检台需要出示的确认码是什么？上学期图书馆给我发过一个以 HL40 开头的编号。",
+          "role": "opener",
+          "tags": [
+            {
+              "phrase": "And what's the confirmation code I'll need at the security desk?",
+              "type": "anchor",
+              "note": "问句抛球精准开窗，立刻准备记编码！"
+            },
+            {
+              "phrase": "H-L-four-zero",
+              "type": "trap",
+              "note": "上学期的旧前缀干扰项，切勿抢写"
+            }
+          ]
+        },
+        {
+          "id": "bw_w15_3",
+          "speaker": "Librarian",
+          "voice": "en-US-GuyNeural",
+          "text": "We upgraded our booking portal in January, so your new reservation code is A-R-seven-nine-two—that's Alpha, Romeo, seven, nine, two.",
+          "zh": "我们一月份升级了预约系统，所以你的新预约码是 AR792——也就是 A、R、7、9、2。",
+          "role": "answer",
+          "tags": [
+            {
+              "phrase": "new reservation code",
+              "type": "anchor",
+              "note": "精确命中题干 reservation code"
+            },
+            {
+              "phrase": "A-R-seven-nine-two",
+              "type": "answer",
+              "note": "黄金答案窗：AR792"
+            }
+          ]
+        },
+        {
+          "id": "bw_w15_4",
+          "speaker": "Librarian",
+          "voice": "en-US-GuyNeural",
+          "text": "Lastly, remember you can only bring a pencil and your laptop inside—ink pens and water bottles must stay in the hallway lockers.",
+          "zh": "最后，记得里面只能带铅笔和笔记本电脑——墨水笔和水瓶必须留在走廊储物柜里。",
+          "role": "closer",
+          "tags": [
+            {
+              "phrase": "Lastly, remember you can only bring a pencil",
+              "type": "anchor",
+              "note": "下边界收尾提示，本题立刻关窗"
+            }
+          ]
+        }
+      ],
+      "followUpQ": {
+        "prompt": "学生在安检台需要出示的最新特藏阅览室预约码是什么？",
+        "options": [
+          "A. HL40",
+          "B. AR792",
+          "C. AR972"
+        ],
+        "answer": "B",
+        "explanation": "HL40 是上学期的旧编号格式；系统升级后管理员明确念出并复核了新编码 A-R-7-9-2（AR792）。"
+      }
+    },
+    "distractorClip": {
+      "id": "d_w15",
+      "audioId": "gym_d_w15",
+      "accentLabel": "英音 · UK",
+      "trapCategory": "预算与时间反转",
+      "scenario": "硕士论文模拟答辩教室与时间双修正",
+      "lines": [
+        {
+          "id": "dw15_1",
+          "speaker": "Supervisor",
+          "voice": "en-GB-RyanNeural",
+          "text": "Just to confirm your mock thesis viva tomorrow: we originally booked Seminar Room 305 at two o'clock, didn't we?",
+          "zh": "确认一下你明天的硕士论文模拟答辩：我们原本约在两点钟的 305 研讨室，对吧？",
+          "tags": [
+            {
+              "phrase": "Seminar Room 305 at two o'clock",
+              "type": "trap",
+              "note": "originally booked 引出的原始安排干扰项"
+            }
+          ]
+        },
+        {
+          "id": "dw15_2",
+          "speaker": "Administrator",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Actually, the department moved the external examiner's train pickup, so we've pushed your mock viva back to three-fifteen, and because 305 has projector repairs, you'll be in Room 214 instead.",
+          "zh": "其实系里调整了校外评审的接站时间，所以我们把你的模拟答辩推迟到了三点十五分，而且 305 教室正在修投影仪，你们改去 214 室。",
+          "tags": [
+            {
+              "phrase": "three-fifteen",
+              "type": "answer",
+              "note": "最终答辩时间 3:15"
+            },
+            {
+              "phrase": "Room 214",
+              "type": "answer",
+              "note": "最终答辩教室 214"
+            }
+          ]
+        }
+      ],
+      "question": "When and where will the student's mock thesis defence now take place?",
+      "options": [
+        "A. 2:00 p.m. in Room 214",
+        "B. 3:15 p.m. in Room 305",
+        "C. 3:15 p.m. in Room 214"
+      ],
+      "answer": "C",
+      "paraphrasePair": [
+        "pushed your mock viva back to three-fifteen ... in Room 214 instead",
+        "mock thesis defence now take place"
+      ],
+      "trapExplanation": "注意英式学术高频同替：viva = oral thesis defence（论文口头答辩）；时间从 2:00 推迟到 3:15，教室从 305 改到 214，双更新选 C！"
+    },
+    "trapBlitzCards": [
+      {
+        "id": "tb_w15_1",
+        "skill": "听力 · 导师姓氏拼写纠错",
+        "source": "音频原话：\"You'll submit your ethics checklist to Dr. M-A-C-L-E-O-D—no, sorry, she spells it without the A, so it's M-C-L-E-O-D.\"",
+        "claim": "拟填导师姓氏：Macleod",
+        "isTrap": true,
+        "trapLabel": "💣 拼写中途删字母陷阱",
+        "plainExplain": "说话人念完 MACLEOD 后立刻用 without the A 修正，正确拼写是 Mcleod，差一个字母直接失分！"
+      },
+      {
+        "id": "tb_w15_2",
+        "skill": "阅读 · 引述观点 vs 作者立场",
+        "source": "原文：\"Some library directors claim that automated citation tools make students lazy, yet our five-year audit revealed that undergraduates using reference managers made fewer formatting mistakes and spent more time evaluating source credibility.\"",
+        "claim": "题干：\"The writer agrees with library directors that citation software reduces students' academic effort.\" → 判为 NO",
+        "isTrap": false,
+        "trapLabel": "✅ 精准区分 Some directors 与作者 yet 后实证反驳！",
+        "plainExplain": "作者用 yet 后的五年审计数据证明软件让学生错误更少、花更多时间核查文献可信度，与部分馆长的负面指责相反，判 NO 满分！"
+      }
+    ],
+    "tfngItems": [
+      {
+        "id": "a_w15_1",
+        "topic": "学术制度同义还原（TRUE）",
+        "passage": "When leading journals adopted double-blind peer review—concealing both the authors' names and their university affiliations from referees—acceptance rates for papers from lesser-known institutions rose measurably.",
+        "statement": "Hiding authors' identities and institutional backgrounds from reviewers improved publication chances for scholars at less prestigious universities.",
+        "answer": "TRUE",
+        "trapType": "破折号解释同替（concealing = hiding；lesser-known institutions = less prestigious universities）",
+        "keyDiff": "acceptance rates rose measurably = improved publication chances。",
+        "explanation": "破折号内对双盲审稿的解释与题干完全吻合，知名度较低院校的录用率显著上升，选 TRUE。"
+      },
+      {
+        "id": "a_w15_2",
+        "topic": "绝对处置结果矛盾（FALSE）",
+        "passage": "Although the university library digitised its entire run of nineteenth-century engineering journals to widen remote access, the bound paper volumes were transferred to a climate-controlled off-site repository rather than discarded.",
+        "statement": "Once the nineteenth-century engineering journals were scanned online, the library disposed of the original printed copies.",
+        "answer": "FALSE",
+        "trapType": "直接反义否定（rather than discarded vs disposed of）",
+        "keyDiff": "原文明写装订纸本转移到了恒温异地书库而未丢弃（rather than discarded），与 disposed of 正面冲突。",
+        "explanation": "dispose of = discard（丢弃处理），与原文 transferred to a climate-controlled repository rather than discarded 完全相反，选 FALSE。"
+      }
+    ],
+    "paraphrasePairs": [
+      {
+        "id": "pw15_1",
+        "category": "听力高频场景",
+        "skill": "听力",
+        "original": "literature review",
+        "paraphrase": "critical survey of previous published research",
+        "contextEn": "Your literature review should highlight unresolved debates rather than just list summaries.",
+        "contextZh": "你的文献综述应当突出尚未解决的学术争论，而不仅仅是罗列摘要。",
+        "note": "Part 3 论文讨论最高频核心环节词"
+      },
+      {
+        "id": "pw15_2",
+        "category": "观点与态度",
+        "skill": "听&读",
+        "original": "methodological flaw",
+        "paraphrase": "weakness in how a study was designed",
+        "contextEn": "The external examiner spotted a subtle methodological flaw in the control-group selection.",
+        "contextZh": "校外评审指出了对照组筛选中一处隐蔽的方法学缺陷。",
+        "note": "flaw / defect / shortcoming = 缺陷漏洞"
+      },
+      {
+        "id": "pw15_3",
+        "category": "因果与机制",
+        "skill": "阅读",
+        "original": "corroborate a hypothesis",
+        "paraphrase": "provide independent evidence supporting a theory",
+        "contextEn": "Field recordings from three separate islands helped corroborate the linguist's hypothesis.",
+        "contextZh": "来自三座独立岛屿的田野录音帮助印证了这位语言学家的假说。",
+        "note": "corroborate / substantiate = 佐证、印证"
+      },
+      {
+        "id": "pw15_4",
+        "category": "趋势与变化",
+        "skill": "阅读",
+        "original": "interdisciplinary seminar",
+        "paraphrase": "discussion uniting scholars from multiple fields",
+        "contextEn": "An interdisciplinary seminar brought hydrologists and urban historians around one table.",
+        "contextZh": "一场跨学科研讨会把水文学家和城市史学家聚到了同一张桌前。",
+        "note": "interdisciplinary = 跨学科的"
+      },
+      {
+        "id": "pw15_5",
+        "category": "数量与范围",
+        "skill": "听&读",
+        "original": "narrow the scope",
+        "paraphrase": "restrict the breadth of a research topic",
+        "contextEn": "Her supervisor advised her to narrow the scope from national policy to a single coastal port.",
+        "contextZh": "导师建议她把选题范围从国家政策缩小到单个沿海港口。",
+        "note": "scope = 研究范围（Part 3 导师常给的修改建议）"
+      }
+    ],
+    "readingScanner": {
+      "id": "rs_w15",
+      "topic": "高等教育与情报学 · Academic Information Studies",
+      "difficulty": "基础 6.5",
+      "targetSec": 12,
+      "title": "Why Citation Chaining Beats Keyword Searches Alone",
+      "questionStem": "Which sentence explains why relying strictly on modern search terms can fail to retrieve influential older research papers?",
+      "scanAnchors": [
+        "modern search terms / keywords",
+        "older research papers / earlier studies",
+        "fail to retrieve / miss"
+      ],
+      "sentences": [
+        {
+          "id": "rs_w15_s1",
+          "text": "When undergraduates begin researching a dissertation chapter, most instinctively type two or three phrases into an online academic database."
+        },
+        {
+          "id": "rs_w15_s2",
+          "text": "Keyword queries work efficiently for recent journal articles that share standardised contemporary terminology."
+        },
+        {
+          "id": "rs_w15_s3",
+          "text": "Academic librarians, however, routinely coach graduate researchers to supplement database queries with 'citation chaining'—following both backward footnotes and forward citation links."
+        },
+        {
+          "id": "rs_w15_s4",
+          "text": "This extra step is essential because scholarly vocabulary evolves across decades, meaning a keyword search using today's labels will completely overlook pioneering papers written under outdated disciplinary names."
+        },
+        {
+          "id": "rs_w15_s5",
+          "text": "Tracing who later cited a landmark 1970s study also alerts students immediately if subsequent experiments refuted its conclusions."
+        },
+        {
+          "id": "rs_w15_s6",
+          "text": "Combining targeted keywords with two rounds of citation chaining typically uncovers a broader, more balanced bibliography in half the time."
+        }
+      ],
+      "targetSentenceId": "rs_w15_s4",
+      "eyeScanPath": "扫出因果词 because（第 4 句），一眼抓到 today's labels 与 completely overlook pioneering papers written under outdated disciplinary names，瞬间锁死！",
+      "paraphraseBridge": [
+        "relying strictly on modern search terms can fail to retrieve influential older research papers",
+        "a keyword search using today's labels will completely overlook pioneering papers written under outdated disciplinary names"
+      ],
+      "verifyQ": {
+        "prompt": "精准度二级核验：根据第 4 句，单纯用今天的关键词检索为什么会漏掉早期开拓性论文？",
+        "options": [
+          "A. 早期论文大多没有被扫描上传到网络数据库",
+          "B. 学术术语会随年代演变，早期论文使用的是如今已过时的学科名称",
+          "C. 学术数据库默认隐藏发表超过二十年的文章"
+        ],
+        "answer": "B",
+        "explanation": "第 4 句明确指出 scholarly vocabulary evolves across decades ... written under outdated disciplinary names，导致现代标签搜不到它们。"
+      }
+    },
+    "preflightPredictor": {
+      "id": "pp_w15",
+      "skill": "听力预判",
+      "questionType": "L1 填空",
+      "stemOnly": "Draft dissertation chapters must be uploaded in ______ format before Friday at 5 p.m. (ONE WORD ONLY)",
+      "predictPrompt": "还没听录音！看准 `in ______ format`，开听前 3 秒你能锁定哪类答案与典型干扰？",
+      "options": [
+        "A. 填一个表示截止星期的日期词，如 Thursday。",
+        "B. 填一种文件格式简称或名词（如 PDF / Word / digital），并高度警惕导师先说「平时发草稿大家习惯用哪种格式，但最终提交系统只认另一种格式」的反转陷阱！",
+        "C. 填一个表示页数上限的数字。"
+      ],
+      "correctIndex": 1,
+      "actualExcerpt": "\"While we've been swapping editable Word documents during tutorials, the university repository won't accept those for formal review, so please upload your chapters in PDF format before five on Friday.\"",
+      "actualAnswer": "PDF",
+      "whyPredictionWins": "in ___ format 直接锁死文件类型，提前预判 Word 只是日常修改炮灰，听见 won't accept 后秒抓正式提交格式 PDF！"
+    },
+    "beTheExaminer": {
+      "id": "be_w15",
+      "skill": "担任阅读考官",
+      "mission": "命题任务：根据下面这段关于大学研讨课（seminar）研究的原文，编写 1 道合格的「R4 摘要填空题（ONE WORD ONLY）」（确保上下文同替自然、空格词性语法无懈可击且答案一字不改）。",
+      "sourceText": "\"Observational studies in three British universities showed that when tutors paused for five full seconds after asking an open question, contributions from quieter students nearly doubled.\"",
+      "options": [
+        "A. \"Research at British universities found that a five-second ______ from tutors encouraged quieter students to speak up.\" (Answer: pausing)",
+        "B. \"When tutors waited five seconds after an open question, quieter students made almost twice as many ______.\" (Answer: spoken comments)",
+        "C. \"Waiting five seconds after posing an open question roughly doubled the ______ made by less vocal students.\" (Answer: contributions)"
+      ],
+      "correctIndex": 2,
+      "examinerNote": "考官评审点评：C 符合剑桥高标摘要命题：将 `tutors paused` 改写为 `Waiting`、`quieter students` 改写为 `less vocal students`、`nearly doubled` 改写为 `roughly doubled`，同时保留录音/原文原词复数 `contributions` 且严格单字！A 违规强迫考生将动词过去式 `paused` 改写成 `pausing`；B 答案 `spoken comments` 为两词且非原文原词。"
+    }
+  },
+  {
+    "week": 16,
+    "theme": "全球旅游生态、地质公园与慢旅行",
+    "summary": "本周上新「全球旅游生态、地质公园与慢旅行」专题：新增 Part 2 火山地质公园步道限流拍灯、美音摆渡车适用人群拆弹、联合国地质公园 20 秒扫读、5 组生态旅居同替与考官实战命题。",
+    "buzzerLevel": {
+      "id": "bw_w16",
+      "audioId": "bw_w16",
+      "part": "Part 2",
+      "accentLabel": "澳音 · AU",
+      "windowType": "夹心范围窗",
+      "title": "火山地质公园生态步道限流规则",
+      "questionStem": "To protect fragile volcanic moss along the Rim Trail, hikers are forbidden from carrying metal-tipped ________.",
+      "targetHint": "用上边界 Rim Trail 与下边界 About our evening stargazing camp 框住被禁止携带的金属尖头装备！",
+      "openerCue": "Before you set off along the high Rim Trail this morning",
+      "closerCue": "Now, about our evening stargazing camp",
+      "lines": [
+        {
+          "id": "bw_w16_1",
+          "speaker": "Ranger",
+          "voice": "en-AU-NatashaNeural",
+          "text": "Good morning hikers, and welcome to Basalt Ridge Geopark—we've got crisp autumn sunshine today and visibility stretching forty kilometres across the crater.",
+          "zh": "各位徒步者早上好，欢迎来到玄武岩脊地质公园——今天秋高气爽，越过火山口的能见度高达四十公里。",
+          "role": "cruise",
+          "tags": [
+            {
+              "phrase": "Basalt Ridge Geopark",
+              "type": "anchor",
+              "note": "开场天气问候巡航区，先盯住题干 Rim Trail"
+            }
+          ]
+        },
+        {
+          "id": "bw_w16_2",
+          "speaker": "Ranger",
+          "voice": "en-AU-NatashaNeural",
+          "text": "Before you set off along the high Rim Trail this morning, please note that lightweight tripods are fine for photography provided you stay on the boardwalk.",
+          "zh": "今天上午大家沿高处火山口环线步道出发前请注意，只要待在木栈道上，携带轻便三脚架拍照是完全允许的。",
+          "role": "bait",
+          "tags": [
+            {
+              "phrase": "Before you set off along the high Rim Trail this morning",
+              "type": "anchor",
+              "note": "上边界开窗信号落地！"
+            },
+            {
+              "phrase": "lightweight tripods",
+              "type": "trap",
+              "note": "允许携带的装备，不是 forbidden 禁用项"
+            }
+          ]
+        },
+        {
+          "id": "bw_w16_3",
+          "speaker": "Ranger",
+          "voice": "en-AU-NatashaNeural",
+          "text": "However, because delicate volcanic moss takes decades to regrow once punctured, metal-tipped poles are strictly prohibited anywhere beyond the visitor gate.",
+          "zh": "不过由于脆弱的火山苔藓一旦被戳破需要几十年才能再生，游客大门以外的任何区域都严禁使用金属尖头登山杖。",
+          "role": "answer",
+          "tags": [
+            {
+              "phrase": "metal-tipped",
+              "type": "anchor",
+              "note": "精准复现题干限定词，紧盯下一单词"
+            },
+            {
+              "phrase": "poles",
+              "type": "answer",
+              "note": "黄金答案词：复数 poles（登山杖）"
+            }
+          ]
+        },
+        {
+          "id": "bw_w16_4",
+          "speaker": "Ranger",
+          "voice": "en-AU-NatashaNeural",
+          "text": "Now, about our evening stargazing camp, warm wool blankets and herbal tea will be waiting at the lower meadow shelter from eight o'clock.",
+          "zh": "好了，关于今晚的观星营地，八点起山脚草坪庇护所就会备好暖和的羊毛毯和花草茶。",
+          "role": "closer",
+          "tags": [
+            {
+              "phrase": "Now, about our evening stargazing camp",
+              "type": "anchor",
+              "note": "下边界切话题信号，本题立刻关窗"
+            }
+          ]
+        }
+      ],
+      "followUpQ": {
+        "prompt": "为了保护火山苔藓不被戳破，步道严禁徒步者携带哪种金属尖头物品？",
+        "options": [
+          "A. 轻便相机三脚架（lightweight tripods）",
+          "B. 金属尖头登山杖（metal-tipped poles）",
+          "C. 露营帐篷地钉（tent pegs）"
+        ],
+        "answer": "B",
+        "explanation": "三脚架明确被允许（fine for photography），真正被 strictly prohibited 禁止的是 metal-tipped poles。"
+      }
+    },
+    "distractorClip": {
+      "id": "d_w16",
+      "audioId": "gym_d_w16",
+      "accentLabel": "美音 · US",
+      "trapCategory": "人群归属错位",
+      "scenario": "国家地质公园免费电动摆渡车使用资格",
+      "lines": [
+        {
+          "id": "dw16_1",
+          "speaker": "Guide",
+          "voice": "en-US-JennyNeural",
+          "text": "Our solar-powered canyon shuttle runs every twenty minutes from the railway station. Day-trippers arriving by private car pay a five-dollar fare, and regional pass holders get half off, while anyone showing a same-day intercity train ticket rides completely free as part of our slow-travel incentive.",
+          "zh": "我们的太阳能峡谷摆渡车每二十分钟从火车站发一班。自驾前来的一日游游客需付五美元车费，区域通票持有者半价，而凡出示当日城际火车票的游客均可完全免费乘坐，作为我们的慢旅行鼓励政策。",
+          "tags": [
+            {
+              "phrase": "private car pay a five-dollar fare",
+              "type": "trap",
+              "note": "自驾游客需全价付费"
+            },
+            {
+              "phrase": "regional pass holders get half off",
+              "type": "trap",
+              "note": "通票持有者只是半价而非免费"
+            },
+            {
+              "phrase": "same-day intercity train ticket rides completely free",
+              "type": "answer",
+              "note": "真正享受免费摆渡的群体"
+            }
+          ]
+        }
+      ],
+      "question": "Who is entitled to use the canyon shuttle bus free of charge?",
+      "options": [
+        "A. visitors travelling to the park by intercity train that day",
+        "B. tourists holding a regional geopark pass",
+        "C. day-trippers who park their cars near the station"
+      ],
+      "answer": "A",
+      "paraphrasePair": [
+        "showing a same-day intercity train ticket rides completely free",
+        "entitled to use ... free of charge ... travelling by intercity train that day"
+      ],
+      "trapExplanation": "三类人群三档票价：自驾全价 $5（C 排除），区域通票半价（B 排除），唯独凭当日城际火车票完全免费，选 A！"
+    },
+    "trapBlitzCards": [
+      {
+        "id": "tb_w16_1",
+        "skill": "听力 · 团体折扣人数门槛陷阱",
+        "source": "音频原话：\"Guided glacier walks cost €35 per adult, or €28 each if you book a private group of at least six people—for your party of four, the standard rate still applies.\"",
+        "claim": "题干问这位来电者四人同行（party of four）的单人费用 → 拟填：€28",
+        "isTrap": true,
+        "trapLabel": "💣 忽略团体起订人数门槛陷阱",
+        "plainExplain": "€28 需要至少六人成团（at least six），来电者只有四人，录音明确点出 standard rate still applies，正确单价应为 €35！"
+      },
+      {
+        "id": "tb_w16_2",
+        "skill": "阅读 · 慢旅行减排机制核验",
+        "source": "原文：\"Travellers who extend a single regional rail journey from four days to two weeks cut their per-day transport emissions dramatically while spending a higher share of their budget in locally owned guesthouses.\"",
+        "claim": "题干：\"Staying longer in one region via rail lowers daily travel-related carbon emissions and channels more money to local accommodation providers.\" → 判为 TRUE",
+        "isTrap": false,
+        "trapLabel": "✅ 环保与本地经济双收益精准对应！",
+        "plainExplain": "extend ... cut per-day transport emissions = lowers daily carbon emissions；spending higher share in locally owned guesthouses = channels more money to local accommodation providers，判 TRUE 稳稳得分！"
+      }
+    ],
+    "tfngItems": [
+      {
+        "id": "a_w16_1",
+        "topic": "门票价格无依据比较（NOT GIVEN）",
+        "passage": "Volcanic geoparks in both Iceland and New Zealand manage heavy summer visitor flows through timed boardwalk access and mandatory safety briefings around active geothermal vents.",
+        "statement": "Geoparks in Iceland charge higher entrance fees than comparable volcanic parks in New Zealand.",
+        "answer": "NOT GIVEN",
+        "trapType": "管理措施并列硬造价格比较",
+        "keyDiff": "原文只说明冰岛和新西兰地质公园都采取定时栈道与安全宣讲来控流，从未提过门票收费或价格高低。",
+        "explanation": "文中压根没有出现门票费用（entrance fees）相关信息，更不存在两国票价对比，选 NOT GIVEN。"
+      },
+      {
+        "id": "a_w16_2",
+        "topic": "措施效果精准对应（TRUE）",
+        "passage": "Replacing unrestricted coach arrivals with staggered online entry slots reduced foot traffic peaks on the coastal basalt columns by half, allowing lichen patches along trail margins to recover.",
+        "statement": "Spreading visitor entry times through advance online booking lowered peak crowding and helped coastal plant growth rebound.",
+        "answer": "TRUE",
+        "trapType": "多词同替（staggered online entry slots = spreading entry times；lichen recover = plant growth rebound）",
+        "keyDiff": "reduced foot traffic peaks by half = lowered peak crowding。",
+        "explanation": "分时段网上预约削峰减半并促成步道边缘地衣恢复，与题干表述完全吻合，选 TRUE。"
+      }
+    ],
+    "paraphrasePairs": [
+      {
+        "id": "pw16_1",
+        "category": "学术与环保",
+        "skill": "阅读",
+        "original": "overtourism backlash",
+        "paraphrase": "local opposition to excessive visitor numbers",
+        "contextEn": "Severe overtourism backlash prompted several island towns to cap daily cruise arrivals.",
+        "contextZh": "本地居民对过度旅游的强烈抵制促使多座海岛城镇限制每日邮轮到港人数。",
+        "note": "overtourism = 过度旅游（剑雅环保旅游新热点词）"
+      },
+      {
+        "id": "pw16_2",
+        "category": "听力高频场景",
+        "skill": "听&读",
+        "original": "off-peak itinerary",
+        "paraphrase": "travel plan scheduled outside busy holiday seasons",
+        "contextEn": "Choosing an off-peak itinerary lets slow travellers enjoy mountain villages without queues.",
+        "contextZh": "选择错峰行程能让慢旅行者在没有排队的氛围里细品山村风光。",
+        "note": "off-peak（淡季/非高峰）vs peak（旺季/高峰）"
+      },
+      {
+        "id": "pw16_3",
+        "category": "趋势与变化",
+        "skill": "听&读",
+        "original": "economic leakage",
+        "paraphrase": "tourist spending flowing out to overseas chains",
+        "contextEn": "All-inclusive foreign resorts often cause high economic leakage, leaving little income for nearby villages.",
+        "contextZh": "外资全包式度假村常造成严重的经济漏损，几乎不给周边村庄留下收入。",
+        "note": "生态旅游高频概念：旅游收入外流"
+      },
+      {
+        "id": "pw16_4",
+        "category": "因果与机制",
+        "skill": "阅读",
+        "original": "geological heritage",
+        "paraphrase": "distinctive rock formations of scientific value",
+        "contextEn": "Protecting geological heritage requires educating tourists not to pocket fossil fragments.",
+        "contextZh": "保护地质遗产需要引导游客不要把化石碎片揣进兜里带走。",
+        "note": "geological / landform = 地质与地貌遗产"
+      },
+      {
+        "id": "pw16_5",
+        "category": "数量与范围",
+        "skill": "听力",
+        "original": "carrying capacity",
+        "paraphrase": "maximum crowd a site can sustain without damage",
+        "contextEn": "Park rangers calculate each canyon's carrying capacity before issuing summer hiking permits.",
+        "contextZh": "公园护林员在发放夏季徒步许可前会先测算每条峡谷的环境承载力。",
+        "note": "carrying capacity = 生态承载上限"
+      }
+    ],
+    "readingScanner": {
+      "id": "rs_w16",
+      "topic": "生态旅游与地质学 · Ecotourism & Geology",
+      "difficulty": "基础 6.5",
+      "targetSec": 13,
+      "title": "How UNESCO Global Geoparks Turn Conservation into Rural Livelihoods",
+      "questionStem": "Which sentence explains the specific community mechanism that turns local residents into active guardians of rock and fossil sites?",
+      "scanAnchors": [
+        "local residents / villagers",
+        "active guardians / protect",
+        "training / geo-guides（具体生计机制词）"
+      ],
+      "sentences": [
+        {
+          "id": "rs_w16_s1",
+          "text": "Unlike traditional national parks that sometimes fence off wilderness entirely from nearby farms, UNESCO Global Geoparks are designed as living landscapes where geology and rural life intersect."
+        },
+        {
+          "id": "rs_w16_s2",
+          "text": "To qualify for designation, a region must showcase rock formations, volcanic craters, or fossil beds of international scientific significance."
+        },
+        {
+          "id": "rs_w16_s3",
+          "text": "Yet prestigious labels alone rarely halt illegal fossil quarrying when rural towns face high youth unemployment."
+        },
+        {
+          "id": "rs_w16_s4",
+          "text": "Successful geoparks therefore link conservation funding directly to year-round slow-travel hospitality rather than brief summer bus tours."
+        },
+        {
+          "id": "rs_w16_s5",
+          "text": "By training local farmers and artisans as certified geo-guides and branding regional honey, ceramics, and trails with the park seal, managers give villagers a direct financial stake in keeping fragile cliffs and fossil beds intact."
+        },
+        {
+          "id": "rs_w16_s6",
+          "text": "Every four years, independent inspectors re-evaluate each park to confirm that both conservation standards and local community benefits remain on track."
+        }
+      ],
+      "targetSentenceId": "rs_w16_s5",
+      "eyeScanPath": "扫出实体人群词 local farmers and artisans 与关键动作 training ... as certified geo-guides ... direct financial stake in keeping fragile cliffs and fossil beds intact，第 5 句一击命中！",
+      "paraphraseBridge": [
+        "turns local residents into active guardians of rock and fossil sites",
+        "training local farmers and artisans as certified geo-guides ... give villagers a direct financial stake in keeping fragile cliffs and fossil beds intact"
+      ],
+      "verifyQ": {
+        "prompt": "精准度二级核验：根据第 5 句，地质公园如何让当地村民自觉保护脆弱崖壁和化石层？",
+        "options": [
+          "A. 对进入地质区域的村民征收高额土地环保税",
+          "B. 将村民培训为持证地质向导并赋予本地农产品公园认证品牌，使其保护地质遗迹直接获得经济收益",
+          "C. 雇佣外部安保公司全天候用围栏封锁全部化石区"
+        ],
+        "answer": "B",
+        "explanation": "第 5 句点出核心激励：培训为 certified geo-guides + 给本地蜂蜜陶瓷贴公园品牌印章，让村民拥有直接经济利益（direct financial stake）去守护地质遗迹。"
+      }
+    },
+    "preflightPredictor": {
+      "id": "pp_w16",
+      "skill": "阅读预判",
+      "questionType": "R1 判断",
+      "stemOnly": "Slow-travel railway packages across the Alps proved far more profitable for regional hotels than weekend budget-flight breaks.",
+      "predictPrompt": "还没看原文！看到题干里鲜明的比较结构 `far more profitable ... than ...`，你进原文定位时最该死盯哪两个结果？",
+      "options": [
+        "A. 比较级是 T/F/NG 最高产的考点雷区！先核实原文是否真的把两者放在「酒店利润（profitable）」这一同一维度下做了对比：若只提了慢旅行环保却压根没跟廉航周末游比利润，立刻选 NOT GIVEN；若明确写出谁赚更多则对应判 TRUE 或 FALSE！",
+        "B. 只要题干出现比较级 far more ... than，99% 都是 FALSE，不用看原文直接选。",
+        "C. 只要原文同时出现了 Alps 和 budget-flight 两个词，就能立刻判 TRUE。"
+      ],
+      "correctIndex": 0,
+      "actualExcerpt": "\"While alpine rail pass holders stayed an average of five nights compared with two for budget-flight visitors, tourism boards have not yet published audited figures comparing net hotel profit margins between the two groups.\"",
+      "actualAnswer": "NOT GIVEN",
+      "whyPredictionWins": "提前给比较级贴上「核对比较维度」标签：原文只比了住宿晚数（5 nights vs 2 nights），明写尚未公布酒店净利润对比（not yet published audited figures comparing net hotel profit margins），3 秒果断拿下 NOT GIVEN！"
+    },
+    "beTheExaminer": {
+      "id": "be_w16",
+      "skill": "担任听力考官",
+      "mission": "命题任务：为下面这道 Part 1 生态露营预订题，写一段最标准的「先旧后新、清晰确认」自我纠正脚本（目标答案：预订 3 晚，周四至周日）。",
+      "sourceText": "Booking Form Q6 — Number of nights at Eco-Lodge: ______ (Target Answer: 3)",
+      "options": [
+        "A. \"We'd like to stay three nights—yes, three nights total, definitely three.\"",
+        "B. \"I initially planned to book two nights arriving Friday, oh hang on, the slow coastal train only reaches the valley on Thursday afternoon, so let's make it three nights instead, checking out Sunday morning.\"",
+        "C. \"Either two nights or three nights would suit us, depending on whether it rains on Thursday.\""
+      ],
+      "correctIndex": 1,
+      "examinerNote": "考官评审点评：B 是标准的剑桥 Part 1 满分脚本——先由 `initially planned` 抛出合理炮灰数字（two nights），再用 `oh hang on` 结合真实慢旅行火车班次理由推翻旧值，明确敲定 `three nights instead` 并补上 `checking out Sunday morning` 闭环确认！A 零干扰无区分度；C 未拍板导致无唯一答案。"
+    }
+  }
+]

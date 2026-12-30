@@ -3900,3 +3900,117 @@ button, input, select, textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== V2.4 WEEKLY AUTO-UPDATE BANNER & VERSION PILL ==================== */
+.site-ver-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #edf4ff;
+  border: 1px solid #bcd4f4;
+  color: var(--listen);
+  font-size: 11.5px;
+  font-weight: 800;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+.weekly-drop-banner {
+  border-left: 5px solid #5b35b5;
+  background: linear-gradient(135deg, #ffffff 0%, #f7f4ff 55%, #fef9f0 100%);
+}
+
+.weekly-drop-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.weekly-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.weekly-live-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #5b35b5;
+  color: #ffffff;
+  font-size: 11.8px;
+  font-weight: 800;
+}
+
+.weekly-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.weekly-summary {
+  margin: 0 0 10px;
+  font-size: 13.4px;
+  color: var(--ink-2);
+  max-width: 720px;
+}
+
+.weekly-stat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.weekly-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #ddd2f8;
+  color: #462791;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.weekly-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 440px;
+}
+
+.weekly-history-drawer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed #d3c7f5;
+  display: grid;
+  gap: 8px;
+}
+
+.weekly-history-item {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.weekly-hist-ver {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: #1b2430;
+  color: #ffd98a;
+  font-family: var(--font-mono);
+  font-size: 11.2px;
+  font-weight: 800;
+  margin-right: 7px;
+}

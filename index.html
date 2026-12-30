@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IELTS Decode · 雅思听读破题工坊（要领 · 精讲 · 实战 · 举一反三）</title>
   <meta name="description" content="专注雅思听力6大题型与阅读7大题型的做题要领技巧、互动范例精讲、真题级实战演练与举一反三变式迁移训练网站。" />
-  <link rel="stylesheet" href="styles.css?v=2.3.0" />
+  <link rel="stylesheet" href="styles.css?v=2.4.0" />
 </head>
 <body>
   <div class="app-shell">
@@ -14,7 +14,7 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">ID</div>
         <div>
-          <h1 class="brand-title">IELTS Decode <span>雅思听读破题工坊</span></h1>
+          <h1 class="brand-title">IELTS Decode <span>雅思听读破题工坊</span> <span class="site-ver-pill" id="hdr-site-version" title="每周一早 08:00 (北京时间) GitHub Actions 云端自动上新拓展">v2.4.0</span></h1>
           <p class="brand-sub">拆解 13 类听读核心题型 · 要领技巧 → 范例精讲 → 实战演练 → 举一反三</p>
         </div>
       </div>
@@ -170,6 +170,9 @@
             </div>
           </div>
         </div>
+
+        <!-- Weekly Auto-Update Expansion Banner -->
+        <div class="card weekly-drop-banner hidden" id="weekly-drop-banner" style="margin-bottom:20px;"></div>
 
         <!-- Daily WeChat Check-In Strip -->
         <div class="card dash-checkin-card" style="margin-bottom:20px;">
@@ -412,8 +415,13 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>IELTS Decode · 雅思听读破题工坊 · 专为题型精学与举一反三打造 · 本地自动保存学习记录</p>
+    <footer class="site-footer" id="site-footer">
+      <p>
+        IELTS Decode · 雅思听读破题工坊 · 当前版本 <strong id="ftr-site-version">v2.4.0</strong> ·
+        <span id="ftr-site-week">第 1 期 · 环保再生能源与城市绿色交通</span> ·
+        <span id="ftr-site-updated">最近更新：2026-12-30 13:26 (北京时间)</span> ·
+        <span id="ftr-site-schedule">每周一早 08:00 云端自动上新</span>
+      </p>
     </footer>
   </div>
 
@@ -655,18 +663,19 @@
   <div class="toast hidden" id="app-toast" role="status" aria-live="polite"></div>
 
   <!-- Data & Application Scripts (v2.3 Login Storage & WeChat Check-in) -->
-  <script src="data/answer-window-data.js?v=2.3.0"></script>
-  <script src="data/accuracy-pacing-data.js?v=2.3.0"></script>
-  <script src="data/examiner-playbook-data.js?v=2.3.0"></script>
-  <script src="data/listening-data.js?v=2.3.0"></script>
-  <script src="data/listening-expansion.js?v=2.3.0"></script>
-  <script src="data/reading-data.js?v=2.3.0"></script>
-  <script src="data/reading-expansion.js?v=2.3.0"></script>
-  <script src="data/gym-mock-data.js?v=2.3.0"></script>
-  <script src="data/gym-mock-expansion.js?v=2.3.0"></script>
-  <script src="data/audio-timings.js?v=2.3.0"></script>
-  <script src="auth.js?v=2.3.0"></script>
-  <script src="app.js?v=2.3.0"></script>
-  <script src="checkin-card.js?v=2.3.0"></script>
+  <script src="data/answer-window-data.js?v=2.4.0"></script>
+  <script src="data/accuracy-pacing-data.js?v=2.4.0"></script>
+  <script src="data/examiner-playbook-data.js?v=2.4.0"></script>
+  <script src="data/listening-data.js?v=2.4.0"></script>
+  <script src="data/listening-expansion.js?v=2.4.0"></script>
+  <script src="data/reading-data.js?v=2.4.0"></script>
+  <script src="data/reading-expansion.js?v=2.4.0"></script>
+  <script src="data/gym-mock-data.js?v=2.4.0"></script>
+  <script src="data/gym-mock-expansion.js?v=2.4.0"></script>
+  <script src="data/audio-timings.js?v=2.4.0"></script>
+  <script src="data/weekly-drops.js?v=2.4.0"></script>
+  <script src="auth.js?v=2.4.0"></script>
+  <script src="app.js?v=2.4.0"></script>
+  <script src="checkin-card.js?v=2.4.0"></script>
 </body>
 </html>

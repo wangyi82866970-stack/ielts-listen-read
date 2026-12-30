@@ -1,0 +1,2640 @@
+[
+  {
+    "week": 1,
+    "theme": "环保再生能源与城市绿色交通",
+    "summary": "新增「环保再生能源与城市绿色交通」全套听读扩容：涵盖英/澳双口音氢能巴士与屋顶光伏实战听力、再生制动热管理20秒扫读，以及5组零碳交通高频同义替换。",
+    "buzzerLevel": {
+      "id": "bw_w01",
+      "audioId": "bw_w01",
+      "part": "Part 2",
+      "accentLabel": "英音 · UK",
+      "windowType": "转折二号窗",
+      "title": "城市氢能巴士充能枢纽说明",
+      "questionStem": "Primary depot selected for refuelling the new hydrogen bus fleet: the ________ Yard",
+      "targetHint": "盯住「氢能巴士主充能车场」名称，放走旧柴油车场干扰！",
+      "openerCue": "however, safety engineers relocated all hydrogen refuelling permanently",
+      "closerCue": "Turning now to passenger fare concessions",
+      "lines": [
+        {
+          "id": "bw_w01_1",
+          "speaker": "Transport Officer",
+          "voice": "en-GB-RyanNeural",
+          "text": "Good morning everyone, and thank you for joining this council briefing on our city's transition towards zero-emission public transport over the next five years.",
+          "zh": "各位早上好，感谢参加市政厅关于未来五年本市向零排放公共交通转型的说明会。",
+          "role": "cruise",
+          "tags": [
+            {
+              "phrase": "zero-emission public transport",
+              "type": "anchor",
+              "note": "开场背景巡航区，尚未触及车场选址考点"
+            }
+          ]
+        },
+        {
+          "id": "bw_w01_2",
+          "speaker": "Transport Officer",
+          "voice": "en-GB-RyanNeural",
+          "text": "Local residents may remember that our older diesel buses were serviced for decades at the Riverbank Yard beside the central ring road.",
+          "zh": "本地居民可能还记得，过去几十年我们老旧的柴油巴士一直在中环路旁的河岸车场进行维护。",
+          "role": "bait",
+          "tags": [
+            {
+              "phrase": "older diesel buses",
+              "type": "anchor",
+              "note": "过去时旧设施提示，警惕诱饵"
+            },
+            {
+              "phrase": "Riverbank Yard",
+              "type": "trap",
+              "note": "一号假窗：旧柴油车场，并非氢能车队新址"
+            }
+          ]
+        },
+        {
+          "id": "bw_w01_3",
+          "speaker": "Transport Officer",
+          "voice": "en-GB-RyanNeural",
+          "text": "Because liquid fuel tanks require wider ventilation clearances, however, safety engineers relocated all hydrogen refuelling permanently to the Foundry Yard on the eastern industrial estate.",
+          "zh": "然而，由于液态储氢罐需要更宽敞的通风净空，安全工程师已将所有氢能加注业务永久迁至东区工业园的铸造厂车场。",
+          "role": "answer",
+          "tags": [
+            {
+              "phrase": "however, safety engineers relocated all hydrogen refuelling permanently",
+              "type": "anchor",
+              "note": "转折开窗词落地，精准命中 refuelling hydrogen fleet"
+            },
+            {
+              "phrase": "Foundry",
+              "type": "answer",
+              "note": "黄金答案词：Foundry（Foundry Yard）"
+            }
+          ]
+        },
+        {
+          "id": "bw_w01_4",
+          "speaker": "Transport Officer",
+          "voice": "en-GB-RyanNeural",
+          "text": "Turning now to passenger fare concessions, commuters holding an annual rail card will enjoy half-price transfers across every electric and hydrogen feeder route.",
+          "zh": "接下来谈谈乘客票价优惠：持有年度铁路卡的通勤者在所有电动与氢能接驳线路上均可享受半价换乘。",
+          "role": "closer",
+          "tags": [
+            {
+              "phrase": "Turning now to passenger fare concessions",
+              "type": "anchor",
+              "note": "下边界关窗路标，立刻切入下一票价考点"
+            }
+          ]
+        }
+      ],
+      "followUpQ": {
+        "prompt": "为何氢能巴士没有继续沿用原有的 Riverbank Yard？",
+        "options": [
+          "A. 该场地即将被改建为地下停车场。",
+          "B. 储氢罐需要更大范围的通风安全间距。",
+          "C. 河岸车场距离铁路换乘站过远。"
+        ],
+        "answer": "B",
+        "explanation": "音频第 3 句明确说明原因：Because liquid fuel tanks require wider ventilation clearances（储氢罐需要更宽的通风安全净空），因此安全工程师将其迁至 Foundry Yard。"
+      }
+    },
+    "distractorClip": {
+      "id": "d_w01",
+      "audioId": "gym_d_w01",
+      "accentLabel": "澳音 · AU",
+      "trapCategory": "补贴对象与资格限定陷阱",
+      "scenario": "社区屋顶光伏与家用电池补贴申请咨询",
+      "lines": [
+        {
+          "id": "dw01_1",
+          "speaker": "Resident",
+          "voice": "en-AU-NatashaNeural",
+          "text": "Hi, I already have solar panels on my roof, so I'm calling to ask whether the council's new three-thousand-dollar green energy rebate covers adding a home storage battery.",
+          "zh": "你好，我家屋顶已经装了太阳能板，所以打来问一下市政厅新推出的 3000 澳元绿色能源补贴是否覆盖加装家用储能电池。",
+          "tags": [
+            {
+              "phrase": "three-thousand-dollar green energy rebate",
+              "type": "trap",
+              "note": "居民先抛出的总补贴额，需听工作人员核实适用条件"
+            }
+          ]
+        },
+        {
+          "id": "dw01_2",
+          "speaker": "Advisor",
+          "voice": "en-AU-WilliamNeural",
+          "text": "The full three thousand only applies to first-time rooftop panel installations, whereas households upgrading with a standalone battery qualify for an eighteen-hundred-dollar interest-free loan instead of a cash grant.",
+          "zh": "全额 3000 澳元仅适用于首次安装屋顶光伏板，而单独加装储能电池的家庭符合申请 1800 澳元无息贷款的资格，而非现金补贴。",
+          "tags": [
+            {
+              "phrase": "first-time rooftop panel installations",
+              "type": "trap",
+              "note": "3000 澳元现金补贴仅限首次装板，与该居民情况不符"
+            },
+            {
+              "phrase": "eighteen-hundred-dollar interest-free loan",
+              "type": "answer",
+              "note": "单独加装电池真正可获得的资助形式与金额"
+            }
+          ]
+        }
+      ],
+      "question": "What financial support can the resident receive for installing a home battery?",
+      "options": [
+        "A. An interest-free loan of $1,800",
+        "B. A cash rebate of $3,000",
+        "C. A combined grant for panels and storage"
+      ],
+      "answer": "A",
+      "paraphrasePair": [
+        "households upgrading with a standalone battery qualify for an eighteen-hundred-dollar interest-free loan",
+        "An interest-free loan of $1,800"
+      ],
+      "trapExplanation": "3000 澳元现金补贴被限定在 first-time rooftop panel installations，而提问者已经装了光伏板只想加装电池；whereas 之后才是精准落点：1800 澳元无息贷款（非 cash grant）。"
+    },
+    "trapBlitzCards": [
+      {
+        "id": "tb_w01_1",
+        "skill": "听力 · 目标值与实测值反转",
+        "source": "音频原话：\"City planners initially targeted a 40 percent drop in downtown diesel particulates, though independent air sensors recorded an actual reduction of 28 percent in year one.\"",
+        "claim": "题干问首年空气监测实际降幅 → 拟填答案：40%",
+        "isTrap": true,
+        "trapLabel": "💣 计划目标 vs 实际监测数据混淆",
+        "plainExplain": "40% 是 initially targeted（最初规划目标），though 后的 actual reduction of 28 percent 才是传感器测得的真实降幅，填 40% 必中招！"
+      },
+      {
+        "id": "tb_w01_2",
+        "skill": "阅读 · 同义动词短语判定",
+        "source": "原文：\"Electrifying municipal refuse trucks markedly curtails tailpipe emissions along densely populated residential streets.\"",
+        "claim": "题干：\"Switching city rubbish lorries to electric power significantly reduces exhaust pollution in crowded neighbourhoods.\" → 判为 TRUE",
+        "isTrap": false,
+        "trapLabel": "✅ 多重同义转换严丝合缝！",
+        "plainExplain": "municipal refuse trucks ⇄ city rubbish lorries，markedly curtails ⇄ significantly reduces，tailpipe emissions ⇄ exhaust pollution，含义完全一致，判 TRUE 稳拿分！"
+      }
+    ],
+    "tfngItems": [
+      {
+        "id": "a_w01_1",
+        "topic": "学术同义替换（TRUE）",
+        "passage": "Where coastal seabeds plunge deeper than sixty metres, engineers anchor floating wind turbines with tensioned cables rather than driving rigid steel monopiles into the ocean floor.",
+        "statement": "Floating wind platforms are tethered with cables in deeper coastal waters instead of being fixed solidly into the seabed.",
+        "answer": "TRUE",
+        "trapType": "工程动词同义改写（anchor with tensioned cables ⇄ tethered with cables）",
+        "keyDiff": "rather than driving rigid steel monopiles into the ocean floor ⇄ instead of being fixed solidly into the seabed",
+        "explanation": "原文的 deeper than sixty metres 对应 deeper coastal waters，anchor with tensioned cables 对应 tethered with cables，rather than driving rigid steel monopiles 对应 instead of being fixed solidly，逻辑与事实完全一致，选 TRUE。"
+      },
+      {
+        "id": "a_w01_2",
+        "topic": "无中生有外推（NOT GIVEN）",
+        "passage": "Within twelve months of introducing a daily congestion charge across Stockholm's inner ring, central traffic volumes fell by roughly a fifth and commuter rail ridership rose steadily.",
+        "statement": "Following Stockholm's congestion charge, new private car sales across Sweden dropped to their lowest level in a decade.",
+        "answer": "NOT GIVEN",
+        "trapType": "合理常识外推陷阱（交通流量下降 ≠ 全国新车销量创新低）",
+        "keyDiff": "原文只提市中心车流量减少约五分之一、城铁客流上升，压根未提全国私家车销量数据。",
+        "explanation": "不要用生活常识替文章补全逻辑！市中心通行车流量减少并不等于全国私家车销量跌至十年新低，原文完全没有涉及 car sales，果断选 NOT GIVEN。"
+      }
+    ],
+    "paraphrasePairs": [
+      {
+        "id": "pw01_1",
+        "category": "学术与环保",
+        "skill": "阅读",
+        "original": "decarbonise transit",
+        "paraphrase": "remove carbon emissions from transport",
+        "contextEn": "Expanding electrified tram corridors is the fastest way to decarbonise transit in mid-sized cities.",
+        "contextZh": "扩建电气化有轨电车走廊是中型城市实现交通脱碳的最快途径。",
+        "note": "de- 表去除，decarbonise = cut/eliminate carbon output"
+      },
+      {
+        "id": "pw01_2",
+        "category": "因果与机制",
+        "skill": "阅读",
+        "original": "grid intermittency",
+        "paraphrase": "irregular power supply fluctuations",
+        "contextEn": "Pumped-hydro reservoirs help utilities smooth out grid intermittency when wind speeds drop.",
+        "contextZh": "抽水蓄能电站有助于电力公司在风速下降时平抑电网供电波动。",
+        "note": "intermittent = 时断时续的（风光发电高频痛点词）"
+      },
+      {
+        "id": "pw01_3",
+        "category": "趋势与变化",
+        "skill": "听&读",
+        "original": "phase out diesel fleets",
+        "paraphrase": "gradually stop using diesel vehicles",
+        "contextEn": "Port authorities pledged to phase out diesel fleets of cargo tractors by 2032.",
+        "contextZh": "港务局承诺在 2032 年前逐步淘汰柴油货运牵引车队。",
+        "note": "phase out（逐步淘汰）vs phase in（逐步引入）"
+      },
+      {
+        "id": "pw01_4",
+        "category": "数量与范围",
+        "skill": "听&读",
+        "original": "commuter uptake",
+        "paraphrase": "rate of adoption by daily travellers",
+        "contextEn": "Covered bike racks at rail hubs doubled commuter uptake of cycle-to-train schemes.",
+        "contextZh": "铁路枢纽的有顶自行车架使日常通勤者采用骑行接驳方案的比例翻了一番。",
+        "note": "uptake = adoption rate / willingness to use"
+      },
+      {
+        "id": "pw01_5",
+        "category": "听力高频场景",
+        "skill": "听力",
+        "original": "peak-hour surcharge",
+        "paraphrase": "extra fee during busiest travel times",
+        "contextEn": "Smart transit cards automatically waive the peak-hour surcharge for journeys starting before seven.",
+        "contextZh": "智能交通卡会自动免除七点前出发行程的高峰时段附加费。",
+        "note": "surcharge = additional charge / extra levy"
+      }
+    ],
+    "readingScanner": {
+      "id": "rs_w01",
+      "topic": "绿色交通工程 · Green Transit Engineering",
+      "difficulty": "基础 6.5",
+      "targetSec": 13,
+      "title": "Why Regenerative Braking Cools Underground Railway Tunnels",
+      "questionStem": "Which sentence explains how regenerative braking lowers the temperature inside deep metro tunnels?",
+      "scanAnchors": [
+        "temperature / heat（温控物理词极易定位）",
+        "regenerative braking（专有机制词）",
+        "how（因果/机制表达 by converting / instead of）"
+      ],
+      "sentences": [
+        {
+          "id": "rs_w01_s1",
+          "text": "Historic subway networks such as London's deep-level lines suffer from persistent overheating because clay walls gradually absorb waste warmth over decades."
+        },
+        {
+          "id": "rs_w01_s2",
+          "text": "For most of the twentieth century, slowing a hundred-tonne commuter train relied on friction pads pressing hard against spinning steel wheels."
+        },
+        {
+          "id": "rs_w01_s3",
+          "text": "Installing giant air-conditioning chillers along narrow nineteenth-century shafts proved both astronomically expensive and structurally impractical."
+        },
+        {
+          "id": "rs_w01_s4",
+          "text": "Modern regenerative braking tackles tunnel heat at its source by reversing traction motors into generators, converting kinetic energy back into electricity for nearby trains instead of releasing thermal energy through brake pads."
+        },
+        {
+          "id": "rs_w01_s5",
+          "text": "Transit operators in Madrid and Tokyo now pair these electric drives with trackside capacitor banks that store surplus voltage during off-peak intervals."
+        },
+        {
+          "id": "rs_w01_s6",
+          "text": "Field measurements confirm that upgraded lines cut station air temperatures by up to three degrees Celsius while trimming annual traction power bills."
+        }
+      ],
+      "targetSentenceId": "rs_w01_s4",
+      "eyeScanPath": "先 2 秒跳过前 3 句历史背景与空调痛点，视线直接锚定第 4 句句首 Modern regenerative braking + by reversing... instead of releasing thermal energy，瞬间锁定降温原理！",
+      "paraphraseBridge": [
+        "lowers the temperature inside deep metro tunnels",
+        "tackles tunnel heat at its source ... instead of releasing thermal energy"
+      ],
+      "verifyQ": {
+        "prompt": "再生制动系统把列车减速时的动能转化为了什么？",
+        "options": [
+          "A. 输送给站台空调压缩机的冷气。",
+          "B. 储存在隧道黏土壁内的长期热能。",
+          "C. 可供附近列车使用的电能。"
+        ],
+        "answer": "C",
+        "explanation": "第 4 句指出 converting kinetic energy back into electricity for nearby trains，把动能转回电能供给邻近列车，而非通过刹车片释放热能。"
+      }
+    },
+    "preflightPredictor": {
+      "id": "pp_w01",
+      "skill": "听力预判",
+      "questionType": "L1 填空",
+      "stemOnly": "Solar microgrid pilot project — main material recycled to build battery casings: ________ (ONE WORD ONLY)",
+      "predictPrompt": "还没听录音！仅凭题干结构和剑桥考官出题规律，你最精准的考前预判是什么？",
+      "options": [
+        "A. 填一个动词过去分词（如 melted 或 compressed），因为前面出现了 recycled。",
+        "B. 填一个具体的单数或不可数材质名词（如 aluminium / plastic / glass），并警惕录音先提一种常规但成本太高而被弃用的材料作干扰！",
+        "C. 填一个国家名或工厂地名，说明电池外壳是在哪里回收生产的。"
+      ],
+      "correctIndex": 1,
+      "actualExcerpt": "\"Conventional casings rely on mined steel, which adds too much freight weight for remote islands, so our workshop moulds each weatherproof shell from recycled plastic collected along local beaches.\"",
+      "actualAnswer": "plastic",
+      "whyPredictionWins": "看到 main material recycled，开听前 2 秒就能锁死词性为材质名词；同时预判会先抛出常规材料（mined steel）作炮灰，一听到 so our workshop moulds ... from recycled 就能直接稳抓原词 plastic！"
+    },
+    "beTheExaminer": {
+      "id": "be_w01",
+      "skill": "担任阅读考官",
+      "mission": "命题任务：根据下面这段再生能源原文，写出一道最标准、最符合剑桥审题规范的「NOT GIVEN」判断题（必须与原文主题紧密相关，既不能自相矛盾，又无法从原文推导出真假）。",
+      "sourceText": "\"Floating solar arrays installed over irrigation reservoirs reduce water evaporation by up to 30 percent while keeping photovoltaic panels cooler than land-based equivalents.\"",
+      "options": [
+        "A. \"Floating solar panels lose more water through evaporation than land-based solar farms.\"",
+        "B. \"Water beneath floating solar panels helps keep the equipment at a lower temperature than panels built on land.\"",
+        "C. \"Maintenance crews find floating solar arrays more expensive to clean than ground-mounted solar installations.\""
+      ],
+      "correctIndex": 2,
+      "examinerNote": "考官评审点评：C 是教科书级 NOT GIVEN！它精准借用了原文的 floating solar arrays 与 ground-mounted 比较框架，却引入了原文从未提及的维度（清洗维护成本 more expensive to clean），极易诱使脑补党误判。A 构成直接语义矛盾属于 FALSE，B 为忠实同义转述属于 TRUE，均不符合命题任务要求。"
+    }
+  },
+  {
+    "week": 2,
+    "theme": "人工智能、自动化与未来职场",
+    "summary": "新增「人工智能、自动化与未来职场」专题扩容：包含美/英双口音 AI 课题拍板与企业培训拆弹、航空自动化悖论扫读、5组未来职场高频同替及听力命题官实战。",
+    "buzzerLevel": {
+      "id": "bw_w02",
+      "audioId": "bw_w02",
+      "part": "Part 3",
+      "accentLabel": "美音 · US",
+      "windowType": "礼貌否决窗",
+      "title": "AI 辅助医疗影像课题部门拍板",
+      "questionStem": "Hospital department chosen for the students' AI workflow case study: ________",
+      "targetHint": "听懂 Part 3 礼貌肯定后的转折否决，锁定两人最终共同拍板的科室名！",
+      "openerCue": "I see why that appeals to you, though",
+      "closerCue": "Great, now before we email Professor Patel, how many interviews",
+      "lines": [
+        {
+          "id": "bw_w02_1",
+          "speaker": "Chloe",
+          "voice": "en-US-JennyNeural",
+          "text": "Our sociology seminar paper on workplace artificial intelligence is due next Friday, and we still need to pick one real hospital team to observe.",
+          "zh": "我们关于职场人工智能的社会学研讨论文下周五就截稿了，而我们还没定下来观察哪一支真实医院团队。",
+          "role": "cruise",
+          "tags": [
+            {
+              "phrase": "one real hospital team to observe",
+              "type": "anchor",
+              "note": "明确课题任务，准备进入候选科室讨论"
+            }
+          ]
+        },
+        {
+          "id": "bw_w02_2",
+          "speaker": "Devon",
+          "voice": "en-US-GuyNeural",
+          "text": "I was initially keen on studying the pharmacy dispensary because their automated pill-sorting robots look dramatic in presentation slides.",
+          "zh": "我一开始很想研究药房配药部，因为他们的自动分药机器人在展示幻灯片里看起来特别有冲击力。",
+          "role": "bait",
+          "tags": [
+            {
+              "phrase": "initially keen on",
+              "type": "anchor",
+              "note": "单方面初步提案，大概率被同伴礼貌否决"
+            },
+            {
+              "phrase": "pharmacy",
+              "type": "trap",
+              "note": "一号诱饵：尚未得到双方一致同意"
+            }
+          ]
+        },
+        {
+          "id": "bw_w02_3",
+          "speaker": "Chloe",
+          "voice": "en-US-JennyNeural",
+          "text": "I see why that appeals to you, though pharmacy staff barely interact with the software—whereas the radiology department tests diagnostic algorithms every single shift, so let's study radiology.",
+          "zh": "我明白那为什么吸引你，不过药房员工几乎不和软件交互——而放射科每个班次都在测试诊断算法，所以我们就研究放射科吧。",
+          "role": "answer",
+          "tags": [
+            {
+              "phrase": "I see why that appeals to you, though",
+              "type": "anchor",
+              "note": "典型 Part 3 礼貌否决开窗信号！"
+            },
+            {
+              "phrase": "radiology",
+              "type": "answer",
+              "note": "黄金答案词：radiology（放射科）"
+            }
+          ]
+        },
+        {
+          "id": "bw_w02_4",
+          "speaker": "Devon",
+          "voice": "en-US-GuyNeural",
+          "text": "You're totally right, that fits our prompt much better. Great, now before we email Professor Patel, how many interviews should we schedule next week?",
+          "zh": "你说得完全对，那个更贴合题目要求。太好了，那在给帕特尔教授发邮件前，我们下周该安排多少场访谈呢？",
+          "role": "closer",
+          "tags": [
+            {
+              "phrase": "Great, now before we email Professor Patel, how many interviews",
+              "type": "anchor",
+              "note": "确认一致后迅速切换至下一题（访谈数量），本题关窗"
+            }
+          ]
+        }
+      ],
+      "followUpQ": {
+        "prompt": "Chloe 为什么否决了研究药房（pharmacy）的提议？",
+        "options": [
+          "A. 药房拒绝外部学生进入拍摄。",
+          "B. 药房的自动分药机器人目前停机检修。",
+          "C. 药房人员与人工智能软件的日常交互极少。"
+        ],
+        "answer": "C",
+        "explanation": "Chloe 指出 pharmacy staff barely interact with the software（员工几乎不与软件互动），而放射科每班都在实际检验诊断算法，更适合职场人机协作主题。"
+      }
+    },
+    "distractorClip": {
+      "id": "d_w02",
+      "audioId": "gym_d_w02",
+      "accentLabel": "英音 · UK",
+      "trapCategory": "适用人群与强制性错位",
+      "scenario": "公司生成式 AI 合规培训通知澄清",
+      "lines": [
+        {
+          "id": "dw02_1",
+          "speaker": "Manager",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Just to clear up confusion about Friday's generative AI workshop: senior engineers aren't required to attend since they completed the coding module in March.",
+          "zh": "澄清一下关于周五生成式 AI 工作坊的误解：资深工程师不必参加，因为他们三月已经完成了编程合规模块。",
+          "tags": [
+            {
+              "phrase": "senior engineers aren't required",
+              "type": "trap",
+              "note": "先排除资深工程师，防止只听名词误选"
+            }
+          ]
+        },
+        {
+          "id": "dw02_2",
+          "speaker": "Manager",
+          "voice": "en-GB-SoniaNeural",
+          "text": "However, attendance is strictly mandatory for all client-facing analysts, while marketing interns may join voluntarily if their schedule permits.",
+          "zh": "不过，所有面向客户的分析师必须严格出席，而市场部实习生如果时间允许可以自愿参加。",
+          "tags": [
+            {
+              "phrase": "strictly mandatory for all client-facing analysts",
+              "type": "answer",
+              "note": "真正被要求强制参训的人群"
+            },
+            {
+              "phrase": "marketing interns may join voluntarily",
+              "type": "trap",
+              "note": "市场实习生为自愿参加，非强制对象"
+            }
+          ]
+        }
+      ],
+      "question": "Which group of employees is required to attend Friday's AI workshop?",
+      "options": [
+        "A. Senior software engineers",
+        "B. Client-facing analysts",
+        "C. Marketing interns"
+      ],
+      "answer": "B",
+      "paraphrasePair": [
+        "attendance is strictly mandatory for all client-facing analysts",
+        "required to attend"
+      ],
+      "trapExplanation": "三类人群全在录音里点名出现：senior engineers 明确被排除（aren't required），marketing interns 只是自愿（voluntarily），唯有 client-facing analysts 匹配 strictly mandatory ⇄ required。"
+    },
+    "trapBlitzCards": [
+      {
+        "id": "tb_w02_1",
+        "skill": "听力 · Part 3 共识同义改写",
+        "source": "音频原话：A: \"Should we cut the historical overview?\" / B: \"Definitely, our marker wants empirical workplace data, not a timeline of 1950s mainframes.\"",
+        "claim": "题干问两人一致决定修改什么 → 拟选：Remove the background history section",
+        "isTrap": false,
+        "trapLabel": "✅ 准确捕捉双方共识与同替！",
+        "plainExplain": "A 提议删掉 historical overview，B 用 Definitely 明确赞同并补充评分人看重实证数据，cut ⇄ remove、historical overview ⇄ background history，完全正确！"
+      },
+      {
+        "id": "tb_w02_2",
+        "skill": "阅读 · 范围词偷换（某些 → 全部）",
+        "source": "原文：\"Document-scanning algorithms have automated certain repetitive invoicing tasks across mid-sized accountancy practices.\"",
+        "claim": "题干：\"Automated software has now replaced all administrative roles in medium-sized accounting firms.\" → 拟判为 TRUE",
+        "isTrap": true,
+        "trapLabel": "💣 局部任务偷换成全部岗位！",
+        "plainExplain": "原文说的是 certain repetitive invoicing tasks（部分重复性开票任务），绝不是 all administrative roles（所有行政岗位）！局部夸大为全称属于经典 FALSE 陷阱。"
+      }
+    ],
+    "tfngItems": [
+      {
+        "id": "a_w02_1",
+        "topic": "结果方向直接反转（FALSE）",
+        "passage": "Contrary to forecasts that robotic picking arms would shrink weekly working hours in fulfilment centres, surging e-commerce demand meant human packers actually logged longer shifts than before installation.",
+        "statement": "Introducing robotic picking arms led to shorter weekly shifts for human warehouse packers.",
+        "answer": "FALSE",
+        "trapType": "预期与现实打脸（forecasts vs actually logged longer shifts）",
+        "keyDiff": "原文实际结果是 logged longer shifts，与题干 shorter weekly shifts 直接矛盾。",
+        "explanation": "Contrary to forecasts 后的内容才是事实：由于电商订单激增，人工打包员的班次反而比装机器人前更长（longer shifts），与题干 shorter 正面打架，果断选 FALSE。"
+      },
+      {
+        "id": "a_w02_2",
+        "topic": "双重同义改写（TRUE）",
+        "passage": "Employers who funded modular digital-skills tuition for mid-career technicians recorded far lower staff turnover than rivals who relied solely on external hiring.",
+        "statement": "Companies that paid to retrain experienced technical workers retained more employees than competitors who only recruited from outside.",
+        "answer": "TRUE",
+        "trapType": "正反同义转换（far lower staff turnover ⇄ retained more employees）",
+        "keyDiff": "funded modular digital-skills tuition ⇄ paid to retrain；lower turnover ⇄ retained more employees",
+        "explanation": "流失率大幅降低（far lower staff turnover）在逻辑上等价于留住了更多员工（retained more employees），且外部招聘（external hiring ⇄ recruited from outside）一一对应，选 TRUE。"
+      }
+    ],
+    "paraphrasePairs": [
+      {
+        "id": "pw02_1",
+        "category": "因果与机制",
+        "skill": "阅读",
+        "original": "algorithmic bias",
+        "paraphrase": "unfair outcomes built into software rules",
+        "contextEn": "Auditors uncovered algorithmic bias after an automated hiring tool penalised career gaps.",
+        "contextZh": "审计人员发现某自动招聘工具会对职业空窗期扣分，从而揭露了算法偏见。",
+        "note": "bias = systematic unfairness / prejudice"
+      },
+      {
+        "id": "pw02_2",
+        "category": "听力高频场景",
+        "skill": "听&读",
+        "original": "upskill existing staff",
+        "paraphrase": "train current workers in new abilities",
+        "contextEn": "Rather than laying off assembly operators, the plant chose to upskill existing staff in diagnostics.",
+        "contextZh": "工厂没有裁撤装配工，而是选择培训现有员工掌握设备诊断新技能。",
+        "note": "upskill / reskill = 再培训提升技能"
+      },
+      {
+        "id": "pw02_3",
+        "category": "观点与态度",
+        "skill": "阅读",
+        "original": "augment human judgement",
+        "paraphrase": "enhance rather than replace people's decisions",
+        "contextEn": "Clinical decision systems work best when designed to augment human judgement.",
+        "contextZh": "临床决策系统在定位为辅助强化人类判断而非取代人类时效果最佳。",
+        "note": "augment = strengthen / supplement（科技类高频正评词）"
+      },
+      {
+        "id": "pw02_4",
+        "category": "趋势与变化",
+        "skill": "听&读",
+        "original": "displace clerical roles",
+        "paraphrase": "reduce demand for routine office jobs",
+        "contextEn": "Speech-to-text platforms are expected to displace clerical roles in legal transcription.",
+        "contextZh": "语音转文字平台预计将减少法律听写领域常规文职岗位的需求。",
+        "note": "displace = crowd out / push aside jobs"
+      },
+      {
+        "id": "pw02_5",
+        "category": "学术与环保",
+        "skill": "阅读",
+        "original": "transparent oversight",
+        "paraphrase": "open monitoring of automated systems",
+        "contextEn": "Public agencies require transparent oversight whenever software scores loan eligibility.",
+        "contextZh": "只要软件参与评估贷款资格，公共机构就要求实施公开透明的监督。",
+        "note": "oversight 在政策语境中指“监管”，而非“疏忽”！"
+      }
+    ],
+    "readingScanner": {
+      "id": "rs_w02",
+      "topic": "人工智能与人因工程 · AI & Human Factors",
+      "difficulty": "进阶 7.0",
+      "targetSec": 14,
+      "title": "The Irony of Automation in Modern Flight Decks",
+      "questionStem": "Which sentence identifies why highly reliable autopilot systems can impair pilots' manual flying skills?",
+      "scanAnchors": [
+        "impair / erode / atrophy（能力退化负向词）",
+        "manual flying skills（手飞技能）",
+        "why（因果连词 because / leaves / deprives）"
+      ],
+      "sentences": [
+        {
+          "id": "rs_w02_s1",
+          "text": "Over the past four decades, computerised flight-management systems have dramatically lowered commercial aviation accident rates worldwide."
+        },
+        {
+          "id": "rs_w02_s2",
+          "text": "During routine cruising at altitude, cockpit software continuously adjusts thrust, heading and fuel burn with greater precision than any human crew."
+        },
+        {
+          "id": "rs_w02_s3",
+          "text": "Yet cognitive ergonomist Lisanne Bainbridge warned as early as 1983 that automating easy tasks leaves operators with a far harder supervisory role."
+        },
+        {
+          "id": "rs_w02_s4",
+          "text": "Airlines responded by equipping simulators with unexpected sensor failures to rehearse emergency handovers every six months."
+        },
+        {
+          "id": "rs_w02_s5",
+          "text": "Because dependable autopilot software handles almost every normal climb and descent, pilots receive too little routine hands-on stick time, causing their manual flying reflexes to gradually decay between emergencies."
+        },
+        {
+          "id": "rs_w02_s6",
+          "text": "Several carriers now schedule deliberate manual approaches in clear weather specifically to keep crew muscle memory sharp."
+        }
+      ],
+      "targetSentenceId": "rs_w02_s5",
+      "eyeScanPath": "扫读跳过前 4 句背景与模拟器对策，直接搜寻 hands-on / manual 与负向变化词 decay，一眼锁死第 5 句的 Because dependable autopilot... causing their manual flying reflexes to gradually decay！",
+      "paraphraseBridge": [
+        "impair pilots' manual flying skills",
+        "causing their manual flying reflexes to gradually decay"
+      ],
+      "verifyQ": {
+        "prompt": "为了防止手飞技能退化，多家航空公司现在采取了什么具体做法？",
+        "options": [
+          "A. 在能见度良好的天气刻意安排人工手动进近着陆。",
+          "B. 在巡航阶段彻底关闭自动驾驶节油功能。",
+          "C. 把模拟器应急演练频次缩短为每周一次。"
+        ],
+        "answer": "A",
+        "explanation": "第 6 句指出 Several carriers now schedule deliberate manual approaches in clear weather specifically to keep crew muscle memory sharp（在晴朗天气安排刻意人工进近以保持肌肉记忆）。"
+      }
+    },
+    "preflightPredictor": {
+      "id": "pp_w02",
+      "skill": "阅读预判",
+      "questionType": "R1 判断",
+      "stemOnly": "Statement: Most small business owners are convinced that generative AI will eliminate the need for human customer-service staff within three years.",
+      "predictPrompt": "还没读原文！看到题干里连续出现 `Most`、`convinced`、`eliminate` 和 `within three years`，你的最高胜率预判是什么？",
+      "options": [
+        "A. 高概率考点落在这四个极端/定量词上：原文极可能只说“部分企业主谨慎乐观”或“AI 只是辅助而非彻底取代”，需要重点比对比例、态度强度与时间窗！",
+        "B. 只要题干里有 three years 这种数字，99% 一定是 TRUE，不用核对态度词。",
+        "C. 题干太长所以一定是 NOT GIVEN，可以直接跳过不看原文。"
+      ],
+      "correctIndex": 0,
+      "actualExcerpt": "\"A 2025 federation survey found that while nearly 65 percent of small-firm owners expect AI chatbots to handle routine order enquiries, almost all believe human agents will remain indispensable for resolving complex disputes over the coming decade.\"",
+      "actualAnswer": "FALSE",
+      "whyPredictionWins": "考前 3 秒把 Most / convinced / eliminate 圈成四大核验靶点：一读原文立刻抓到 believe human agents will remain indispensable（人类客服依然不可或缺），直接反杀 eliminate，秒判 FALSE！"
+    },
+    "beTheExaminer": {
+      "id": "be_w02",
+      "skill": "担任听力考官",
+      "mission": "命题任务：根据下面这段 Part 3 讨论素材，编写一道最符合剑桥标准的单选题（正确项必须通过同义改写呈现，且干扰项须包含音频原词诱饵）。",
+      "sourceText": "Tutor: \"Your literature review on factory cobots is thorough, though you quoted three bloggers instead of peer-reviewed journals.\" / Student: \"Got it—I'll replace those informal posts with verified engineering papers, and keep the case study on car assembly intact since you liked that part.\"",
+      "options": [
+        "A. What will the student change in the literature review? — A. Cut the car assembly study / B. Replace the three bloggers with peer-reviewed journals / C. Rewrite the entire introduction",
+        "B. What revision does the student agree to make? — A. Drop the automotive case study / B. Upgrade the quality of her cited sources / C. Shorten the overall word count",
+        "C. Why did the tutor dislike the whole essay? — A. It lacked any case studies / B. It was submitted too late / C. It was about factory cobots"
+      ],
+      "correctIndex": 1,
+      "examinerNote": "考官评审点评：B 完美达到剑桥 Part 3 单选标准！正确项 B 把 replace those informal posts with verified engineering papers 优雅改写为 Upgrade the quality of her cited sources，同时把音频里明确要保留的 car assembly 包装成干扰项 A（Drop the automotive case study）。A 选项 B 字面照抄音频原词属于不合格粗制题；C 捏造导师全盘否定论文，违背原文。"
+    }
+  },
+  {
+    "week": 3,
+    "theme": "古代考古、沉船发掘与文化遗产",
+    "summary": "新增「古代考古、沉船发掘与文化遗产」周更专题：收录澳/英双口音青铜沉船与陶俑听力、X光无损破译碳化古卷高难扫读、5组考古学术同义替换及阅读命题挑战。",
+    "buzzerLevel": {
+      "id": "bw_w03",
+      "audioId": "bw_w03",
+      "part": "Part 4",
+      "accentLabel": "澳音 · AU",
+      "windowType": "路标换段窗",
+      "title": "青铜时代沉船木质船壳保存机制",
+      "questionStem": "Natural layer that kept the shipwreck's timber hull intact: thick ________",
+      "targetHint": "Part 4 独白紧盯转折否定冷海水假说，抓紧保护船壳的天然沉积物名词！",
+      "openerCue": "what truly halted biological decay was a thick blanket of",
+      "closerCue": "Moving on to the vessel's commercial cargo",
+      "lines": [
+        {
+          "id": "bw_w03_1",
+          "speaker": "Lecturer",
+          "voice": "en-AU-WilliamNeural",
+          "text": "Today's marine archaeology lecture examines a remarkably well-preserved Bronze Age merchant vessel discovered forty metres beneath the eastern Mediterranean in 2018.",
+          "zh": "今天的水下考古讲座将探讨一艘于 2018 年在东地中海四十米深处发现、保存异常完好的青铜时代商船。",
+          "role": "cruise",
+          "tags": [
+            {
+              "phrase": "Bronze Age merchant vessel",
+              "type": "anchor",
+              "note": "讲座背景导入，巡航定位沉船主题"
+            }
+          ]
+        },
+        {
+          "id": "bw_w03_2",
+          "speaker": "Lecturer",
+          "voice": "en-AU-WilliamNeural",
+          "text": "Initial news reports assumed that chilly deep-sea currents alone had kept wood-boring worms away from the cedar planks for over three millennia.",
+          "zh": "最初的新闻报道以为，单靠冰冷的深海海流就在三千多年里挡住了啃食雪松船板的蛀船虫。",
+          "role": "bait",
+          "tags": [
+            {
+              "phrase": "Initial news reports assumed",
+              "type": "anchor",
+              "note": "大众误区信号，接下来必然推翻"
+            },
+            {
+              "phrase": "chilly deep-sea currents",
+              "type": "trap",
+              "note": "假说诱饵：并非真正保存机制"
+            }
+          ]
+        },
+        {
+          "id": "bw_w03_3",
+          "speaker": "Lecturer",
+          "voice": "en-AU-WilliamNeural",
+          "text": "In reality, divers found the water fairly warm; what truly halted biological decay was a thick blanket of silt that sealed the entire hull from dissolved oxygen.",
+          "zh": "实际上，潜水员测得海水相当温暖；真正阻止生物腐朽的是一层厚厚的淤泥，它把整座船壳与水中溶解氧彻底隔绝。",
+          "role": "answer",
+          "tags": [
+            {
+              "phrase": "what truly halted biological decay was a thick blanket of",
+              "type": "anchor",
+              "note": "强调句式 + thick 精准开窗锁定空前修饰语！"
+            },
+            {
+              "phrase": "silt",
+              "type": "answer",
+              "note": "黄金答案词：silt（淤泥）"
+            }
+          ]
+        },
+        {
+          "id": "bw_w03_4",
+          "speaker": "Lecturer",
+          "voice": "en-AU-WilliamNeural",
+          "text": "Moving on to the vessel's commercial cargo, archaeologists catalogued more than three hundred copper ingots stamped with distinctive foundry marks.",
+          "zh": "接下来看看船上的商贸货物，考古学家登记了三百多块印有独特铸造徽记的铜锭。",
+          "role": "closer",
+          "tags": [
+            {
+              "phrase": "Moving on to the vessel's commercial cargo",
+              "type": "anchor",
+              "note": "Part 4 换段路标响起，立刻关窗跳向货物考点"
+            }
+          ]
+        }
+      ],
+      "followUpQ": {
+        "prompt": "厚淤泥层之所以能保护木船壳三千多年，核心原理是什么？",
+        "options": [
+          "A. 它隔绝了海水中的溶解氧，阻止生物腐朽。",
+          "B. 它释放出铜离子毒死了所有深海微生物。",
+          "C. 它大幅降低了周围海水的温度。"
+        ],
+        "answer": "A",
+        "explanation": "第 3 句明确说明 sealed the entire hull from dissolved oxygen，隔绝氧气从而阻止了生物降解与虫蛀。"
+      }
+    },
+    "distractorClip": {
+      "id": "d_w03",
+      "audioId": "gym_d_w03",
+      "accentLabel": "英音 · UK",
+      "trapCategory": "测年修正与修复材质双干扰",
+      "scenario": "博物馆彩绘陶瓶展签更正说明",
+      "lines": [
+        {
+          "id": "dw03_1",
+          "speaker": "Curator",
+          "voice": "en-GB-RyanNeural",
+          "text": "Our printed gallery guide still lists this painted amphora as fifth-century BCE, yet thermoluminescence testing last autumn proved it was fired nearly two hundred years earlier, in the seventh century BCE.",
+          "zh": "我们印制的展厅导览仍将这件彩绘双耳瓶标注为公元前五世纪，但去年秋天的热释光测年证明它早在近两百年前的公元前七世纪就烧制而成。",
+          "tags": [
+            {
+              "phrase": "fifth-century BCE",
+              "type": "trap",
+              "note": "旧展签错误年代干扰"
+            },
+            {
+              "phrase": "seventh century BCE",
+              "type": "answer",
+              "note": "最新科技测年确认的真实年代"
+            }
+          ]
+        },
+        {
+          "id": "dw03_2",
+          "speaker": "Curator",
+          "voice": "en-GB-RyanNeural",
+          "text": "And although the rim looks patched with plaster, conservators actually stabilised the hairline fractures using reversible acrylic resin.",
+          "zh": "而且尽管瓶口看起来像用石膏修补过，修复师实际上用的是可逆丙烯酸树脂来加固细微裂纹。",
+          "tags": [
+            {
+              "phrase": "looks patched with plaster",
+              "type": "trap",
+              "note": "视觉假象石膏干扰"
+            },
+            {
+              "phrase": "reversible acrylic resin",
+              "type": "answer",
+              "note": "真实使用的修复加固材质"
+            }
+          ]
+        }
+      ],
+      "question": "What did recent conservation work establish about the amphora?",
+      "options": [
+        "A. It dates from the fifth century BCE and was repaired with plaster.",
+        "B. It dates from the seventh century BCE and was patched with plaster.",
+        "C. It is older than previously thought and was stabilised with acrylic resin."
+      ],
+      "answer": "C",
+      "paraphrasePair": [
+        "fired nearly two hundred years earlier ... using reversible acrylic resin",
+        "older than previously thought and was stabilised with acrylic resin"
+      ],
+      "trapExplanation": "音频设下两层障眼法：旧导览写公元前 5 世纪（实为更早的公元前 7 世纪），外观像石膏（plaster，实为丙烯酸树脂）。选项 C 把“早两百年”同义替换为 older than previously thought，同时材质精准对应！"
+    },
+    "trapBlitzCards": [
+      {
+        "id": "tb_w03_1",
+        "skill": "听力 · 考古遗址功能推翻",
+        "source": "音频原话：\"Nineteenth-century excavators assumed the sunken stone courtyard was a royal granary, until chemical traces of incense and ceremonial offerings revealed it functioned as an open-air sanctuary.\"",
+        "claim": "题干问遗址实际用途 → 拟填答案：granary",
+        "isTrap": true,
+        "trapLabel": "💣 早期错误猜测干扰项！",
+        "plainExplain": "assumed... was a royal granary 是十九世纪发掘者的过时误判，until... revealed 之后的 sanctuary（祭祀圣所）才是化学证据确认的真实用途！"
+      },
+      {
+        "id": "tb_w03_2",
+        "skill": "阅读 · 因果方向倒置陷阱",
+        "source": "原文：\"Stalagmite records indicate that three decades of severe drought gradually forced farmers to abandon the lowland cities.\"",
+        "claim": "题干：\"The sudden departure of lowland farmers triggered a thirty-year regional drought.\" → 拟判为 TRUE",
+        "isTrap": true,
+        "trapLabel": "💣 典型因果倒置（A致B写成B致A）！",
+        "plainExplain": "原文是长达三十年的严重干旱（因）迫使农民弃城（果），题干倒打一耙说成农民离开引发了干旱，属于经典 FALSE 因果倒置陷阱！"
+      }
+    ],
+    "tfngItems": [
+      {
+        "id": "a_w03_1",
+        "topic": "缺失建造时长（NOT GIVEN）",
+        "passage": "Airborne laser scanning beneath Guatemala's dense rainforest canopy recently mapped an interconnected grid of raised causeways and stone irrigation canals linking ancient Maya settlements.",
+        "statement": "Constructing the newly mapped Maya irrigation network took more than two centuries to complete.",
+        "answer": "NOT GIVEN",
+        "trapType": "无中生有时间跨度（原文仅描述空间布局，未提施工工期）",
+        "keyDiff": "原文介绍了激光雷达发现道路与灌溉渠网络，但完全没有提及修建耗时多久。",
+        "explanation": "阅读题里出现具体耗时（more than two centuries）务必回原文精准核查；本段只讲了扫描方式与水利网络结构，对建造时长只字未提，选 NOT GIVEN。"
+      },
+      {
+        "id": "a_w03_2",
+        "topic": "容器用途直接冲突（FALSE）",
+        "passage": "Gas chromatography of residues inside the shipwreck's sealed clay jars overturned earlier guesses of olive oil, identifying pure pine resin likely traded for waterproofing timber vessels.",
+        "statement": "Laboratory analysis confirmed that the shipwreck's sealed jars had been used to transport olive oil.",
+        "answer": "FALSE",
+        "trapType": "旧假说被实验室结果推翻（overturned earlier guesses）",
+        "keyDiff": "overturned earlier guesses of olive oil vs confirmed ... olive oil（正面冲突）",
+        "explanation": "色谱分析推翻了（overturned）原先装橄榄油的猜测，证实里面是纯松脂（pine resin），与题干 confirmed ... olive oil 彻底相反，选 FALSE。"
+      }
+    ],
+    "paraphrasePairs": [
+      {
+        "id": "pw03_1",
+        "category": "学术与环保",
+        "skill": "听&读",
+        "original": "unearth artefacts",
+        "paraphrase": "excavate ancient man-made objects",
+        "contextEn": "Road crews paused construction after bulldozers helped unearth artefacts from a Roman villa.",
+        "contextZh": "推土机意外挖出一座罗马别墅遗物后，修路队暂停了施工。",
+        "note": "unearth / excavate / recover = 出土发掘"
+      },
+      {
+        "id": "pw03_2",
+        "category": "数量与范围",
+        "skill": "阅读",
+        "original": "radiocarbon dating",
+        "paraphrase": "measuring organic decay to estimate age",
+        "contextEn": "Radiocarbon dating of charred olive pits narrowed the fortress's construction to 1450 BCE.",
+        "contextZh": "对碳化橄榄核的放射性碳测年将堡垒建造年代精确锁定在公元前 1450 年。",
+        "note": "dating 在考古文章中指“年代测定”"
+      },
+      {
+        "id": "pw03_3",
+        "category": "观点与态度",
+        "skill": "阅读",
+        "original": "contested provenance",
+        "paraphrase": "disputed historical origin of an item",
+        "contextEn": "Auction houses withdrew the bronze statue amid concerns over its contested provenance.",
+        "contextZh": "由于这尊青铜雕像的流传来源存在争议，拍卖行撤下了该拍品。",
+        "note": "provenance = origin & ownership history（文博高频词）"
+      },
+      {
+        "id": "pw03_4",
+        "category": "因果与机制",
+        "skill": "阅读",
+        "original": "intact stratigraphy",
+        "paraphrase": "undisturbed layers of buried soil",
+        "contextEn": "Looting pits destroy intact stratigraphy, stripping artefacts of crucial chronological context.",
+        "contextZh": "盗洞会破坏完好的地层序列，使文物丧失关键的年代学语境。",
+        "note": "strata / stratigraphy = 地层学序列"
+      },
+      {
+        "id": "pw03_5",
+        "category": "听力高频场景",
+        "skill": "听力",
+        "original": "curatorial conservation",
+        "paraphrase": "specialist care to prevent museum decay",
+        "contextEn": "Part of every ticket fee goes directly towards curatorial conservation of fragile textiles.",
+        "contextZh": "每张门票收入的一部分都会直接用于脆弱纺织品的专业文物保护。",
+        "note": "curator = 策展人/馆员，conservation = 文物修复养护"
+      }
+    ],
+    "readingScanner": {
+      "id": "rs_w03",
+      "topic": "科技考古 · Archaeological Imaging",
+      "difficulty": "高难 8.0",
+      "targetSec": 15,
+      "title": "Virtually Unwrapping Carbonised Scrolls from Herculaneum",
+      "questionStem": "Which sentence explains why standard X-ray scans struggled to detect carbon-based ink on the burnt papyrus scrolls?",
+      "scanAnchors": [
+        "ink / carbon（碳墨材质词难以同替）",
+        "X-ray scans（检测手段词）",
+        "struggled / why（障碍因果结构 because / identical density）"
+      ],
+      "sentences": [
+        {
+          "id": "rs_w03_s1",
+          "text": "When Mount Vesuvius erupted in 79 CE, superheated volcanic gases instantly baked hundreds of library scrolls in Herculaneum into brittle lumps resembling charcoal."
+        },
+        {
+          "id": "rs_w03_s2",
+          "text": "Early eighteenth-century attempts to physically unroll the charred cylinders shattered priceless Greek philosophical treatises into unreadable flakes."
+        },
+        {
+          "id": "rs_w03_s3",
+          "text": "Although high-resolution CT scanners could map the coiled papyrus layers non-invasively, standard X-rays failed to make the handwriting legible because carbon soot ink shares virtually the same physical density as the carbonised papyrus beneath it."
+        },
+        {
+          "id": "rs_w03_s4",
+          "text": "A breakthrough arrived when computer scientists trained machine-learning models on synchrotron scans capable of spotting microscopic surface cracks left where ink had dried."
+        },
+        {
+          "id": "rs_w03_s5",
+          "text": "In 2023, three university students combined these texture-detection algorithms to decipher entire columns of previously unseen Epicurean prose on music and food."
+        },
+        {
+          "id": "rs_w03_s6",
+          "text": "Historians now hope faster scanning pipelines will eventually unlock the remaining library without damaging a single millimetre of ancient fibre."
+        }
+      ],
+      "targetSentenceId": "rs_w03_s3",
+      "eyeScanPath": "跳过前 2 句火山喷发与物理展卷失败史，直接用 X-rays 与 ink 锚定第 3 句的 failed to make the handwriting legible because... shares virtually the same physical density！",
+      "paraphraseBridge": [
+        "struggled to detect carbon-based ink",
+        "failed to make the handwriting legible because carbon soot ink shares virtually the same physical density"
+      ],
+      "verifyQ": {
+        "prompt": "后来的机器学习模型是靠什么细微特征成功“读出”碳墨字迹的？",
+        "options": [
+          "A. 碳墨里混杂的微量黄金颜料反光。",
+          "B. 墨水干涸后在纸草表面留下的微观纹理裂痕。",
+          "C. 用化学溶剂浸泡后恢复的墨色对比度。"
+        ],
+        "answer": "B",
+        "explanation": "第 4 句指出 spotting microscopic surface cracks left where ink had dried（捕捉墨水干涸处留下的微米级表面裂纹），实现了无损虚拟展卷。"
+      }
+    },
+    "preflightPredictor": {
+      "id": "pp_w03",
+      "skill": "听力预判",
+      "questionType": "L5 匹配",
+      "stemOnly": "Match each archaeological site (Q21–Q24) with the MAIN reason excavation was paused:\nA. unexpected groundwater flooding\nB. shortage of specialist funding\nC. local transport infrastructure work",
+      "predictPrompt": "还没听录音！面对 Part 3/2 的原因匹配题，考前 5 秒最重要的预判策略是什么？",
+      "options": [
+        "A. 死记 A/B/C 的原词 flooding、funding、transport，录音里念到哪个词就秒选哪个字母。",
+        "B. 按题目顺序（Q21→Q24）紧跟遗址名称定位，且提前在脑中把 A/B/C 转成口语同义表达（如 water seeped in / grant ran out / railway tunnel nearby），绝不指望录音照读选项原词！",
+        "C. 每个选项字母只能用一次，前两题选了 A 和 B 后两题直接盲选 C。"
+      ],
+      "correctIndex": 1,
+      "actualExcerpt": "\"At the North Abbey trench, digging went smoothly until council engineers began laying a new tramline straight across the eastern boundary, forcing our team to halt for six months.\"",
+      "actualAnswer": "C",
+      "whyPredictionWins": "匹配题中，题干列表（遗址名）按顺序念且几乎不变，而右侧选项必然高度同义替换！提前把 transport infrastructure work 脑补成 road / rail / tram construction，听到 laying a new tramline 瞬间秒选 C！"
+    },
+    "beTheExaminer": {
+      "id": "be_w03",
+      "skill": "担任阅读考官",
+      "mission": "命题任务：根据下面这段文化遗产修复原文，设计一道高质量的「段落细节配对题干（Which paragraph contains...）」，要求精准概括而不泄露显眼专有名词。",
+      "sourceText": "\"Rather than hiding missing sections of the fourteenth-century fresco beneath fresh paint, Italian restorers used fine vertical brushstrokes known as tratteggio so that art historians can distinguish original pigment from modern infill at close range.\"",
+      "options": [
+        "A. \"a restoration technique deliberately designed to remain visibly separable from surviving historic artwork\"",
+        "B. \"an explanation of why Italian restorers invented tratteggio in the fourteenth century\"",
+        "C. \"a mention of fourteenth-century frescoes painted in Italy\""
+      ],
+      "correctIndex": 0,
+      "examinerNote": "考官评审点评：A 是标准剑桥 7.5+ 段配题写法！它把原文具体技法 tratteggio 抽象提炼为 a restoration technique，把 distinguish original pigment from modern infill 改写为 visibly separable from surviving historic artwork，真正测出语义归纳能力。B 扭曲了时间定语，C 照搬原词毫无区分度。"
+    }
+  },
+  {
+    "week": 4,
+    "theme": "海洋生态、珊瑚礁与深海探索",
+    "summary": "新增「海洋生态、珊瑚礁与深海探索」周更专题：涵盖澳/美双口音珊瑚声学诱捕与深海ROV拆弹、鲸落生态系统扫读、5组海洋科学同义替换及听力命题挑战。",
+    "buzzerLevel": {
+      "id": "bw_w04",
+      "audioId": "bw_w04",
+      "part": "Part 3",
+      "accentLabel": "澳音 · AU",
+      "windowType": "问句抛球窗",
+      "title": "退化珊瑚礁声学引诱幼体实验",
+      "questionStem": "Equipment placed beside dead coral patches to attract drifting larvae: an underwater ________",
+      "targetHint": "听见同伴发问抛球，警惕发光诱饵干扰，抓紧播放健康礁区声景的装置名词！",
+      "openerCue": "So what hardware are they actually anchoring next to the bleached patches?",
+      "closerCue": "Before we wrap up our marine biology notes, did the paper measure",
+      "lines": [
+        {
+          "id": "bw_w04_1",
+          "speaker": "Tessa",
+          "voice": "en-AU-NatashaNeural",
+          "text": "I've just finished reading that Queensland reef-restoration study—apparently baby coral polyps listen for biological noise to decide where to settle down.",
+          "zh": "我刚读完昆士兰那篇珊瑚礁修复研究——原来珊瑚幼体会通过倾听生物声音来决定在哪儿定居附着。",
+          "role": "cruise",
+          "tags": [
+            {
+              "phrase": "listen for biological noise",
+              "type": "anchor",
+              "note": "背景铺垫，点出声学定居线索"
+            }
+          ]
+        },
+        {
+          "id": "bw_w04_2",
+          "speaker": "Liam",
+          "voice": "en-AU-WilliamNeural",
+          "text": "That's fascinating! So what hardware are they actually anchoring next to the bleached patches? Some kind of submerged spotlight to guide the larvae in?",
+          "zh": "太有意思了！那他们在白化礁区旁边实际固定了什么设备呢？某种用来引导幼体游过来的水下聚光灯吗？",
+          "role": "opener",
+          "tags": [
+            {
+              "phrase": "So what hardware are they actually anchoring next to the bleached patches?",
+              "type": "anchor",
+              "note": "典型问句抛球开窗！精准对齐题干 Equipment placed beside dead coral"
+            },
+            {
+              "phrase": "submerged spotlight",
+              "type": "trap",
+              "note": "猜测诱饵：聚光灯，等待下一句核实"
+            }
+          ]
+        },
+        {
+          "id": "bw_w04_3",
+          "speaker": "Tessa",
+          "voice": "en-AU-NatashaNeural",
+          "text": "No, lights mostly draw nocturnal predators—instead, the team straps an underwater loudspeaker to a concrete block to broadcast crackling shrimp sounds from thriving reefs.",
+          "zh": "不，灯光大多会招来夜行捕食者——相反，研究团队把一台水下扬声器绑在混凝土块上，用来播放健康礁区里枪虾的噼啪声。",
+          "role": "answer",
+          "tags": [
+            {
+              "phrase": "lights mostly draw nocturnal predators",
+              "type": "trap",
+              "note": "正式否决聚光灯猜测"
+            },
+            {
+              "phrase": "loudspeaker",
+              "type": "answer",
+              "note": "黄金答案词：loudspeaker（水下扬声器）"
+            }
+          ]
+        },
+        {
+          "id": "bw_w04_4",
+          "speaker": "Liam",
+          "voice": "en-AU-WilliamNeural",
+          "text": "Clever idea! Before we wrap up our marine biology notes, did the paper measure how quickly juvenile fish returned to those acoustic zones?",
+          "zh": "真巧妙！在整理完海洋生物学笔记之前，论文有没有测算幼鱼多快回到那些声学修复区呢？",
+          "role": "closer",
+          "tags": [
+            {
+              "phrase": "Before we wrap up our marine biology notes, did the paper measure",
+              "type": "anchor",
+              "note": "话题切向幼鱼回归速率，本题关窗"
+            }
+          ]
+        }
+      ],
+      "followUpQ": {
+        "prompt": "实验团队为什么没有使用水下聚光灯来引导珊瑚幼体？",
+        "options": [
+          "A. 水下灯具耗电量太大且电池寿命太短。",
+          "B. 灯光会吸引夜间活动的天敌捕食者。",
+          "C. 珊瑚幼体完全无法感知光线变化。"
+        ],
+        "answer": "B",
+        "explanation": "Tessa 明确否决聚光灯的理由是 lights mostly draw nocturnal predators（灯光主要会招来夜行捕食者）。"
+      }
+    },
+    "distractorClip": {
+      "id": "d_w04",
+      "audioId": "gym_d_w04",
+      "accentLabel": "美音 · US",
+      "trapCategory": "经费与设备故障双重调整",
+      "scenario": "深海遥控潜器（ROV）采样计划变更讨论",
+      "lines": [
+        {
+          "id": "dw04_1",
+          "speaker": "Lead Scientist",
+          "voice": "en-US-GuyNeural",
+          "text": "Everyone expected our ship-time grant to cover six deep trench dives, and luckily our budget held up—what actually forced us to drop two dives was a hairline leak in the thruster seal.",
+          "zh": "大家都以为船时经费够支撑六次深渊海沟下潜，幸运的是预算并没出问题——真正迫使我们取消两次下潜的是推进器密封圈出现了一道细微渗漏。",
+          "tags": [
+            {
+              "phrase": "budget held up",
+              "type": "trap",
+              "note": "明确排除预算不足干扰"
+            },
+            {
+              "phrase": "hairline leak in the thruster seal",
+              "type": "answer",
+              "note": "真正缩减下潜次数的机械故障原因"
+            }
+          ]
+        },
+        {
+          "id": "dw04_2",
+          "speaker": "Engineer",
+          "voice": "en-US-JennyNeural",
+          "text": "Right, and although the weather forecast looks rough for Tuesday, we can still complete the remaining four sediment drops safely before returning to port.",
+          "zh": "没错，尽管周二天气预报看起来风浪较大，我们在返港前依然能安全完成剩下的四次沉积物采样下潜。",
+          "tags": [
+            {
+              "phrase": "weather forecast looks rough",
+              "type": "trap",
+              "note": "风浪天气并未导致取消，仅为背景让步干扰"
+            }
+          ]
+        }
+      ],
+      "question": "Why did the expedition cancel two of its planned deep-sea dives?",
+      "options": [
+        "A. A mechanical fault developed in the submersible",
+        "B. Funding for ship time proved insufficient",
+        "C. Deteriorating weather prevented safe deployment"
+      ],
+      "answer": "A",
+      "paraphrasePair": [
+        "a hairline leak in the thruster seal",
+        "A mechanical fault developed in the submersible"
+      ],
+      "trapExplanation": "预算（budget held up）被当场辟谣，坏天气（although the weather forecast looks rough）只是让步从句并未取消任务；唯有 what actually forced us 引出的推进器密封圈渗漏 ⇄ mechanical fault。"
+    },
+    "trapBlitzCards": [
+      {
+        "id": "tb_w04_1",
+        "skill": "听力 · 分数与百分比同义替换",
+        "source": "音频原话：\"Although tropical coral reefs occupy less than one percent of the global seafloor, they shelter roughly a quarter of all known marine fish species.\"",
+        "claim": "题干：Coral reefs support approximately ______% of known ocean fish species → 拟填答案：25",
+        "isTrap": false,
+        "trapLabel": "✅ 精准完成分数到百分比的转换！",
+        "plainExplain": "音频里的 less than one percent 是海底面积占比干扰，鱼类占比对应 roughly a quarter（约四分之一），题干已给出 % 符号，换算填 25 完全正确！"
+      },
+      {
+        "id": "tb_w04_2",
+        "skill": "阅读 · 警惕隐性比较（NOT GIVEN）",
+        "source": "原文：\"Giant tube worms clustered around Pacific hydrothermal vents rely on symbiotic bacteria to oxidise hydrogen sulphide into usable nutrients.\"",
+        "claim": "题干：\"Giant tube worms absorb nutrients more efficiently than shallow-water shellfish.\" → 判为 NOT GIVEN",
+        "isTrap": false,
+        "trapLabel": "✅ 识破无中生有的跨物种效率比较！",
+        "plainExplain": "原文只介绍了深海巨型管虫如何借助共生菌获取营养，压根没拿它和浅水贝类比吸收效率，直接判 NOT GIVEN 非常准确！"
+      }
+    ],
+    "tfngItems": [
+      {
+        "id": "a_w04_1",
+        "topic": "科学机制同义改写（TRUE）",
+        "passage": "Far below the sunlit zone, microbial mats thriving beside mineral-rich hydrothermal vents generate organic compounds by oxidising volcanic gases rather than performing photosynthesis.",
+        "statement": "Microorganisms living near deep-sea vents produce nourishment through chemical reactions instead of using sunlight.",
+        "answer": "TRUE",
+        "trapType": "科技术语平易化改写（rather than performing photosynthesis ⇄ instead of using sunlight）",
+        "keyDiff": "generate organic compounds by oxidising volcanic gases ⇄ produce nourishment through chemical reactions",
+        "explanation": "光合作用（photosynthesis）的本质即利用阳光，原文指出热液口微生物不靠光合作用、而靠氧化火山气体生成有机物，与题干完全吻合，选 TRUE。"
+      },
+      {
+        "id": "a_w04_2",
+        "topic": "生态指标外推经济收入（NOT GIVEN）",
+        "passage": "Five years after strict no-take rules were enforced across the coastal marine reserve, acoustic surveys documented a twofold increase in adult snapper biomass inside protected boundaries.",
+        "statement": "Local commercial fishers saw their annual household earnings grow by 40 percent five years after the marine reserve opened.",
+        "answer": "NOT GIVEN",
+        "trapType": "鱼类生物量翻倍 ≠ 渔民年收入增长40%",
+        "keyDiff": "原文仅报道禁渔区内的鲷鱼生物量翻倍，完全没有提及商业渔民的年收入涨幅。",
+        "explanation": "鱼群数量翻倍后渔民收入是否增长 40%，文中既未肯定也未否定，属于典型的无中生有经济数据，果断选 NOT GIVEN。"
+      }
+    ],
+    "paraphrasePairs": [
+      {
+        "id": "pw04_1",
+        "category": "学术与环保",
+        "skill": "阅读",
+        "original": "coral bleaching",
+        "paraphrase": "loss of symbiotic algae due to heat stress",
+        "contextEn": "Prolonged marine heatwaves triggered severe coral bleaching along northern barrier reefs.",
+        "contextZh": "持续的海洋热浪在北部堡礁沿岸引发了严重的珊瑚白化。",
+        "note": "bleach = turn white / expel colourful algae"
+      },
+      {
+        "id": "pw04_2",
+        "category": "数量与范围",
+        "skill": "阅读",
+        "original": "abyssal trenches",
+        "paraphrase": "deepest lightless valleys on the seabed",
+        "contextEn": "Pressure-resistant landers filmed amphipods scavenging inside abyssal trenches.",
+        "contextZh": "抗压着陆器在深渊海沟内拍到了觅食的端足类生物。",
+        "note": "abyssal = 极深海底的（>4000米深渊带）"
+      },
+      {
+        "id": "pw04_3",
+        "category": "因果与机制",
+        "skill": "阅读",
+        "original": "chemosynthesis",
+        "paraphrase": "producing food from chemical energy without sunlight",
+        "contextEn": "Discovering chemosynthesis overturned the belief that all ecosystems rely on solar energy.",
+        "contextZh": "化能合成作用的发现推翻了所有生态系统都依赖太阳能的传统认知。",
+        "note": "chemo-（化学）+ synthesis（合成）"
+      },
+      {
+        "id": "pw04_4",
+        "category": "趋势与变化",
+        "skill": "听&读",
+        "original": "depleted fisheries",
+        "paraphrase": "severely overfished marine populations",
+        "contextEn": "Seasonal trawl closures gave depleted fisheries breathing room to rebuild spawning stocks.",
+        "contextZh": "季节性休渔为枯竭渔场提供了恢复产卵种群的喘息空间。",
+        "note": "deplete = exhaust / drastically reduce stocks"
+      },
+      {
+        "id": "pw04_5",
+        "category": "听力高频场景",
+        "skill": "听&读",
+        "original": "acoustic monitoring",
+        "paraphrase": "tracking wildlife via underwater sound sensors",
+        "contextEn": "Continuous acoustic monitoring lets biologists locate migrating blue whales in thick fog.",
+        "contextZh": "持续声学监测使生物学家能在浓雾中定位迁徙的蓝鲸。",
+        "note": "hydrophone / acoustic monitoring = 水声监测"
+      }
+    ],
+    "readingScanner": {
+      "id": "rs_w04",
+      "topic": "深海生态学 · Deep-Sea Ecology",
+      "difficulty": "进阶 7.0",
+      "targetSec": 14,
+      "title": "How Whale Falls Sustain Deep-Ocean Ecosystems for Decades",
+      "questionStem": "Which sentence describes how specialised worms break down whale bones without possessing a mouth or gut?",
+      "scanAnchors": [
+        "mouth / gut（解剖结构词极难同替）",
+        "bones（骨骼阶段定位）",
+        "worms（生物名直接扫出）"
+      ],
+      "sentences": [
+        {
+          "id": "rs_w04_s1",
+          "text": "When a forty-tonne baleen whale dies and sinks onto the nutrient-starved abyssal plain, its carcass creates an oasis of food that can persist for half a century."
+        },
+        {
+          "id": "rs_w04_s2",
+          "text": "During the initial mobile-scavenger phase, sleeper sharks and hagfish strip away blubber and muscle tissue over several months."
+        },
+        {
+          "id": "rs_w04_s3",
+          "text": "Once the soft flesh disappears, dense carpets of tiny crustaceans and bristle worms colonise the organically enriched sediment surrounding the skeleton."
+        },
+        {
+          "id": "rs_w04_s4",
+          "text": "Remarkably, bone-eating Osedax worms—which lack both a mouth and a digestive tract—secrete acid from root-like filaments to dissolve skeletal calcium and absorb lipid-rich marrow via internal symbiotic bacteria."
+        },
+        {
+          "id": "rs_w04_s5",
+          "text": "In the final sulphophilic stage, anaerobic microbes digest fats locked deep inside the vertebrae, releasing hydrogen sulphide that supports clams and mussels."
+        },
+        {
+          "id": "rs_w04_s6",
+          "text": "Biologists now suspect whale falls act as evolutionary stepping stones allowing vent species to disperse across vast stretches of barren ocean floor."
+        }
+      ],
+      "targetSentenceId": "rs_w04_s4",
+      "eyeScanPath": "用解剖名词 mouth / digestive tract 与 bone-eating 2 秒锁定第 4 句，直接跨越前 3 句软组织分解阶段，抓住 secrete acid... dissolve skeletal calcium！",
+      "paraphraseBridge": [
+        "without possessing a mouth or gut",
+        "which lack both a mouth and a digestive tract"
+      ],
+      "verifyQ": {
+        "prompt": "根据第 6 句，生物学家认为“鲸落”在深海物种演化中扮演什么宏观角色？",
+        "options": [
+          "A. 阻碍深海贝类向浅海迁移的天然屏障。",
+          "B. 替代热液喷口成为唯一深海食物源。",
+          "C. 帮助热液物种跨越贫瘠海底扩散的演化跳板。"
+        ],
+        "answer": "C",
+        "explanation": "第 6 句明确指出 whale falls act as evolutionary stepping stones allowing vent species to disperse across vast stretches of barren ocean floor。"
+      }
+    },
+    "preflightPredictor": {
+      "id": "pp_w04",
+      "skill": "阅读预判",
+      "questionType": "R4 摘要",
+      "stemOnly": "Summary (ONE WORD ONLY): To survive crushing abyssal pressure, snailfish accumulate an organic molecule called TMAO, which prevents cellular ________ from collapsing.",
+      "predictPrompt": "还没看文章！仅凭空前后的语法结构 `prevents cellular ________ from collapsing`，你应提前锁定什么词性与语义？",
+      "options": [
+        "A. 填一个动词原形，跟在 cellular 后面表示细胞行为。",
+        "B. 填一个复数生物分子或细胞结构名词（如 proteins / membranes / enzymes），因为前面无冠词且受形容词 cellular 修饰！",
+        "C. 填一个深海压强数值，因为前面提到了 crushing abyssal pressure。"
+      ],
+      "correctIndex": 1,
+      "actualExcerpt": "\"At depths exceeding 8,000 metres, hydrostatic pressure distorts vital enzymes; deep-sea snailfish counter this by packing their cells with trimethylamine oxide (TMAO), a stabiliser that stops cellular proteins from folding out of shape.\"",
+      "actualAnswer": "proteins",
+      "whyPredictionWins": "看到 prevents cellular ____ from collapsing，考前就能精确预判空处是无冠词复数名词（细胞内某种结构或大分子），读到 stops cellular proteins from folding out of shape 瞬间原词命中 proteins！"
+    },
+    "beTheExaminer": {
+      "id": "be_w04",
+      "skill": "担任听力考官",
+      "mission": "命题任务：把下面这条 Part 4 海洋生物学信息，写成最地道的「先抛旧观念再反转给答案」讲座脚本（目标填空词：sonar，须确保原词自然重读且无歧义）。",
+      "sourceText": "Q38: Researchers now identify naval ______ as a primary trigger of mass beaked-whale strandings.",
+      "options": [
+        "A. \"Beaked whales strand mostly because of naval sonar, or possibly ocean warming—scientists still aren't sure which one causes it.\"",
+        "B. \"Naval sonar is the answer for number thirty-eight because sonar hurts whales.\"",
+        "C. \"For decades, coastal communities blamed shifting magnetic fields for mass strandings of deep-diving beaked whales. Necropsy evidence over the past twenty years, however, points decisively to mid-frequency naval sonar as the primary trigger.\""
+      ],
+      "correctIndex": 2,
+      "examinerNote": "考官评审点评：C 完全符合剑桥 Part 4 学术演讲范式！先用 For decades... blamed 抛出经典旧假说（magnetic fields）过滤走神考生，再用 however, points decisively to 自然引出原词 naval sonar，紧扣题干 primary trigger。A 模棱两可违背唯一解铁律，B 严重违背真实学术场景。"
+    }
+  },
+  {
+    "week": 5,
+    "theme": "认知心理学、睡眠科学与记忆机制",
+    "summary": "新增「认知心理学、睡眠科学与记忆机制」周更专题：收录英/美双口音睡眠实验室登记与记忆对照组听力、微打盹创意顿悟高难扫读，以及5组认知神经科学同义替换。",
+    "buzzerLevel": {
+      "id": "bw_w05",
+      "audioId": "bw_w05",
+      "part": "Part 1",
+      "accentLabel": "英音 · UK",
+      "windowType": "夹心范围窗",
+      "title": "大学睡眠实验室志愿者招募流程",
+      "questionStem": "Task volunteers complete immediately upon waking: a ________ test",
+      "targetHint": "用前一项饮食禁令作上边界、后一项报酬说明作下边界，夹逼锁定醒后测试项目！",
+      "openerCue": "And first thing in the morning after we wake you at seven",
+      "closerCue": "Lastly, regarding your volunteer stipend",
+      "lines": [
+        {
+          "id": "bw_w05_1",
+          "speaker": "Coordinator",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Thanks for signing up for our university sleep-clinic study, Owen—before Friday night, remember to avoid coffee and energy drinks after two in the afternoon.",
+          "zh": "谢谢报名参加我们大学睡眠诊所的研究，Owen——周五晚上来之前，记得下午两点之后不要喝咖啡和功能饮料。",
+          "role": "cruise",
+          "tags": [
+            {
+              "phrase": "avoid coffee and energy drinks",
+              "type": "anchor",
+              "note": "上一考点（咖啡因禁令）收尾，准备迎接醒后测试考点"
+            }
+          ]
+        },
+        {
+          "id": "bw_w05_2",
+          "speaker": "Owen",
+          "voice": "en-GB-RyanNeural",
+          "text": "No problem at all. My flatmate did your study last year and said he had to complete a rapid typing test as soon as the alarm went off.",
+          "zh": "完全没问题。我室友去年参加过你们的实验，说闹钟一响就得立刻做一项快速打字测试。",
+          "role": "bait",
+          "tags": [
+            {
+              "phrase": "last year",
+              "type": "anchor",
+              "note": "去年旧方案时间信号，警惕即将被更新"
+            },
+            {
+              "phrase": "typing",
+              "type": "trap",
+              "note": "一号假窗：去年的旧版测验内容"
+            }
+          ]
+        },
+        {
+          "id": "bw_w05_3",
+          "speaker": "Coordinator",
+          "voice": "en-GB-SoniaNeural",
+          "text": "We retired that motor drill in January. And first thing in the morning after we wake you at seven, you'll complete a ten-minute vocabulary test on our tablet.",
+          "zh": "我们今年一月其实已经取消了那项动作测验。早上七点叫醒你后第一件事，你要在平板电脑上完成一项十分钟的词汇测验。",
+          "role": "answer",
+          "tags": [
+            {
+              "phrase": "And first thing in the morning after we wake you at seven",
+              "type": "anchor",
+              "note": "精准对应 immediately upon waking 开窗信号"
+            },
+            {
+              "phrase": "vocabulary",
+              "type": "answer",
+              "note": "黄金答案词：vocabulary（词汇测试）"
+            }
+          ]
+        },
+        {
+          "id": "bw_w05_4",
+          "speaker": "Coordinator",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Lastly, regarding your volunteer stipend, the finance office transfers sixty pounds straight to your bank account within five working days.",
+          "zh": "最后说到志愿者津贴，财务处会在五个工作日内把六十英镑直接转入你的银行账户。",
+          "role": "closer",
+          "tags": [
+            {
+              "phrase": "Lastly, regarding your volunteer stipend",
+              "type": "anchor",
+              "note": "下边界关窗路标，切向报酬发放条款"
+            }
+          ]
+        }
+      ],
+      "followUpQ": {
+        "prompt": "为什么 Owen 不用像他室友去年那样做打字测试？",
+        "options": [
+          "A. 实验平板电脑的外接键盘坏了。",
+          "B. 实验室只有周末场次才做打字测验。",
+          "C. 实验室早在今年一月就停用了该动作测试项目。"
+        ],
+        "answer": "C",
+        "explanation": "协调员明确答复 We actually retired that motor drill in January（我们在今年一月已取消该项动作测验），改为了平板词汇测验。"
+      }
+    },
+    "distractorClip": {
+      "id": "d_w05",
+      "audioId": "gym_d_w05",
+      "accentLabel": "美音 · US",
+      "trapCategory": "实验组别与时间窗口混淆",
+      "scenario": "心理学记忆巩固实验分组核对",
+      "lines": [
+        {
+          "id": "dw05_1",
+          "speaker": "Participant",
+          "voice": "en-US-GuyNeural",
+          "text": "Wait, I thought everyone in Group A takes a ninety-minute nap right after memorising the word pairs?",
+          "zh": "等等，我以为 A 组所有人在背完词组后都要立刻午睡九十分钟呢？",
+          "tags": [
+            {
+              "phrase": "ninety-minute nap",
+              "type": "trap",
+              "note": "参与者误记的另一组流程，等待纠正"
+            }
+          ]
+        },
+        {
+          "id": "dw05_2",
+          "speaker": "Researcher",
+          "voice": "en-US-JennyNeural",
+          "text": "That's Group B—our sleep-intervention arm. Because you're assigned to Group A, you'll stay quietly awake watching nature documentaries for ninety minutes before the recall quiz.",
+          "zh": "那是 B 组——我们的睡眠干预组。因为你被分在 A 组，你在回忆测验前九十分钟里需要保持安静清醒，观看自然纪录片。",
+          "tags": [
+            {
+              "phrase": "That's Group B",
+              "type": "trap",
+              "note": "归属纠正：午睡属于 B 组而非 A 组"
+            },
+            {
+              "phrase": "stay quietly awake watching nature documentaries",
+              "type": "answer",
+              "note": "A 组在两次测验间隔里的真正安排"
+            }
+          ]
+        }
+      ],
+      "question": "What must participants in Group A do before the recall quiz?",
+      "options": [
+        "A. Sleep for ninety minutes in a dark lab room",
+        "B. Review the word pairs a second time",
+        "C. Remain awake while viewing documentaries"
+      ],
+      "answer": "C",
+      "paraphrasePair": [
+        "stay quietly awake watching nature documentaries",
+        "Remain awake while viewing documentaries"
+      ],
+      "trapExplanation": "音频先借受试者之口抛出“A 组午睡 90 分钟”的错觉，研究人员立刻把午睡划归 Group B，并明确 A 组任务是保持清醒看自然纪录片（stay awake watching ⇄ Remain awake while viewing）。"
+    },
+    "trapBlitzCards": [
+      {
+        "id": "tb_w05_1",
+        "skill": "听力 · 睡眠阶段数据张冠李戴",
+        "source": "音频原话：\"In healthy young adults, REM sleep accounts for around 20 percent of the night, whereas slow-wave deep sleep typically makes up roughly 15 percent.\"",
+        "claim": "题干问慢波深睡占比 → 拟填答案：20%",
+        "isTrap": true,
+        "trapLabel": "💣 两个相邻百分比张冠李戴！",
+        "plainExplain": "20% 属于快速眼动睡眠（REM sleep），whereas 之后才是题干要找的 slow-wave deep sleep（15%）！听并列对比句一定要把名词与数字一一锁对。"
+      },
+      {
+        "id": "tb_w05_2",
+        "skill": "阅读 · 学术谨慎语气被夸大为绝对结论",
+        "source": "原文：\"Chronically fragmented sleep may contribute to impaired emotional regulation in adolescents, alongside social and dietary pressures.\"",
+        "claim": "题干：\"Interrupted sleep has been proven to be the sole cause of emotional difficulties in teenagers.\" → 拟判为 TRUE",
+        "isTrap": true,
+        "trapLabel": "💣 谨慎推测偷换成唯一主因！",
+        "plainExplain": "原文用十分克制的 may contribute to... alongside social and dietary pressures（只是可能诱因之一），被题干硬生生改成 proven to be the sole cause（经证实的唯一原因），必判 FALSE！"
+      }
+    ],
+    "tfngItems": [
+      {
+        "id": "a_w05_1",
+        "topic": "主观自信 vs 客观成绩反差（FALSE）",
+        "passage": "Students who crammed all night rated themselves more confident before the exam than peers who slept six hours, yet their delayed recall scores forty-eight hours later were markedly poorer.",
+        "statement": "Students who stayed awake studying all night outperformed well-rested peers on memory tests taken two days later.",
+        "answer": "FALSE",
+        "trapType": "自信错觉干扰实测表现（more confident vs markedly poorer）",
+        "keyDiff": "delayed recall scores forty-eight hours later were markedly poorer ⇄ 与 outperformed 直接冲突",
+        "explanation": "通宵刷题的学生只是考前自我感觉更自信（more confident），但 48 小时（two days）后的客观记忆提取成绩明显更差（markedly poorer），与 outperformed（表现优于）完全相反，选 FALSE。"
+      },
+      {
+        "id": "a_w05_2",
+        "topic": "生理过程同义转述（TRUE）",
+        "passage": "During deep slow-wave sleep, microscopic spaces between brain cells expand, enabling cerebrospinal fluid to flush out metabolic waste proteins accumulated during waking hours.",
+        "statement": "Deep sleep facilitates the removal of chemical by-products that build up in the brain while a person is awake.",
+        "answer": "TRUE",
+        "trapType": "专业术语平实改写（flush out metabolic waste proteins ⇄ removal of chemical by-products）",
+        "keyDiff": "accumulated during waking hours ⇄ build up ... while a person is awake",
+        "explanation": "deep slow-wave sleep 对应 deep sleep，flush out metabolic waste proteins 对应 removal of chemical by-products，accumulated during waking hours 对应 build up while awake，全句精准对应，选 TRUE。"
+      }
+    ],
+    "paraphrasePairs": [
+      {
+        "id": "pw05_1",
+        "category": "因果与机制",
+        "skill": "阅读",
+        "original": "memory consolidation",
+        "paraphrase": "stabilising fresh memories for long-term storage",
+        "contextEn": "Overnight brain rhythms play an essential role in memory consolidation after skill training.",
+        "contextZh": "夜间脑电节律在技能训练后的记忆巩固中发挥着关键作用。",
+        "note": "consolidate = solidify / strengthen permanently"
+      },
+      {
+        "id": "pw05_2",
+        "category": "趋势与变化",
+        "skill": "听&读",
+        "original": "sleep deprivation",
+        "paraphrase": "chronic lack of adequate rest",
+        "contextEn": "Even moderate sleep deprivation slows reaction speeds as severely as mild intoxication.",
+        "contextZh": "哪怕轻度睡眠剥夺也会使反应速度变慢，程度堪比轻微醉酒。",
+        "note": "deprivation = prolonged shortage / being denied"
+      },
+      {
+        "id": "pw05_3",
+        "category": "观点与态度",
+        "skill": "阅读",
+        "original": "subjective fatigue",
+        "paraphrase": "how tired a person feels rather than measured alertness",
+        "contextEn": "Participants underestimated their lapses because subjective fatigue plateaus after three nights.",
+        "contextZh": "受试者低估了自己的注意力失误，因为主观疲惫感在三晚之后就不再同步上升。",
+        "note": "subjective（主观自评）vs objective（客观测量）"
+      },
+      {
+        "id": "pw05_4",
+        "category": "数量与范围",
+        "skill": "听&读",
+        "original": "marginal improvement",
+        "paraphrase": "only a slight upward gain",
+        "contextEn": "Repeating flashcards past midnight yielded only a marginal improvement in quiz accuracy.",
+        "contextZh": "午夜后继续狂刷单词卡对测验准确率只带来微乎其微的提升。",
+        "note": "marginal = minimal / very small（程度判断高频词）"
+      },
+      {
+        "id": "pw05_5",
+        "category": "听力高频场景",
+        "skill": "听力",
+        "original": "baseline assessment",
+        "paraphrase": "initial test taken before any intervention",
+        "contextEn": "Every volunteer completes a baseline assessment on Monday before shifting their bedtime.",
+        "contextZh": "每位志愿者在调整就寝时间前的周一都要先做一次基线评估。",
+        "note": "baseline = starting reference benchmark"
+      }
+    ],
+    "readingScanner": {
+      "id": "rs_w05",
+      "topic": "睡眠神经科学 · Sleep Neuroscience",
+      "difficulty": "高难 8.0",
+      "targetSec": 15,
+      "title": "Why Twilight Micro-Naps Spark Creative Insights",
+      "questionStem": "Which sentence describes the physical trick inventor Thomas Edison used to catch himself right before falling into deep sleep?",
+      "scanAnchors": [
+        "Thomas Edison（大写人名 1 秒定位！）",
+        "physical trick（具体道具与动作）",
+        "deep sleep（防熟睡边界）"
+      ],
+      "sentences": [
+        {
+          "id": "rs_w05_s1",
+          "text": "The brief borderland between wakefulness and slumber—known to neuroscientists as sleep stage N1—lasts only a few minutes yet brims with loose associative imagery."
+        },
+        {
+          "id": "rs_w05_s2",
+          "text": "Legend holds that Thomas Edison tapped into this twilight zone by dozing in an armchair while cradling steel spheres, so the clatter of a falling ball snapped him awake the instant muscle tension slackened."
+        },
+        {
+          "id": "rs_w05_s3",
+          "text": "In 2021, researchers at the Paris Brain Institute put Edison's method to a rigorous test using more than a hundred volunteers solving tricky mathematical puzzles with a hidden shortcut."
+        },
+        {
+          "id": "rs_w05_s4",
+          "text": "Volunteers who drifted into N1 for at least fifteen seconds before dropping a plastic drinking bottle were nearly three times as likely to spot the hidden rule as those who stayed awake."
+        },
+        {
+          "id": "rs_w05_s5",
+          "text": "Crucially, however, that creative boost vanished completely whenever sleepers slipped past N1 into deeper stage N2 slumber."
+        },
+        {
+          "id": "rs_w05_s6",
+          "text": "Scientists conclude that early sleep loosens rigid executive control just enough for distant ideas to connect while still allowing memories to be retrieved on waking."
+        }
+      ],
+      "targetSentenceId": "rs_w05_s2",
+      "eyeScanPath": "大写专有名词 Thomas Edison 就是最亮眼路标！视线 1 秒直达第 2 句，精准捕获 cradling steel spheres + clatter of a falling ball snapped him awake！",
+      "paraphraseBridge": [
+        "the physical trick inventor Thomas Edison used to catch himself",
+        "cradling steel spheres, so the clatter of a falling ball snapped him awake"
+      ],
+      "verifyQ": {
+        "prompt": "巴黎脑研究所 2021 年实验发现，受试者一旦睡得太沉进入 N2 阶段会发生什么？",
+        "options": [
+          "A. 创意顿悟带来的优势彻底消失。",
+          "B. 发现数学捷径的概率进一步翻倍。",
+          "C. 受试者会忘记所有题目规则。"
+        ],
+        "answer": "A",
+        "explanation": "第 5 句明确指出 that creative boost vanished completely whenever sleepers slipped past N1 into deeper stage N2 slumber（创意增益彻底消失）。"
+      }
+    },
+    "preflightPredictor": {
+      "id": "pp_w05",
+      "skill": "听力预判",
+      "questionType": "L3 多选",
+      "stemOnly": "Choose TWO letters, A–E. Which TWO weaknesses do the students identify in the earlier memory-app trial?\nA. Too few older adults joined / B. Instructions were overly technical / C. The tracking period was too brief / D. Participants were paid too little / E. Phone notifications distracted users",
+      "predictPrompt": "还没听录音！面对 Part 3 五选二多选题，考前 10 秒做哪项预判最能防止漏选与踩坑？",
+      "options": [
+        "A. 重点盯紧两个说话人“共同认可为缺陷”的项，警惕某一方先抱怨一个问题（如报酬或推送），但另一方反驳说“其实那没影响数据”的假缺陷干扰！",
+        "B. 只要录音里提到了某个选项里的名词（如 older adults 或 notifications），就直接打勾当正确项。",
+        "C. 五选二的两个答案一定隔得很远，前一半音频选一个、最后三秒才出第二个。"
+      ],
+      "correctIndex": 0,
+      "actualExcerpt": "\"At first I figured the push notifications ruined concentration, though their appendix showed people could mute them easily. What really undermined the data was running the diary for just four days—hardly enough for habits to settle—and recruiting almost exclusively undergraduates under twenty-two.\"",
+      "actualAnswer": "A, C",
+      "whyPredictionWins": "多选题 5 个选项通常都会在录音里露面！提前预判“辟谣排除法”，就能放走被 appendix 澄清的 E（notifications），稳抓 just four days（C. tracking period too brief）和 exclusively undergraduates under 22（A. too few older adults）！"
+    },
+    "beTheExaminer": {
+      "id": "be_w05",
+      "skill": "担任阅读考官",
+      "mission": "命题任务：根据下面这段记忆心理学原文，编写一道最标准的「FALSE」判断题（必须存在清晰、无可辩驳的语义对立，而非原文未提的 NOT GIVEN）。",
+      "sourceText": "\"Eyewitnesses who repeatedly retell an incident often grow more certain of their narrative even as minor factual details gradually drift away from what originally occurred.\"",
+      "options": [
+        "A. \"Police officers receive special training to prevent eyewitnesses from repeating stories too frequently.\"",
+        "B. \"As eyewitnesses recount an event more times, their memories become increasingly accurate alongside their rising confidence.\"",
+        "C. \"Eyewitnesses frequently feel more assured about an account after telling it several times.\""
+      ],
+      "correctIndex": 1,
+      "examinerNote": "考官评审点评：B 是干净利落的剑桥标准 FALSE 题！原文明确指出反复复述虽提升确信度，但事实细节反而偏离真相（minor factual details gradually drift away），B 却声称记忆“愈发准确”（increasingly accurate），构成直接矛盾。A 脱离原文信息属于 NOT GIVEN，C 忠实改写属于 TRUE。"
+    }
+  },
+  {
+    "week": 6,
+    "theme": "极地探险、气候冰芯与极端环境",
+    "summary": "新增「极地探险、气候冰芯与极端环境」周更专题：涵盖英/澳双口音南极冰芯讲座与冬季物资补给拆弹、火山灰层校准冰芯扫读、5组气候极地高频同替及听力命题挑战。",
+    "buzzerLevel": {
+      "id": "bw_w06",
+      "audioId": "bw_w06",
+      "part": "Part 4",
+      "accentLabel": "英音 · UK",
+      "windowType": "路标换段窗",
+      "title": "南极深层冰芯古气温反演原理",
+      "questionStem": "Chemical indicator measured in ancient ice to reconstruct past temperatures: ________ isotopes",
+      "targetHint": "区分测温室气体与测古气温的两种元素，锁定 isotopes 前的唯一化学名词！",
+      "openerCue": "When climatologists want to reconstruct past surface temperatures directly",
+      "closerCue": "Turning next to the logistical hurdles of deep-ice drilling",
+      "lines": [
+        {
+          "id": "bw_w06_1",
+          "speaker": "Professor",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Deep across the East Antarctic plateau, compressed snowfall forms a vertical archive preserving tiny bubbles of prehistoric air going back eight hundred thousand years.",
+          "zh": "在东南极高原深处，受压积雪形成了一座纵向档案库，封存着可追溯至八十万年前的史前微小气泡。",
+          "role": "cruise",
+          "tags": [
+            {
+              "phrase": "tiny bubbles of prehistoric air",
+              "type": "anchor",
+              "note": "冰芯讲座背景引入，巡航跟进"
+            }
+          ]
+        },
+        {
+          "id": "bw_w06_2",
+          "speaker": "Professor",
+          "voice": "en-GB-SoniaNeural",
+          "text": "By crushing those trapped gas pockets in a vacuum, laboratories measure carbon dioxide levels to track how greenhouse gases rose and fell across ancient ice ages.",
+          "zh": "通过在真空中压碎这些封存的气囊，实验室可以测定二氧化碳含量，从而追踪温室气体在远古冰期中的升降。",
+          "role": "bait",
+          "tags": [
+            {
+              "phrase": "carbon dioxide levels",
+              "type": "trap",
+              "note": "维度干扰：二氧化碳用于测温室气体，而非直接测古气温"
+            }
+          ]
+        },
+        {
+          "id": "bw_w06_3",
+          "speaker": "Professor",
+          "voice": "en-GB-SoniaNeural",
+          "text": "When climatologists want to reconstruct past surface temperatures directly, however, they examine the ratio of heavy to light oxygen isotopes locked inside the frozen water molecules.",
+          "zh": "然而，当气候学家想要直接重建过去的地表气温时，他们检测的是锁在冻结水分子中重氧与轻氧同位素的比例。",
+          "role": "answer",
+          "tags": [
+            {
+              "phrase": "When climatologists want to reconstruct past surface temperatures directly",
+              "type": "anchor",
+              "note": "精准对应题干 reconstruct past temperatures，黄金开窗！"
+            },
+            {
+              "phrase": "oxygen",
+              "type": "answer",
+              "note": "黄金答案词：oxygen（氧同位素）"
+            }
+          ]
+        },
+        {
+          "id": "bw_w06_4",
+          "speaker": "Professor",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Turning next to the logistical hurdles of deep-ice drilling, temperatures below minus fifty degrees routinely turn standard rubber seals as brittle as glass.",
+          "zh": "接下来谈谈深冰钻探的后勤障碍：零下五十度以下的低温常会把普通橡胶密封件冻得像玻璃一样脆。",
+          "role": "closer",
+          "tags": [
+            {
+              "phrase": "Turning next to the logistical hurdles of deep-ice drilling",
+              "type": "anchor",
+              "note": "下边界关窗路标，切向钻探后勤难题"
+            }
+          ]
+        }
+      ],
+      "followUpQ": {
+        "prompt": "科学家是从冰芯的哪一部分提取氧同位素比例来推算古气温的？",
+        "options": [
+          "A. 构成冰体本身的水分子。",
+          "B. 冰芯底部的基岩碎屑。",
+          "C. 压碎真空密封气泡释放出的二氧化碳。"
+        ],
+        "answer": "A",
+        "explanation": "第 3 句指出 oxygen isotopes locked inside the frozen water molecules（冻结水分子中的氧同位素），而真空压碎气泡是用来测二氧化碳浓度的。"
+      }
+    },
+    "distractorClip": {
+      "id": "d_w06",
+      "audioId": "gym_d_w06",
+      "accentLabel": "澳音 · AU",
+      "trapCategory": "运输方式因天气临时切换",
+      "scenario": "南极科考站补给运输方案变更通报",
+      "lines": [
+        {
+          "id": "dw06_1",
+          "speaker": "Logistics Chief",
+          "voice": "en-AU-WilliamNeural",
+          "text": "Our supply ship reached the pack-ice edge yesterday, so we'd planned to haul the fresh rations overland by tracked tractor train across the sea ice.",
+          "zh": "我们的补给船昨天抵达了浮冰边缘，所以我们原本计划用履带牵引车队穿越海冰把新鲜口粮拉回站里。",
+          "tags": [
+            {
+              "phrase": "planned to haul the fresh rations overland by tracked tractor train",
+              "type": "trap",
+              "note": "原定海冰车队计划，马上被海冰裂隙推翻"
+            }
+          ]
+        },
+        {
+          "id": "dw06_2",
+          "speaker": "Logistics Chief",
+          "voice": "en-AU-WilliamNeural",
+          "text": "Unfortunately, overnight swells opened wide pressure cracks along the shelf, leaving us no choice but to sling the crates in by twin-engine helicopter—we'll save the heavy fuel drums for next month's ski plane.",
+          "zh": "遗憾的是，夜间涌浪沿冰架撕开了宽大的压力裂缝，迫使我们只能用双发直升机吊运这批木箱——重型油桶则留待下个月的雪橇飞机运送。",
+          "tags": [
+            {
+              "phrase": "sling the crates in by twin-engine helicopter",
+              "type": "answer",
+              "note": "新鲜口粮箱的最终运送方式"
+            },
+            {
+              "phrase": "heavy fuel drums for next month's ski plane",
+              "type": "trap",
+              "note": "雪橇飞机对应的是下月油桶，而非本批口粮"
+            }
+          ]
+        }
+      ],
+      "question": "How will the fresh food rations be delivered to the research station?",
+      "options": [
+        "A. By tracked overland tractor train",
+        "B. By helicopter airlift",
+        "C. By ski-equipped aircraft next month"
+      ],
+      "answer": "B",
+      "paraphrasePair": [
+        "sling the crates in by twin-engine helicopter",
+        "By helicopter airlift"
+      ],
+      "trapExplanation": "三种极地载具全部登场：履带车队因冰面裂隙取消，雪橇飞机仅运送下月的重型油桶（heavy fuel drums），只有双发直升机吊运（sling in by helicopter ⇄ helicopter airlift）对应新鲜口粮！"
+    },
+    "trapBlitzCards": [
+      {
+        "id": "tb_w06_1",
+        "skill": "听力 · 深度数字与年份跨度混淆",
+        "source": "音频原话：\"At Dome C, the European drilling consortium extracted a continuous ice cylinder measuring 3,270 metres long, spanning roughly 800,000 years of Earth's climate history.\"",
+        "claim": "题干问冰芯钻取总长度（米）→ 拟填答案：800,000",
+        "isTrap": true,
+        "trapLabel": "💣 长度与时间跨度双数字错配！",
+        "plainExplain": "800,000 是气候时间跨度（years），冰芯物理长度应填 3,270（metres）！听到大数字前必须先锁定单位词。"
+      },
+      {
+        "id": "tb_w06_2",
+        "skill": "阅读 · 医学概念同义对应",
+        "source": "原文：\"Nineteenth-century Arctic crews subsisting on tinned salted meat for months frequently succumbed to scurvy due to the near-total absence of vitamin C.\"",
+        "claim": "题干：\"Many nineteenth-century polar sailors fell ill because their preserved rations lacked an essential vitamin.\" → 判为 TRUE",
+        "isTrap": false,
+        "trapLabel": "✅ 精准识别坏血病与营养缺乏的同义改写！",
+        "plainExplain": "tinned salted meat ⇄ preserved rations，succumbed to scurvy ⇄ fell ill，near-total absence of vitamin C ⇄ lacked an essential vitamin，精准吻合，判 TRUE 稳拿分！"
+      }
+    ],
+    "tfngItems": [
+      {
+        "id": "a_w06_1",
+        "topic": "物理反馈机制同义改写（TRUE）",
+        "passage": "When windblown black soot from distant wildfires settles onto Greenland's ice sheet, the darkened surface absorbs far more solar radiation than clean snow, accelerating summer melting.",
+        "statement": "Wildfire soot makes Greenland's snowpack melt faster in summer because darker ice traps additional heat from the sun.",
+        "answer": "TRUE",
+        "trapType": "物理同义转述（absorbs far more solar radiation ⇄ traps additional heat from the sun）",
+        "keyDiff": "accelerating summer melting ⇄ makes Greenland's snowpack melt faster in summer",
+        "explanation": "原文的 black soot 对应 wildfire soot，darkened surface absorbs far more solar radiation 对应 darker ice traps additional heat from the sun，accelerating melting 对应 melt faster，全链条严丝合缝，选 TRUE。"
+      },
+      {
+        "id": "a_w06_2",
+        "topic": "无中生有成本比较（NOT GIVEN）",
+        "passage": "During the 1911 Antarctic expedition, Robert Falcon Scott brought experimental motorised sledges alongside Siberian ponies and sled dogs in an effort to haul heavy supply depots across the Ross Ice Shelf.",
+        "statement": "Scott's experimental motorised sledges cost more to manufacture than the expedition ship itself.",
+        "answer": "NOT GIVEN",
+        "trapType": "无中生有造价对比（原文未提任何费用信息）",
+        "keyDiff": "原文只列举了 1911 年探险队携带的三种运输方式，根本没有涉及雪橇或船只的制造成本。",
+        "explanation": "原文既没有提机动雪橇的价格，也没有提探险船的造价，更无两者比较，干脆利落选 NOT GIVEN。"
+      }
+    ],
+    "paraphrasePairs": [
+      {
+        "id": "pw06_1",
+        "category": "学术与环保",
+        "skill": "阅读",
+        "original": "surface albedo",
+        "paraphrase": "ability of snow and ice to reflect sunlight",
+        "contextEn": "Retreating sea ice lowers polar surface albedo, amplifying regional warming trends.",
+        "contextZh": "海冰退缩降低了极地表面反照率，放大了区域变暖趋势。",
+        "note": "albedo = reflectivity（气候物理高频专业词）"
+      },
+      {
+        "id": "pw06_2",
+        "category": "趋势与变化",
+        "skill": "听&读",
+        "original": "abrupt climatic shift",
+        "paraphrase": "sudden sharp change in weather patterns",
+        "contextEn": "Greenland cores reveal an abrupt climatic shift that warmed the North Atlantic within decades.",
+        "contextZh": "格陵兰冰芯揭示了一次气候突变，在短短数十年内使北大西洋大幅升温。",
+        "note": "abrupt = sudden / unexpectedly rapid"
+      },
+      {
+        "id": "pw06_3",
+        "category": "数量与范围",
+        "skill": "阅读",
+        "original": "uninhabitable terrain",
+        "paraphrase": "harsh land where people cannot settle permanently",
+        "contextEn": "Automated weather buoys allow meteorologists to monitor vast stretches of uninhabitable terrain.",
+        "contextZh": "自动气象浮标使气象学家能够监测大片人类无法定居的荒寒地带。",
+        "note": "uninhabitable = unfit for human habitation"
+      },
+      {
+        "id": "pw06_4",
+        "category": "因果与机制",
+        "skill": "阅读",
+        "original": "contaminate core samples",
+        "paraphrase": "spoil ice cylinders with modern pollutants",
+        "contextEn": "Technicians wear clean-room suits so drill lubricants do not contaminate core samples.",
+        "contextZh": "技术人员身着无尘服，以免钻机润滑油污染冰芯样本。",
+        "note": "contaminate = taint / compromise purity"
+      },
+      {
+        "id": "pw06_5",
+        "category": "听力高频场景",
+        "skill": "听力",
+        "original": "logistical constraints",
+        "paraphrase": "practical limits on transport and supplies",
+        "contextEn": "Severe logistical constraints restrict fieldwork at inland Antarctic stations to twelve summer weeks.",
+        "contextZh": "严峻的后勤限制将南极内陆站的野外作业窗口压缩到短短十二个夏季周。",
+        "note": "logistics = 后勤运输与补给调度"
+      }
+    ],
+    "readingScanner": {
+      "id": "rs_w06",
+      "topic": "极地冰川学 · Polar Glaciology",
+      "difficulty": "进阶 7.0",
+      "targetSec": 14,
+      "title": "Synchronising Polar Ice Cores with Ancient Volcanic Ash",
+      "questionStem": "Which sentence explains why microscopic volcanic ash layers act as precise time markers across distant ice sheets?",
+      "scanAnchors": [
+        "volcanic ash / tephra（火山灰核心词）",
+        "time markers / calendar（时间标尺比喻）",
+        "across distant ice sheets（跨冰盖同步）"
+      ],
+      "sentences": [
+        {
+          "id": "rs_w06_s1",
+          "text": "Counting annual snow bands near the top of a polar ice core is straightforward, much like reading growth rings on a felled oak tree."
+        },
+        {
+          "id": "rs_w06_s2",
+          "text": "Two kilometres down, however, immense overburden pressure squashes yearly layers to paper-thin fractions of a millimetre, blurring visual counts."
+        },
+        {
+          "id": "rs_w06_s3",
+          "text": "Climatologists need exact alignment between Greenland and Antarctic records to tell whether northern warming preceded or followed southern changes."
+        },
+        {
+          "id": "rs_w06_s4",
+          "text": "Fortunately, colossal eruptions inject microscopic volcanic glass shards and sulphuric acid aerosols high into the stratosphere."
+        },
+        {
+          "id": "rs_w06_s5",
+          "text": "Because winds disperse these chemically unique ash particles across both hemispheres within months, matching identical volcanic horizons pins separate ice cores thousands of kilometres apart to the exact same historical year."
+        },
+        {
+          "id": "rs_w06_s6",
+          "text": "Using this volcanic tie-point network, teams have narrowed age uncertainties in Pleistocene climate transitions from millennia down to a few decades."
+        }
+      ],
+      "targetSentenceId": "rs_w06_s5",
+      "eyeScanPath": "跳过前 3 句深冰受压难以肉眼计层的背景，扫到第 4 句出现 volcanic 后立刻续看第 5 句的 Because winds disperse... pins separate ice cores thousands of kilometres apart to the exact same historical year！",
+      "paraphraseBridge": [
+        "act as precise time markers across distant ice sheets",
+        "pins separate ice cores thousands of kilometres apart to the exact same historical year"
+      ],
+      "verifyQ": {
+        "prompt": "为何两公里深处的冰芯很难像树轮一样直接肉眼数出年份？",
+        "options": [
+          "A. 远古时期极地几乎没有季节性降雪。",
+          "B. 巨大的上覆冰层压力把每年的积雪层压扁成了毫米级以下的极薄片层。",
+          "C. 钻探加热液融化了冰芯表面的条纹。"
+        ],
+        "answer": "B",
+        "explanation": "第 2 句指出 immense overburden pressure squashes yearly layers to paper-thin fractions of a millimetre, blurring visual counts。"
+      }
+    },
+    "preflightPredictor": {
+      "id": "pp_w06",
+      "skill": "阅读预判",
+      "questionType": "R6 单选",
+      "stemOnly": "What does the writer imply about early twentieth-century polar expedition diaries in Paragraph D?",
+      "predictPrompt": "还没读 D 段！看到题干动词 `imply`（暗示）以及限定词 `in Paragraph D`，最致命的避坑预判是什么？",
+      "options": [
+        "A. 答案肯定藏在文章最后一段总结里，直接看末段即可。",
+        "B. 选项里凡是直接抄 D 段原句细节但无关作者态度的，大概率就是正确项。",
+        "C. 只能依据 D 段内容作答，且正确答案必为作者通过对比或转折隐含传递的评价/推论，要警惕过度脑补或拿其他段落事实跨段混淆的干扰项！"
+      ],
+      "correctIndex": 2,
+      "actualExcerpt": "\"Paragraph D: While surviving expedition logs chronicle extraordinary endurance in painstaking detail, modern historians note that team leaders drafted many entries knowing London publishers and naval sponsors would eventually scrutinise every page.\"",
+      "actualAnswer": "The diaries may have been shaped with future public audiences in mind.",
+      "whyPredictionWins": "看到 imply 立刻锁定“言外之意”：领导写日记时明知伦敦出版商和赞助人将来会逐页审视，言下之意即日记内容并非纯粹私密记录，而带有迎合未来读者的修饰意识！"
+    },
+    "beTheExaminer": {
+      "id": "be_w06",
+      "skill": "担任听力考官",
+      "mission": "命题任务：根据下面这段极地科考站规定，编写一道高质量的 Part 2 单选题（确保两个干扰项分别借用音频里被否决或归属错位的细节，而正确项使用自然同义改写）。",
+      "sourceText": "\"Visitors often worry about sub-zero frostbite during the summer station tour, yet our heated walkways keep outdoor exposure brief. What catches almost everyone off guard is severe glare reflected off the snowfield, so wraparound UV goggles are compulsory outside—whereas heavy crampons are only issued to glaciologists hiking onto the blue-ice ridge.\"",
+      "options": [
+        "A. What safety hazard are summer tour visitors specifically warned to protect against? — A. Intense sunlight bouncing off the snow / B. Prolonged sub-zero frostbite / C. Slipping on the blue-ice ridge",
+        "B. What must glaciologists wear on the blue-ice ridge? — A. Heated walkways / B. UV goggles / C. Summer tour badges",
+        "C. What causes severe glare reflected off the snowfield? — A. Severe glare reflected off the snowfield / B. Frostbite / C. Crampons"
+      ],
+      "correctIndex": 0,
+      "examinerNote": "考官评审点评：A 堪称剑桥 Part 2 标杆题！正确项 A 把 severe glare reflected off the snowfield 优雅改写为 Intense sunlight bouncing off the snow；干扰项 B 用了音频开头被辟谣的 frostbite，干扰项 C 用了仅限冰川学家（非游客）的 blue-ice ridge。B 与 C 存在明显逻辑和命题硬伤。"
+    }
+  },
+  {
+    "week": 7,
+    "theme": "建筑声学、低碳建材与海绵城市",
+    "summary": "新增「建筑声学、低碳建材与海绵城市」周更专题：收录美/英双口音木构音乐厅与海绵广场评审听力、生态植草沟扫读、5组绿色建筑同义替换及阅读命题挑战。",
+    "buzzerLevel": {
+      "id": "bw_w07",
+      "audioId": "bw_w07",
+      "part": "Part 2",
+      "accentLabel": "美音 · US",
+      "windowType": "转折二号窗",
+      "title": "低碳音乐厅声学吊顶建材导览",
+      "questionStem": "Material chosen for the concert hall's sound-diffusing ceiling panels: reclaimed ________",
+      "targetHint": "警惕先抛出的常规混凝土方案，紧盯 acoustic 与 reclaimed 落地后的真正木材名！",
+      "openerCue": "so our acousticians switched to sculpted panels milled from reclaimed",
+      "closerCue": "Stepping outside the east terrace, our stormwater wetlands",
+      "lines": [
+        {
+          "id": "bw_w07_1",
+          "speaker": "Architect Guide",
+          "voice": "en-US-GuyNeural",
+          "text": "Welcome to the Waterfront Civic Hall, our city's first municipal performance venue built from start to finish under strict net-zero carbon rules.",
+          "zh": "欢迎来到滨水市民音乐厅，这是本市首座从头到尾严格按照净零碳标准建成的市政演艺场馆。",
+          "role": "cruise",
+          "tags": [
+            {
+              "phrase": "net-zero carbon rules",
+              "type": "anchor",
+              "note": "开场导览巡航区，尚未切入吊顶选材"
+            }
+          ]
+        },
+        {
+          "id": "bw_w07_2",
+          "speaker": "Architect Guide",
+          "voice": "en-US-GuyNeural",
+          "text": "Early blueprints called for precast concrete ceiling baffles, which are durable enough but carry a heavy carbon footprint and bounce harsh high-frequency echoes.",
+          "zh": "早期蓝图原本采用预制混凝土吊顶折流板，虽然足够耐用，但碳足迹过高且会反射刺耳的高频回声。",
+          "role": "bait",
+          "tags": [
+            {
+              "phrase": "Early blueprints called for",
+              "type": "anchor",
+              "note": "旧蓝图弃用信号，警惕诱饵"
+            },
+            {
+              "phrase": "concrete",
+              "type": "trap",
+              "note": "一号诱饵：被否决的混凝土方案"
+            }
+          ]
+        },
+        {
+          "id": "bw_w07_3",
+          "speaker": "Architect Guide",
+          "voice": "en-US-GuyNeural",
+          "text": "Instead, we wanted warmer acoustics alongside minimal embodied emissions, so our acousticians switched to sculpted panels milled from reclaimed cedar salvaged from old dockyard warehouses.",
+          "zh": "相反，我们希望在极低隐含碳排放的同时获得更温暖的声学效果，因此声学专家改用了由旧码头仓库回收雪松木铣削而成的雕塑吊顶板。",
+          "role": "answer",
+          "tags": [
+            {
+              "phrase": "so our acousticians switched to sculpted panels milled from reclaimed",
+              "type": "anchor",
+              "note": "switched to + reclaimed 精准命中题干空前词！"
+            },
+            {
+              "phrase": "cedar",
+              "type": "answer",
+              "note": "黄金答案词：cedar（雪松木）"
+            }
+          ]
+        },
+        {
+          "id": "bw_w07_4",
+          "speaker": "Architect Guide",
+          "voice": "en-US-GuyNeural",
+          "text": "Stepping outside the east terrace, our stormwater wetlands can absorb up to twelve million litres of cloudburst runoff before any excess reaches city sewers.",
+          "zh": "步出东侧露台，我们的雨水湿地能在多余雨水流入市政管网之前吸收高达一千二百万升暴雨径流。",
+          "role": "closer",
+          "tags": [
+            {
+              "phrase": "Stepping outside the east terrace, our stormwater wetlands",
+              "type": "anchor",
+              "note": "空间转场下边界路标，音乐厅室内考点关窗"
+            }
+          ]
+        }
+      ],
+      "followUpQ": {
+        "prompt": "早期设计中的混凝土吊顶板除碳排放高外，还存在什么缺陷？",
+        "options": [
+          "A. 承重过大导致屋顶无法安装天窗。",
+          "B. 当地建材市场供货周期太长。",
+          "C. 会反射刺耳的高频回声，不利于音乐厅音质。"
+        ],
+        "answer": "C",
+        "explanation": "第 2 句指出混凝土板不仅碳足迹沉重，还会 bounce harsh high-frequency echoes（反射刺耳的高频回声）。"
+      }
+    },
+    "distractorClip": {
+      "id": "d_w07",
+      "audioId": "gym_d_w07",
+      "accentLabel": "英音 · UK",
+      "trapCategory": "礼貌否决与全周期成本反转",
+      "scenario": "海绵广场透水铺装选材评审会",
+      "lines": [
+        {
+          "id": "dw07_1",
+          "speaker": "Planner",
+          "voice": "en-GB-RyanNeural",
+          "text": "Porous asphalt looks attractive on our initial spreadsheet since laying it costs thirty percent less upfront than interlocking stone blocks.",
+          "zh": "透水沥青在我们的初始预算表上很具吸引力，因为前期铺设费用比联锁石砖低百分之三十。",
+          "tags": [
+            {
+              "phrase": "costs thirty percent less upfront",
+              "type": "trap",
+              "note": "前期低价诱饵，马上将被长期运维成本否决"
+            }
+          ]
+        },
+        {
+          "id": "dw07_2",
+          "speaker": "Engineer",
+          "voice": "en-GB-SoniaNeural",
+          "text": "True, yet fine grit clogs porous asphalt within three winters and you have to rip up whole strips to fix it—with permeable stone pavers, crews simply lift and brush individual blocks, so blocks win easily over twenty years.",
+          "zh": "确实如此，但细沙粒不到三个冬天就会堵死透水沥青，维修时还得整条挖掉——而透水石砖只需工人撬起刷洗单块砖即可，所以按二十年周期算石砖完胜。",
+          "tags": [
+            {
+              "phrase": "fine grit clogs porous asphalt",
+              "type": "trap",
+              "note": "点出透水沥青的致命堵塞硬伤"
+            },
+            {
+              "phrase": "lift and brush individual blocks, so blocks win easily",
+              "type": "answer",
+              "note": "最终拍板采用联锁透水石砖的核心理由：单块易维护"
+            }
+          ]
+        }
+      ],
+      "question": "Why does the engineer favour permeable stone pavers over porous asphalt?",
+      "options": [
+        "A. Blocked sections can be cleaned and repaired far more easily",
+        "B. Stone pavers are thirty percent cheaper to install initially",
+        "C. Asphalt cannot withstand winter freezing temperatures"
+      ],
+      "answer": "A",
+      "paraphrasePair": [
+        "crews simply lift and brush individual blocks",
+        "Blocked sections can be cleaned and repaired far more easily"
+      ],
+      "trapExplanation": "30% 前期低价属于沥青而非石砖（B 张冠李戴），沥青的问题是细沙堵塞（clogs）而非冻裂（C 曲解）；工程师真正拍板石砖的理由是单块可起出刷洗维护（lift and brush ⇄ cleaned and repaired easily）。"
+    },
+    "trapBlitzCards": [
+      {
+        "id": "tb_w07_1",
+        "skill": "听力 · 场地改造前后功能区分",
+        "source": "音频原话：\"The old boiler annexe at the north end used to store coal, though architects recently converted it into an interactive acoustics studio for local schoolchildren.\"",
+        "claim": "题干问北端旧锅炉房现在的用途 → 拟填答案：acoustics studio",
+        "isTrap": false,
+        "trapLabel": "✅ 完美避开 used to 旧用途，抓准现状！",
+        "plainExplain": "used to store coal 是改造前的历史功能，though... recently converted it into 后的 acoustics studio 才是当前用途，精准无误！"
+      },
+      {
+        "id": "tb_w07_2",
+        "skill": "阅读 · 两种建材属性张冠李戴",
+        "source": "原文：\"Cross-laminated timber flexes safely during earthquakes, whereas thick rammed-earth walls excel chiefly at moderating indoor temperature swings.\"",
+        "claim": "题干：\"Rammed-earth walls are valued primarily for their flexibility during seismic events.\" → 拟判为 TRUE",
+        "isTrap": true,
+        "trapLabel": "💣 建材优势移花接木！",
+        "plainExplain": "抗震柔韧（flexes safely during earthquakes）是交叉层压木材（CLT）的强项，夯土墙（rammed-earth）主打的是调节室内温差，张冠李戴必判 FALSE！"
+      }
+    ],
+    "tfngItems": [
+      {
+        "id": "a_w07_1",
+        "topic": "核心成因否定（FALSE）",
+        "passage": "Roughly sixty percent of cement's carbon dioxide output stems directly from the chemical breakdown of heated limestone rather than kiln fuel, meaning switching factories to renewable electricity alone cannot eliminate emissions.",
+        "statement": "Powering cement kilns entirely with renewable electricity would completely eliminate carbon emissions from Portland cement production.",
+        "answer": "FALSE",
+        "trapType": "明确否定词直接对应（cannot eliminate vs completely eliminate）",
+        "keyDiff": "switching factories to renewable electricity alone cannot eliminate emissions 与题干正面矛盾",
+        "explanation": "原文清晰指出六成碳排来自石灰石高温分解的化学反应，仅靠绿电根本无法清零排放（cannot eliminate），与题干 completely eliminate 构成直接矛盾，选 FALSE。"
+      },
+      {
+        "id": "a_w07_2",
+        "topic": "多重同义替换（TRUE）",
+        "passage": "Sunken roadside rain gardens capture the first flush of heavy downpours, allowing engineered soil layers and deep-rooted sedges to filter out tyre microplastics and heavy metals before water enters local rivers.",
+        "statement": "Depressed street-side planting beds trap early storm runoff and strip harmful roadway pollutants before they reach nearby waterways.",
+        "answer": "TRUE",
+        "trapType": "海绵城市术语逐一对应（sunken ⇄ depressed；filter out ⇄ strip）",
+        "keyDiff": "tyre microplastics and heavy metals ⇄ harmful roadway pollutants；local rivers ⇄ nearby waterways",
+        "explanation": "sunken roadside rain gardens ⇄ depressed street-side planting beds，capture first flush ⇄ trap early storm runoff，filter out tyre microplastics and heavy metals ⇄ strip harmful roadway pollutants，全句精准等价，选 TRUE。"
+      }
+    ],
+    "paraphrasePairs": [
+      {
+        "id": "pw07_1",
+        "category": "学术与环保",
+        "skill": "阅读",
+        "original": "embodied carbon",
+        "paraphrase": "emissions generated during material production",
+        "contextEn": "Replacing steel girders with engineered timber slashed the tower's embodied carbon by half.",
+        "contextZh": "用工程木材取代钢梁使这座大厦的隐含碳排放减半。",
+        "note": "embodied（建材制造阶段隐含的）vs operational（建筑运行阶段）"
+      },
+      {
+        "id": "pw07_2",
+        "category": "数量与范围",
+        "skill": "听&读",
+        "original": "reverberation time",
+        "paraphrase": "how long sound echoes inside a room",
+        "contextEn": "Shortening the atrium's reverberation time made public announcements far easier to understand.",
+        "contextZh": "缩短中庭的混响时间让公共广播清晰得多。",
+        "note": "reverberate = echo / resonate repeatedly"
+      },
+      {
+        "id": "pw07_3",
+        "category": "因果与机制",
+        "skill": "阅读",
+        "original": "stormwater runoff",
+        "paraphrase": "excess rainwater flowing over paved streets",
+        "contextEn": "Green roofs delay peak stormwater runoff so municipal drains are not overwhelmed.",
+        "contextZh": "绿色屋顶可延缓暴雨径流洪峰，避免市政排水管网超负荷。",
+        "note": "runoff = 地表径流（海绵城市绝对高频词）"
+      },
+      {
+        "id": "pw07_4",
+        "category": "观点与态度",
+        "skill": "听&读",
+        "original": "sceptical contractors",
+        "paraphrase": "builders reluctant to trust unfamiliar methods",
+        "contextEn": "Full-scale fire trials finally won over sceptical contractors regarding mass-timber offices.",
+        "contextZh": "全尺寸耐火测试最终打消了持怀疑态度承包商对重木结构办公楼的顾虑。",
+        "note": "win over sceptical X = 消除怀疑派的疑虑"
+      },
+      {
+        "id": "pw07_5",
+        "category": "听力高频场景",
+        "skill": "听力",
+        "original": "municipal zoning permit",
+        "paraphrase": "official city approval for land development",
+        "contextEn": "The courtyard extension stayed on hold while awaiting a municipal zoning permit.",
+        "contextZh": "庭院扩建工程在等待市政规划许可期间一直处于搁置状态。",
+        "note": "zoning permit / planning consent = 市政规划审批"
+      }
+    ],
+    "readingScanner": {
+      "id": "rs_w07",
+      "topic": "海绵城市工程 · Sponge City Engineering",
+      "difficulty": "基础 6.5",
+      "targetSec": 13,
+      "title": "Why Vegetated Bioswales Outperform Concrete Storm Drains",
+      "questionStem": "Which sentence contrasts how traditional concrete pipes handle heavy rain with how vegetated bioswales manage it?",
+      "scanAnchors": [
+        "concrete pipes（传统灰基础设施锚点）",
+        "bioswales（海绵生态设施锚点）",
+        "contrasts（对比标志 Unlike / whereas）"
+      ],
+      "sentences": [
+        {
+          "id": "rs_w07_s1",
+          "text": "As intense cloudbursts grow more frequent in dense coastal cities, nineteenth-century underground sewer networks increasingly back up and flood basements."
+        },
+        {
+          "id": "rs_w07_s2",
+          "text": "Excavating streets to replace narrow subterranean pipes with wider concrete tunnels disrupts commerce for years and strains city budgets."
+        },
+        {
+          "id": "rs_w07_s3",
+          "text": "Unlike sealed concrete pipes that rush rainwater straight downstream at hazardous speeds, shallow vegetated bioswales slow down surface runoff and let water percolate steadily into underlying gravel beds."
+        },
+        {
+          "id": "rs_w07_s4",
+          "text": "In Portland and Wuhan, retrofitting wide boulevards with linear rain channels cut peak street flooding during severe summer storms by more than seventy percent."
+        },
+        {
+          "id": "rs_w07_s5",
+          "text": "As an added urban dividend, shade-tolerant shrubs lining those channels cool surrounding pavement by evaporating stored soil moisture during heatwaves."
+        },
+        {
+          "id": "rs_w07_s6",
+          "text": "Urban planners nevertheless emphasise that bioswales work best when paired with regular leaf-clearing schedules so inlets stay free of debris."
+        }
+      ],
+      "targetSentenceId": "rs_w07_s3",
+      "eyeScanPath": "寻找显性对比信号词 Unlike！视线 2 秒跃过前 2 句管网痛点，直锁第 3 句句首 Unlike sealed concrete pipes... shallow vegetated bioswales slow down！",
+      "paraphraseBridge": [
+        "contrasts how traditional concrete pipes handle heavy rain with how vegetated bioswales manage it",
+        "Unlike sealed concrete pipes that rush rainwater ... shallow vegetated bioswales slow down surface runoff"
+      ],
+      "verifyQ": {
+        "prompt": "除防洪外，生态植草沟在高温热浪期间还能带来什么额外城市红利？",
+        "options": [
+          "A. 自动清理道路上的落叶杂物。",
+          "B. 为周边建筑提供地热发电能源。",
+          "C. 通过蒸发土壤蓄存水分降低周围路面温度。"
+        ],
+        "answer": "C",
+        "explanation": "第 5 句指出 cool surrounding pavement by evaporating stored soil moisture during heatwaves（通过蒸发土壤水分在热浪中为周围路面降温）。"
+      }
+    },
+    "preflightPredictor": {
+      "id": "pp_w07",
+      "skill": "听力预判",
+      "questionType": "L1 填空",
+      "stemOnly": "Green building retrofit workshop — bring protective ________ for the insulation demonstration. (ONE WORD ONLY)",
+      "predictPrompt": "还没听录音！看空前词 `bring protective ________`，你在开听前 2 秒就能完成哪项精准预判？",
+      "options": [
+        "A. 填一个表示防护动作的动名词（如 wearing 或 shielding）。",
+        "B. 填一个防护装备名词（极可能为成对复数名词如 gloves / goggles / boots 或不可数名词 footwear），且警惕音频先说“某种护具主办方会免费提供，只需自带另一件”！",
+        "C. 填一个建筑保温材料名（如 wool 或 foam）。"
+      ],
+      "correctIndex": 1,
+      "actualExcerpt": "\"We'll hand out dust masks and safety goggles at registration, so don't worry about those—just make sure you bring your own sturdy protective gloves for handling the recycled glass-fibre insulation.\"",
+      "actualAnswer": "gloves",
+      "whyPredictionWins": "提前锁死“自带防护装备复数名词”+ 预判“主办方提供 vs 学员自带”的经典分流坑，就能轻松过滤掉 masks 和 goggles，稳稳拿下复数 gloves！"
+    },
+    "beTheExaminer": {
+      "id": "be_w07",
+      "skill": "担任阅读考官",
+      "mission": "命题任务：根据下面这段建筑声学原文，为一道「句子配对题（Matching Sentence Endings）」选出最规范的题干前半句与正确后半句配对（要求语义闭环且避免纯语法猜词）。",
+      "sourceText": "\"Because ancient Greek amphitheatres such as Epidaurus feature stepped rows of limestone benches acting as acoustic traps, low-frequency wind rustle is filtered out while crisp speech frequencies reach the back row.\"",
+      "options": [
+        "A. Stem: \"At Epidaurus, stepped limestone rows filter out\" → Ending: \"low-frequency wind rustle.\"",
+        "B. Stem: \"Acoustic traps in Greece\" → Ending: \"were built out of concrete.\"",
+        "C. Stem: \"The terraced stone seating at Epidaurus improves speech clarity because\" → Ending: \"its geometry dampens distracting background rumble.\""
+      ],
+      "correctIndex": 2,
+      "examinerNote": "考官评审点评：C 是教科书级剑桥句尾配对！题干把 stepped rows of limestone benches 改写为 terraced stone seating，后半句把 low-frequency wind rustle is filtered out 优雅转述为 its geometry dampens distracting background rumble，彻底封死语法凑词与机械找原词的投机路径。"
+    }
+  },
+  {
+    "week": 8,
+    "theme": "食品科技、垂直农业与食物浪费",
+    "summary": "新增「食品科技、垂直农业与食物浪费」周更专题：涵盖英/澳双口音垂直农场能耗与保质期标签听力、精准发酵蛋白高难扫读、5组食品科技同义替换及听力命题挑战。",
+    "buzzerLevel": {
+      "id": "bw_w08",
+      "audioId": "bw_w08",
+      "part": "Part 3",
+      "accentLabel": "英音 · UK",
+      "windowType": "礼貌否决窗",
+      "title": "垂直水培农场规模化最大瓶颈探讨",
+      "questionStem": "Main financial barrier preventing vertical farms from scaling up: steep ________ bills",
+      "targetHint": "警惕先被提出来又被闭环数据反驳的水费/化肥成本，盯紧转折后双方共同锁定的最大开支！",
+      "openerCue": "Water isn't really the headache—closed-loop pipes recycle",
+      "closerCue": "Right, before our tutorial ends, shall we split",
+      "lines": [
+        {
+          "id": "bw_w08_1",
+          "speaker": "Priya",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Our agri-tech presentation on urban vertical farms looks solid, yet Dr. Evans asked us to pinpoint the single biggest barrier stopping them from feeding whole cities.",
+          "zh": "我们关于城市垂直农业的农科展示框架很扎实，不过埃文斯博士要求我们精准指出阻碍它们养活整座城市的最大瓶颈。",
+          "role": "cruise",
+          "tags": [
+            {
+              "phrase": "single biggest barrier",
+              "type": "anchor",
+              "note": "开场对齐题干 Main financial barrier"
+            }
+          ]
+        },
+        {
+          "id": "bw_w08_2",
+          "speaker": "Callum",
+          "voice": "en-GB-RyanNeural",
+          "text": "Wouldn't it be the huge irrigation costs of watering stacked racks twenty storeys high every single day?",
+          "zh": "难道不是每天给二十层高的立体种植架浇水产生的巨额灌溉成本吗？",
+          "role": "bait",
+          "tags": [
+            {
+              "phrase": "irrigation costs",
+              "type": "trap",
+              "note": "猜测诱饵：水费/灌溉成本，马上被闭环节水数据反驳"
+            }
+          ]
+        },
+        {
+          "id": "bw_w08_3",
+          "speaker": "Priya",
+          "voice": "en-GB-SoniaNeural",
+          "text": "Water isn't really the headache—closed-loop pipes recycle ninety-five percent of it; what breaks most commercial budgets is the steep electricity bills for nonstop LED banks and climate control.",
+          "zh": "水其实真不是难题——闭环管道能循环利用百分之九十五的水；真正压垮大多数商业预算的是全天候 LED 灯阵和温控系统产生的高昂电费。",
+          "role": "answer",
+          "tags": [
+            {
+              "phrase": "Water isn't really the headache—closed-loop pipes recycle",
+              "type": "anchor",
+              "note": "辟谣开窗！反驳水费后立刻导出真正核心开支"
+            },
+            {
+              "phrase": "electricity",
+              "type": "answer",
+              "note": "黄金答案词：electricity（电费开支）"
+            }
+          ]
+        },
+        {
+          "id": "bw_w08_4",
+          "speaker": "Callum",
+          "voice": "en-GB-RyanNeural",
+          "text": "That makes complete sense—let's put power consumption front and centre. Right, before our tutorial ends, shall we split the supermarket food-waste statistics?",
+          "zh": "这完全说得通——我们把能耗问题放在核心位置。好了，在辅导课结束前，咱们分工整理超市食物浪费数据吧？",
+          "role": "closer",
+          "tags": [
+            {
+              "phrase": "Right, before our tutorial ends, shall we split",
+              "type": "anchor",
+              "note": "确认一致后切换至食物浪费板块，本题关窗"
+            }
+          ]
+        }
+      ],
+      "followUpQ": {
+        "prompt": "为什么灌溉用水反而并不是垂直农场的主要成本负担？",
+        "options": [
+          "A. 垂直农场只种植耐旱沙漠作物。",
+          "B. 闭环灌溉管道能循环回收利用 95% 的水分。",
+          "C. 城市市政部门为室内农场提供免费自来水。"
+        ],
+        "answer": "B",
+        "explanation": "Priya 明确给出数据：closed-loop pipes recycle ninety-five percent of it（闭环管道可回收利用 95% 的灌溉水）。"
+      }
+    },
+    "distractorClip": {
+      "id": "d_w08",
+      "audioId": "gym_d_w08",
+      "accentLabel": "澳音 · AU",
+      "trapCategory": "相似标签术语精准辨析",
+      "scenario": "超市减废试点：两类保质期标签改革讨论",
+      "lines": [
+        {
+          "id": "dw08_1",
+          "speaker": "Reporter",
+          "voice": "en-AU-NatashaNeural",
+          "text": "To curb household food waste, major grocers are dropping best-before dates on fresh apples and root vegetables, since those stamps only indicate peak crispness rather than safety.",
+          "zh": "为遏制家庭食物浪费，大型超市正逐步取消新鲜苹果和根茎蔬菜上的“最佳赏味期”标签，因为那些印记只代表最佳脆度而非食用安全底线。",
+          "tags": [
+            {
+              "phrase": "dropping best-before dates on fresh apples and root vegetables",
+              "type": "trap",
+              "note": "取消的是蔬果上的最佳赏味期，需看清后续保留项"
+            }
+          ]
+        },
+        {
+          "id": "dw08_2",
+          "speaker": "Food Scientist",
+          "voice": "en-AU-WilliamNeural",
+          "text": "Crucially, though, retailers are strictly keeping use-by dates on chilled poultry and raw seafood, because eating those products past the cutoff carries a genuine risk of bacterial poisoning.",
+          "zh": "但关键在于，零售商严格保留了冷藏禽肉和生鲜海产上的“此日期前食用”标签，因为超过截止期食用这类产品存在真实的细菌中毒风险。",
+          "tags": [
+            {
+              "phrase": "strictly keeping use-by dates on chilled poultry and raw seafood",
+              "type": "answer",
+              "note": "严格保留安全截止标签的食品品类与原因"
+            }
+          ]
+        }
+      ],
+      "question": "Which labelling policy are supermarkets strictly maintaining for food-safety reasons?",
+      "options": [
+        "A. Best-before stamps on fresh apples and root crops",
+        "B. Quality-only dates on all packaged groceries",
+        "C. Use-by dates on chilled meat and raw fish"
+      ],
+      "answer": "C",
+      "paraphrasePair": [
+        "strictly keeping use-by dates on chilled poultry and raw seafood",
+        "Use-by dates on chilled meat and raw fish"
+      ],
+      "trapExplanation": "音频对比了两种极易混淆的日期标签：蔬果上的 best-before 正在被取消（dropping），而严格保留（strictly keeping ⇄ strictly maintaining）的是冷藏禽肉和生海鲜上的 use-by dates（chilled poultry & raw seafood ⇄ chilled meat & raw fish）。"
+    },
+    "trapBlitzCards": [
+      {
+        "id": "tb_w08_1",
+        "skill": "听力 · 适用范围限定陷阱",
+        "source": "音频原话：\"Hydroponic towers grow leafy greens and culinary herbs year-round with tiny footprints, yet staple calorie crops like wheat and maize remain economically unviable indoors.\"",
+        "claim": "题干：Vertical farms are commercially viable for growing all major agricultural crops → 拟判为正确",
+        "isTrap": true,
+        "trapLabel": "💣 忽略 yet 后的农作物范围限定！",
+        "plainExplain": "室内水培塔目前仅在叶菜和香草（leafy greens & herbs）上可行，小麦玉米等主粮（staple calorie crops）在室内依然不具经济可行性，绝不是 all major crops！"
+      },
+      {
+        "id": "tb_w08_2",
+        "skill": "阅读 · 环保数据同义匹配",
+        "source": "原文：\"Brewing whey protein via precision fermentation requires less than a tenth of the agricultural acreage needed by conventional dairy herds.\"",
+        "claim": "题干：\"Producing dairy proteins through microbial fermentation uses dramatically less farmland than traditional cattle farming.\" → 判为 TRUE",
+        "isTrap": false,
+        "trapLabel": "✅ 数量级与农业词汇精准同替！",
+        "plainExplain": "less than a tenth（不到十分之一）⇄ dramatically less，agricultural acreage ⇄ farmland，conventional dairy herds ⇄ traditional cattle farming，100% 准确判 TRUE！"
+      }
+    ],
+    "tfngItems": [
+      {
+        "id": "a_w08_1",
+        "topic": "实验因果与同义改写（TRUE）",
+        "passage": "When a Scandinavian supermarket chain replaced static printed expiry dates on milk cartons with temperature-sensitive freshness tags that change texture as spoilage begins, household disposal of drinkable dairy fell by nearly a third.",
+        "statement": "Switching to dynamic freshness indicators significantly reduced the volume of usable milk thrown away by consumers.",
+        "answer": "TRUE",
+        "trapType": "同义表达精准对位（disposal of drinkable dairy ⇄ usable milk thrown away）",
+        "keyDiff": "temperature-sensitive freshness tags ⇄ dynamic freshness indicators；fell by nearly a third ⇄ significantly reduced",
+        "explanation": "温敏新鲜度变质贴纸对应 dynamic freshness indicators，可饮用乳制品丢弃量下降近三分之一对应 significantly reduced usable milk thrown away，语义完全一致，选 TRUE。"
+      },
+      {
+        "id": "a_w08_2",
+        "topic": "无中生有年龄分层比较（NOT GIVEN）",
+        "passage": "Blind taste panels in Singapore found that prototypes of cell-cultivated minced beef matched conventional burgers in texture and aroma, though commercial retail prices remain several times higher than farm-raised meat.",
+        "statement": "Younger European consumers are more willing than older shoppers to pay extra for cell-cultivated meat.",
+        "answer": "NOT GIVEN",
+        "trapType": "地域与年龄群体双重无中生有",
+        "keyDiff": "原文只报道新加坡盲测口感与零售高价，完全未提及欧洲消费者或不同年龄层的付费意愿比较。",
+        "explanation": "原文中既没有出现 European consumers，也没有比较 younger 与 older 的溢价支付意愿，纯属无中生有，果断选 NOT GIVEN。"
+      }
+    ],
+    "paraphrasePairs": [
+      {
+        "id": "pw08_1",
+        "category": "学术与环保",
+        "skill": "阅读",
+        "original": "closed-loop irrigation",
+        "paraphrase": "recycling water continuously without runoff",
+        "contextEn": "Greenhouses equipped with closed-loop irrigation capture evaporated mist and return it to plant roots.",
+        "contextZh": "配备闭环灌溉系统的温室会回收蒸发水雾并将其送回植物根部。",
+        "note": "closed-loop = 闭环循环零外排"
+      },
+      {
+        "id": "pw08_2",
+        "category": "听力高频场景",
+        "skill": "听&读",
+        "original": "perishable produce",
+        "paraphrase": "fresh crops that spoil quickly",
+        "contextEn": "Solar-powered cold rooms let smallholders store perishable produce instead of selling at rock-bottom prices.",
+        "contextZh": "太阳能冷库让小农户能暂存易腐果蔬，而不必在收获季贱卖。",
+        "note": "perishable（易腐的）vs non-perishable（耐储存的）"
+      },
+      {
+        "id": "pw08_3",
+        "category": "观点与态度",
+        "skill": "阅读",
+        "original": "consumer reluctance",
+        "paraphrase": "shoppers' hesitation to try unfamiliar foods",
+        "contextEn": "Clear ingredient labelling helped overcome early consumer reluctance towards insect-derived protein bars.",
+        "contextZh": "清晰的配料标识有助于克服消费者早期对昆虫蛋白棒的抵触犹豫。",
+        "note": "reluctance = unwillingness / hesitation"
+      },
+      {
+        "id": "pw08_4",
+        "category": "趋势与变化",
+        "skill": "听&读",
+        "original": "curb household waste",
+        "paraphrase": "cut down the food thrown away at home",
+        "contextEn": "Smaller bread loaves and resealable packs are simple design tweaks that curb household waste.",
+        "contextZh": "更小份的面包与可重复密封包装是遏制家庭食物浪费的简便设计巧思。",
+        "note": "curb / stem / trim = 遏制削减"
+      },
+      {
+        "id": "pw08_5",
+        "category": "因果与机制",
+        "skill": "听&读",
+        "original": "energy-intensive lighting",
+        "paraphrase": "lamps demanding huge amounts of power",
+        "contextEn": "Tunable LEDs trimmed electricity use, yet energy-intensive lighting still dominates indoor farm overheads.",
+        "contextZh": "可调光谱 LED 虽降低了用电，但高耗能照明仍占据室内农场成本的大头。",
+        "note": "-intensive = 高度依赖/密集消耗某资源的"
+      }
+    ],
+    "readingScanner": {
+      "id": "rs_w08",
+      "topic": "食品生物科技 · Food Biotechnology",
+      "difficulty": "高难 8.0",
+      "targetSec": 15,
+      "title": "Brewing Real Dairy Proteins Through Precision Fermentation",
+      "questionStem": "Which sentence explains why plant-based cheese alternatives struggle to stretch and melt like traditional mozzarella?",
+      "scanAnchors": [
+        "mozzarella / stretch / melt（具象食物性质词极易扫出！）",
+        "plant-based cheese（对比锚点）",
+        "why（因果结构 because / lack）"
+      ],
+      "sentences": [
+        {
+          "id": "rs_w08_s1",
+          "text": "Conventional dairy farming accounts for roughly four percent of global greenhouse-gas emissions, largely due to methane released during cattle digestion."
+        },
+        {
+          "id": "rs_w08_s2",
+          "text": "Nut and oat milks have already captured a sizeable share of the beverage aisle, yet replicating aged cheeses from plant extracts has proven far trickier."
+        },
+        {
+          "id": "rs_w08_s3",
+          "text": "Unlike whole milk, dairy cheeses rely on a complex molecular scaffold formed by casein proteins binding with calcium minerals."
+        },
+        {
+          "id": "rs_w08_s4",
+          "text": "Because vegetable oils and nut starches lack those elastic casein networks, plant-based cheeses routinely turn oily or brittle instead of stretching and melting smoothly like authentic mozzarella."
+        },
+        {
+          "id": "rs_w08_s5",
+          "text": "Precision fermentation sidesteps cows entirely by inserting the genetic blueprint for casein into harmless yeast microbes grown inside steel brewing vats."
+        },
+        {
+          "id": "rs_w08_s6",
+          "text": "Once purified and dried, the resulting animal-free protein powder behaves identically to cow casein in commercial cheese kettles."
+        }
+      ],
+      "targetSentenceId": "rs_w08_s4",
+      "eyeScanPath": "用极具视觉辨识度的食物名词 mozzarella 与动词 stretching / melting 2 秒扫透全文，直锁第 4 句句首的 Because vegetable oils and nut starches lack those elastic casein networks！",
+      "paraphraseBridge": [
+        "struggle to stretch and melt like traditional mozzarella",
+        "turn oily or brittle instead of stretching and melting smoothly like authentic mozzarella"
+      ],
+      "verifyQ": {
+        "prompt": "精准发酵工艺是在什么载体里生产出与牛奶完全一致的酪蛋白（casein）的？",
+        "options": [
+          "A. 在钢制发酵罐中培养的植入了酪蛋白基因蓝图的无害酵母微生物。",
+          "B. 经过高压加热浓缩的坚果淀粉提取液。",
+          "C. 从草食动物体外培养的肌肉干细胞。"
+        ],
+        "answer": "A",
+        "explanation": "第 5 句明确说明 inserting the genetic blueprint for casein into harmless yeast microbes grown inside steel brewing vats。"
+      }
+    },
+    "preflightPredictor": {
+      "id": "pp_w08",
+      "skill": "阅读预判",
+      "questionType": "R1 判断",
+      "stemOnly": "Statement: Ugly-produce subscription boxes have been more effective at reducing national food waste than restaurant portion-size guidelines.",
+      "predictPrompt": "还没读原文！看到题干里出现显性比较级 `more effective ... than ...`，你最应该优先启动什么雷达？",
+      "options": [
+        "A. 优先警惕 NOT GIVEN（两项措施原文都提了，但根本没把它们放在一起比谁更有效）或 FALSE（原文明确说后者更有效）！核验焦点不是“有没有提这两个词”，而是“有没有做有效性比较”！",
+        "B. 只要原文同时出现了 ugly-produce boxes 和 restaurant portion guidelines 两个词，就能秒选 TRUE。",
+        "C. 含有比较级的判断题 100% 都是 FALSE，不用回原文核对直接选。"
+      ],
+      "correctIndex": 0,
+      "actualExcerpt": "\"Several urban start-ups rescue cosmetically blemished carrots and pears through weekly subscription boxes, while hospitality chains in Seoul and Paris have trimmed plate waste by offering half-portion lunch menus.\"",
+      "actualAnswer": "NOT GIVEN",
+      "whyPredictionWins": "剑桥比较级判断铁律：先找比较关系本身！原文用 while 并列介绍了丑果订阅盒与餐厅半份菜两项举措，但压根没有拿两者的全国减废效果分高下，提前盯住 more... than 3 秒秒杀 NOT GIVEN！"
+    },
+    "beTheExaminer": {
+      "id": "be_w08",
+      "skill": "担任听力考官",
+      "mission": "命题任务：将下面这段超市食物减损数据，改写成最符合剑桥标准的 Part 1/2「自我纠正数字陷阱脚本」（目标答案：18%，须确保旧数字被清晰推翻且新数字唯一明确）。",
+      "sourceText": "Target answer for Q14: Bakery waste dropped by ______ percent after the smart-pricing trial.",
+      "options": [
+        "A. \"Bakery waste dropped by eighteen percent, or maybe twenty-four percent depending on how you count stale croissants.\"",
+        "B. \"We'd originally estimated our bakery throwaways would fall by twelve percent—actually, let me check the updated April audit sheet here—yes, once evening markdown alerts went live on the app, bakery waste actually dropped by eighteen percent.\"",
+        "C. \"Eighteen percent is the exact reduction in bakery waste, and there were no earlier estimates to confuse anyone.\""
+      ],
+      "correctIndex": 1,
+      "examinerNote": "考官评审点评：B 是标准的剑桥音频剧本！先用 originally estimated 抛出 12% 作诱饵，接着借翻看最新四月审计表的真实口语动作（actually, let me check the updated April audit sheet here）自然完成纠正并唯一锁定 18%。A 违反答案唯一性红线，C 缺乏真实语境与测量区分度。"
+    }
+  }
+]
