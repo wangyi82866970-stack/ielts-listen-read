@@ -152,7 +152,8 @@
       activeReadingStage: 'playbook',
       activeReadingSetIdx: {}, // typeId -> 0|1|2
       activeGymSub: 'buzzer',
-      activeMockSub: 'listening-mock',
+      activeMockSub: 'listen-precision',
+      activeExaminerSub: 'habits',
       activeListeningMockIdx: 0,
       activeReadingMockIdx: 0,
       playbackSpeed: 1.0,
@@ -189,6 +190,27 @@
         paraSearch: '',
         conceptCategory: '全部'
       },
+      proStats: {
+        lpSub: 'numbersSpelling',
+        lpAnswers: {},
+        lpChecked: {},
+        scanIdx: 0,
+        scanSolved: {},
+        scanVerify: {},
+        msSub: 'hiddenNegations',
+        msNegSolved: {},
+        msTwinSolved: {},
+        pacingSolved: {},
+        mockFlagged: {},
+        mockOnlyFlagged: false,
+        mockElapsedSec: {}
+      },
+      examinerStats: {
+        habitFilter: '全部',
+        factoryFilter: '全部',
+        predictSolved: {},
+        roleplaySolved: {}
+      },
       todayActions: 0,
       lastStudyDate: new Date().toISOString().slice(0, 10)
     };
@@ -208,12 +230,27 @@
       const parsed = JSON.parse(raw);
       const base = defaultState();
       const baseGym = Object.assign({}, base.gymStats);
+      const basePro = Object.assign({}, base.proStats);
+      const baseEx = Object.assign({}, base.examinerStats);
       const merged = Object.assign(base, parsed);
       merged.gymStats = Object.assign(baseGym, parsed.gymStats || {});
       merged.gymStats.buzzerSolved = merged.gymStats.buzzerSolved || {};
       merged.gymStats.buzzerFollowUp = merged.gymStats.buzzerFollowUp || {};
       merged.gymStats.bracketDraft = merged.gymStats.bracketDraft || {};
       merged.gymStats.bracketSolved = merged.gymStats.bracketSolved || {};
+      merged.proStats = Object.assign(basePro, parsed.proStats || {});
+      merged.proStats.lpAnswers = merged.proStats.lpAnswers || {};
+      merged.proStats.lpChecked = merged.proStats.lpChecked || {};
+      merged.proStats.scanSolved = merged.proStats.scanSolved || {};
+      merged.proStats.scanVerify = merged.proStats.scanVerify || {};
+      merged.proStats.msNegSolved = merged.proStats.msNegSolved || {};
+      merged.proStats.msTwinSolved = merged.proStats.msTwinSolved || {};
+      merged.proStats.pacingSolved = merged.proStats.pacingSolved || {};
+      merged.proStats.mockFlagged = merged.proStats.mockFlagged || {};
+      merged.proStats.mockElapsedSec = merged.proStats.mockElapsedSec || {};
+      merged.examinerStats = Object.assign(baseEx, parsed.examinerStats || {});
+      merged.examinerStats.predictSolved = merged.examinerStats.predictSolved || {};
+      merged.examinerStats.roleplaySolved = merged.examinerStats.roleplaySolved || {};
       merged.activeListeningSetIdx = merged.activeListeningSetIdx || {};
       merged.activeReadingSetIdx = merged.activeReadingSetIdx || {};
       merged.conceptDrillAnswers = merged.conceptDrillAnswers || {};
@@ -2829,7 +2866,493 @@
     }
   }
 
-  /* ==================== TAB 5: MULTI-SET TIMED MINI-MOCKS ==================== */
+  /* ==================== TAB 5: ACCURACY SNIPER, PACING LAB & LIVE COCKPIT MOCKS ==================== */
+  function buildCharDiffHtml(userStr, targetStr) {
+    const u = String(userStr || '').trim();
+    const t = String(targetStr || '').trim();
+    const maxLen = Math.max(u.length, t.length);
+    let out = '';
+    for (let i = 0; i < maxLen; i++) {
+      const uc = u[i] || '';
+      const tc = t[i] || '';
+      if (uc && tc && uc.toLowerCase() === tc.toLowerCase()) {
+        out += `<span class="diff-ok">${escapeHtml(tc)}</span>`;
+      } else if (!uc && tc) {
+        out += `<span class="diff-miss" title="漏写字符">${escapeHtml(tc)}</span>`;
+      } else if (uc && !tc) {
+        out += `<span class="diff-bad" title="多写字符">${escapeHtml(uc)}</span>`;
+      } else {
+        out += `<span class="diff-bad" title="你写了 ${escapeHtml(uc)}，应为 ${escapeHtml(tc)}">${escapeHtml(uc)}→${escapeHtml(tc)}</span>`;
+      }
+    }
+    return `<div class="char-diff-strip">${out}</div>`;
+  }
+
+  function renderListeningPrecision(container) {
+    const ap = window.IELTS_ACCURACY_PACING_DATA || {};
+    const lp = ap.listeningPrecision || {};
+    const ps = state.proStats;
+    const subKey = ps.lpSub || 'numbersSpelling';
+    const subDefs = [
+      { key: 'numbersSpelling', label: '🔢 数字/日期/邮编/姓名闪电听写 (12)' },
+      { key: 'academicSpelling', label: '✍️ Part 4 拼写重灾词整句听写 (12)' },
+      { key: 'pluralRescue', label: '🛟 高速连读吞音复数救援 (12)' }
+    ];
+    const items = lp[subKey] || [];
+    const checked = ps.lpChecked || {};
+    const okInSub = items.filter(it => checked[it.id] && checked[it.id].ok).length;
+
+    container.innerHTML = `
+      <div class="set-switcher-bar">
+        <span style="font-size:12.5px;font-weight:800;color:var(--ink-2);">🎧 听力正确率零失误特训：</span>
+        ${subDefs.map(sd => {
+          const list = lp[sd.key] || [];
+          const done = list.filter(x => checked[x.id] && checked[x.id].ok).length;
+          return `<button type="button" class="set-tab-btn ${subKey === sd.key ? 'active-listen' : ''}" data-lp-sub="${sd.key}"><span>${sd.label}</span><span class="set-score-tag">${done}/${list.length}</span></button>`;
+        }).join('')}
+      </div>
+
+      <div class="practice-header-bar">
+        <div class="instruction-box">🎯 零失误目标：<span>听清就必须写对！</span>本组已全对 <span>${okInSub} / ${items.length}</span> 题（写错自动逐字符标红纠错）</div>
+        <button type="button" class="pill-btn" id="btn-lp-reset-sub">清空本组重练</button>
+      </div>
+
+      <div style="display:grid;gap:14px;">
+        ${items.map((it, idx) => {
+          const val = (ps.lpAnswers && ps.lpAnswers[it.id]) || '';
+          const res = checked[it.id] || null;
+          return `
+            <div class="card ${res ? (res.ok ? 'q-correct' : 'q-wrong') : ''}">
+              <div class="card-head-row" style="margin-bottom:8px;">
+                <div><span class="q-num">#${idx + 1}</span><strong>${escapeHtml(it.prompt)}</strong></div>
+                <span class="trap-tag">${escapeHtml(it.trapTag || it.category)}</span>
+              </div>
+              ${renderAudioPlayer(it.audioId, `精准听写 #${idx + 1}`, it.accentLabel)}
+              <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:8px;">
+                <input type="text" class="q-input" style="flex:1;min-width:200px;" data-lp-inp="${escapeHtml(it.id)}" value="${escapeHtml(val)}" placeholder="听音频写出精准答案（严格核对拼写/数字/单复数）" autocomplete="off" spellcheck="false" />
+                <button type="button" class="btn btn-listen" data-lp-check="${escapeHtml(it.id)}">核验拼写</button>
+              </div>
+              ${res ? `
+                <div class="q-feedback" style="margin-top:10px;">
+                  <div class="q-fb-head">
+                    <span class="${res.ok ? 'fb-status-ok' : 'fb-status-no'}">
+                      ${res.ok ? '✅ 零失误！一字不差！（+10 XP）' : `❌ 差一点！标准答案：${escapeHtml(it.answer)}`}
+                    </span>
+                  </div>
+                  ${!res.ok ? `<div style="margin:6px 0;"><span class="muted-note">逐字符对比（红=写错/多写，黄=漏写）：</span><div style="margin-top:4px;">${buildCharDiffHtml(res.userVal, it.answer)}</div></div>` : ''}
+                  ${it.memoryTip ? `<div class="sop-tip" style="margin:6px 0;">🧠 记牢顺口溜：${escapeHtml(it.memoryTip)}</div>` : ''}
+                  ${it.grammarClue ? `<div class="sop-tip" style="margin:6px 0;">🛟 语法救复数铁律：${escapeHtml(it.grammarClue)}</div>` : ''}
+                  <p class="wt-analysis" style="margin-bottom:8px;">${escapeHtml(it.explanation || '')}</p>
+                  <details>
+                    <summary style="cursor:pointer;font-size:12.4px;font-weight:700;color:var(--listen);">展开原句文本与重点标注</summary>
+                    <div style="margin-top:6px;">${renderTranscriptHtml(it.lines, { showTags: true, blind: false, idPrefix: `lp_${it.id}`, audioId: it.audioId })}</div>
+                  </details>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    bindAudioPlayers(container);
+    container.querySelectorAll('[data-lp-sub]').forEach(btn => {
+      btn.addEventListener('click', () => { ps.lpSub = btn.dataset.lpSub; saveState(); renderListeningPrecision(container); });
+    });
+    container.querySelectorAll('[data-lp-inp]').forEach(inp => {
+      inp.addEventListener('input', () => { ps.lpAnswers[inp.dataset.lpInp] = inp.value; saveState(); });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          const checkBtn = container.querySelector(`[data-lp-check="${inp.dataset.lpInp}"]`);
+          if (checkBtn) checkBtn.click();
+        }
+      });
+    });
+    container.querySelectorAll('[data-lp-check]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.lpCheck;
+        const it = items.find(x => x.id === id);
+        if (!it) return;
+        const raw = String(ps.lpAnswers[id] || '').trim();
+        const norm = normalizeAns(raw);
+        const accepted = [it.answer].concat(it.acceptedAnswers || []).map(normalizeAns);
+        const ok = accepted.includes(norm);
+        const firstTry = !ps.lpChecked[id];
+        ps.lpChecked[id] = { ok, userVal: raw };
+        if (ok) playSfxCorrect(2); else playSfxWrong();
+        recordMistake({ skill: '听力', typeCode: '精听', typeName: it.category || '零失误听写', stage: '精准听写' }, {
+          id: `lp_${id}`, prompt: it.prompt, answer: it.answer, trapType: it.trapTag || '拼写/复数失误',
+          explanation: `${it.memoryTip || it.grammarClue || ''} ${it.explanation || ''}`.trim()
+        }, { correct: ok, userDisplay: raw || '未作答', correctDisplay: it.answer });
+        recordActivity(firstTry && ok ? 10 : 0);
+        renderListeningPrecision(container);
+      });
+    });
+    container.querySelector('#btn-lp-reset-sub').addEventListener('click', () => {
+      items.forEach(it => { delete ps.lpAnswers[it.id]; delete ps.lpChecked[it.id]; });
+      saveState();
+      renderListeningPrecision(container);
+    });
+  }
+
+  /* ---- Reading 20-Second Rapid Scanner ---- */
+  let scannerActiveStart = null;
+  function renderReadingScanner(container) {
+    stopAllTimers();
+    const ap = window.IELTS_ACCURACY_PACING_DATA || {};
+    const list = ap.readingScanner || [];
+    if (!list.length) { container.innerHTML = '<div class="card">扫读题库加载中...</div>'; return; }
+    const ps = state.proStats;
+    const curIdx = Math.min(list.length - 1, Math.max(0, ps.scanIdx || 0));
+    const item = list[curIdx];
+    const res = (ps.scanSolved && ps.scanSolved[item.id]) || null;
+    const vRes = (ps.scanVerify && ps.scanVerify[item.id]) || null;
+    const solvedCount = Object.values(ps.scanSolved || {}).filter(x => x && x.ok).length;
+    const avgSecArr = Object.values(ps.scanSolved || {}).filter(x => x && x.ok && isFinite(x.elapsed)).map(x => x.elapsed);
+    const avgSec = avgSecArr.length ? (avgSecArr.reduce((a, b) => a + b, 0) / avgSecArr.length).toFixed(1) : '--';
+
+    const isRunning = scannerActiveStart && scannerActiveStart.id === item.id && !res;
+
+    container.innerHTML = `
+      <div class="arcade-hud">
+        <div>
+          <strong style="font-size:16px;">🎯 阅读 20 秒极速扫读定位狙击 · 第 ${curIdx + 1} / ${list.length} 关</strong>
+          <div style="font-size:12.5px;color:#cbd5e1;margin-top:2px;">拒绝从第一词逐字翻译！点开始后用 3 秒扫定位词、20 秒内直接点击段落中真正藏着答案的那一句！</div>
+        </div>
+        <div class="hud-stats">
+          <span class="hud-chip">狙击成功：${solvedCount} / ${list.length}</span>
+          <span class="hud-chip hud-chip-combo">⚡ 平均耗时：${avgSec}s</span>
+          <button type="button" class="audio-mini-btn" id="btn-sc-prev">◀ 上一关</button>
+          <button type="button" class="audio-mini-btn" id="btn-sc-next">下一关 ▶</button>
+        </div>
+      </div>
+
+      <div class="card buzzer-card">
+        <div class="card-head-row" style="margin-bottom:8px;">
+          <div>
+            <span class="matrix-code matrix-code-read">${escapeHtml(item.difficulty)}</span>
+            <strong style="margin-left:7px;font-size:15.5px;">${escapeHtml(item.title)}</strong>
+          </div>
+          <span class="soft-pill">${escapeHtml(item.topic)} · 目标 ≤ ${item.targetSec || 15}s</span>
+        </div>
+
+        <div class="buzzer-stem-box" style="background:var(--read-soft);border-color:var(--read-border);">
+          <div class="buzzer-stem-label" style="color:var(--read);">🔍 扫描任务（先盯定位词，再按开始狙击！）</div>
+          <div class="buzzer-stem-text">${escapeHtml(item.questionStem)}</div>
+          <div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px;">
+            ${(item.scanAnchors || []).map(a => `<span class="signal-chip" style="color:var(--read);">锚点：${escapeHtml(a)}</span>`).join('')}
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+          <strong style="font-family:var(--font-mono);font-size:14.5px;" id="scanner-clock-label">
+            ${res ? `⏱️ 本关定位耗时：${res.elapsed.toFixed(1)}s` : (isRunning ? '⏱️ 0.0s / 20.0s（点击下方答案句锁定！）' : '⏱️ 准备就绪：点击右侧按钮展示段落并开始 20 秒计时')}
+          </strong>
+          ${!res && !isRunning ? `<button type="button" class="btn btn-read" id="btn-start-scan">🚀 展开段落 · 开始 20 秒极速定位</button>` : ''}
+          ${res ? `<button type="button" class="btn btn-ghost btn-sm" id="btn-retry-scan">↺ 重测本关速度</button>` : ''}
+        </div>
+        <div class="scanner-timer-bar"><div class="scanner-timer-fill ${res ? (res.elapsed <= (item.targetSec || 15) ? '' : (res.elapsed <= 20 ? 'pace-warn' : 'pace-over')) : ''}" id="scanner-bar-fill" style="width:${res ? Math.min(100, (res.elapsed / 20) * 100) : 0}%;"></div></div>
+
+        ${(isRunning || res) ? `
+          <div style="margin-top:12px;">
+            ${item.sentences.map((s, sIdx) => {
+              let cls = '';
+              if (res) {
+                if (s.id === item.targetSentenceId) cls = 'scan-hit';
+                else if (s.id === res.pickedId) cls = 'scan-miss';
+              }
+              return `<button type="button" class="scan-sentence-btn ${cls}" data-scan-sent="${escapeHtml(s.id)}" ${res ? 'disabled' : ''}><span class="scan-num-pill">S${sIdx + 1}</span>${escapeHtml(s.text)}</button>`;
+            }).join('')}
+          </div>
+        ` : `
+          <div style="padding:36px 20px;text-align:center;border-radius:12px;background:var(--surface-soft);border:1.5px dashed var(--border-strong);color:var(--ink-3);margin-top:10px;">
+            👀 先花 3 秒把上面的蓝色「定位锚点」记进眼睛里，然后点击「🚀 展开段落」挑战 15 秒内一枪命中！
+          </div>
+        `}
+
+        ${res ? `
+          <div class="q-feedback" style="margin-top:12px;">
+            <div class="q-fb-head">
+              <span class="${res.ok ? 'fb-status-ok' : 'fb-status-no'}" style="font-size:15px;">
+                ${res.ok
+                  ? (res.elapsed <= (item.targetSec || 15) ? `⚡ 神速狙击成功！仅用 ${res.elapsed.toFixed(1)} 秒！（+20 XP）` : `✅ 定位准确（用时 ${res.elapsed.toFixed(1)} 秒，下次争取压进 ${item.targetSec || 15} 秒内！+12 XP）`)
+                  : `❌ 定位偏了（正确依据句是绿色高亮句），看看高分眼动路径：`}
+              </span>
+            </div>
+            <div class="sop-tip" style="margin:7px 0;">👁️ 高分眼动扫描路径：${escapeHtml(item.eyeScanPath)}</div>
+            ${item.paraphraseBridge ? `<div class="paraphrase-bridge"><span style="font-weight:800;color:var(--gold);">同替锁定</span><span class="pb-term">${escapeHtml(item.paraphraseBridge[0])}</span><span class="pb-arrow">⇄</span><span class="pb-term">${escapeHtml(item.paraphraseBridge[1])}</span></div>` : ''}
+
+            ${item.verifyQ ? `
+              <div class="micro-drill-box" style="margin-top:10px;">
+                <div class="micro-drill-q">🎯 精准度二级核验：${escapeHtml(item.verifyQ.prompt)}</div>
+                <div class="micro-drill-opts">
+                  ${item.verifyQ.options.map(opt => {
+                    const key = opt.split('.')[0].trim();
+                    let c = '';
+                    if (vRes) { if (key === item.verifyQ.answer) c = 'is-right'; else if (key === vRes.picked) c = 'is-wrong'; }
+                    return `<button type="button" class="micro-opt-btn ${c}" data-sc-verify="${escapeHtml(key)}">${escapeHtml(opt)}</button>`;
+                  }).join('')}
+                </div>
+                ${vRes ? `<div style="margin-top:7px;font-size:12.6px;font-weight:700;color:${vRes.ok ? 'var(--green)' : 'var(--accent)'};">${vRes.ok ? '✅ 速度与正确率双双拉满！（+10 XP）' : `💡 正确答案 ${item.verifyQ.answer}：`}${escapeHtml(item.verifyQ.explanation)}</div>` : ''}
+              </div>
+            ` : ''}
+
+            <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+              <button type="button" class="btn btn-gold" id="btn-sc-next-main">${curIdx < list.length - 1 ? '挑战下一关扫读 →' : '回到第 1 关循环提速 ↺'}</button>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+
+    if (isRunning) {
+      activeTimers['scanner'] = setInterval(() => {
+        const elapsed = (Date.now() - scannerActiveStart.ts) / 1000;
+        const lbl = container.querySelector('#scanner-clock-label');
+        const fill = container.querySelector('#scanner-bar-fill');
+        if (lbl) lbl.textContent = `⏱️ ${elapsed.toFixed(1)}s / 20.0s${elapsed > 20 ? '（⚠️ 已超标，快选！）' : '（速扫锚点，直接点句子！）'}`;
+        if (fill) {
+          fill.style.width = `${Math.min(100, (elapsed / 20) * 100)}%`;
+          fill.classList.toggle('pace-warn', elapsed > (item.targetSec || 15) && elapsed <= 20);
+          fill.classList.toggle('pace-over', elapsed > 20);
+        }
+      }, 100);
+    }
+
+    const startBtn = container.querySelector('#btn-start-scan');
+    if (startBtn) startBtn.addEventListener('click', () => {
+      scannerActiveStart = { id: item.id, ts: Date.now() };
+      renderReadingScanner(container);
+    });
+
+    container.querySelectorAll('[data-scan-sent]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopAllTimers();
+        const elapsed = scannerActiveStart ? Math.max(0.4, (Date.now() - scannerActiveStart.ts) / 1000) : 5.0;
+        scannerActiveStart = null;
+        const pickedId = btn.dataset.scanSent;
+        const ok = pickedId === item.targetSentenceId;
+        const firstTry = !ps.scanSolved[item.id];
+        ps.scanSolved[item.id] = { ok, pickedId, elapsed };
+        if (ok) {
+          playSfxCorrect(elapsed <= (item.targetSec || 15) ? 4 : 2);
+          recordActivity(firstTry ? (elapsed <= (item.targetSec || 15) ? 20 : 12) : 0);
+        } else {
+          playSfxWrong();
+          recordActivity(0);
+        }
+        renderReadingScanner(container);
+      });
+    });
+
+    container.querySelectorAll('[data-sc-verify]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const picked = btn.dataset.scVerify;
+        const ok = picked === item.verifyQ.answer;
+        const firstTry = !ps.scanVerify[item.id];
+        ps.scanVerify[item.id] = { picked, ok };
+        if (ok) playSfxCorrect(2); else playSfxWrong();
+        recordActivity(firstTry && ok ? 10 : 0);
+        renderReadingScanner(container);
+      });
+    });
+
+    const retryBtn = container.querySelector('#btn-retry-scan');
+    if (retryBtn) retryBtn.addEventListener('click', () => {
+      delete ps.scanSolved[item.id];
+      delete ps.scanVerify[item.id];
+      scannerActiveStart = null;
+      saveState();
+      renderReadingScanner(container);
+    });
+
+    const go = (n) => {
+      stopAllTimers();
+      scannerActiveStart = null;
+      ps.scanIdx = ((n % list.length) + list.length) % list.length;
+      saveState();
+      renderReadingScanner(container);
+    };
+    container.querySelector('#btn-sc-prev').addEventListener('click', () => go(curIdx - 1));
+    container.querySelector('#btn-sc-next').addEventListener('click', () => go(curIdx + 1));
+    const nm = container.querySelector('#btn-sc-next-main');
+    if (nm) nm.addEventListener('click', () => go(curIdx + 1));
+  }
+
+  /* ---- Reading Microscope: Hidden Negations + Twin Options ---- */
+  function renderReadingMicroscope(container) {
+    const ap = window.IELTS_ACCURACY_PACING_DATA || {};
+    const rm = ap.readingMicroscope || {};
+    const ps = state.proStats;
+    const sub = ps.msSub || 'hiddenNegations';
+    const negs = rm.hiddenNegations || [];
+    const twins = rm.twinOptions || [];
+    const negOk = negs.filter(x => ps.msNegSolved[x.id] && ps.msNegSolved[x.id].ok).length;
+    const twinOk = twins.filter(x => ps.msTwinSolved[x.id] && ps.msTwinSolved[x.id].ok).length;
+
+    container.innerHTML = `
+      <div class="set-switcher-bar">
+        <span style="font-size:12.5px;font-weight:800;color:var(--ink-2);">🔬 阅读正确率显微镜：</span>
+        <button type="button" class="set-tab-btn ${sub === 'hiddenNegations' ? 'active-read' : ''}" data-ms-sub="hiddenNegations"><span>🕵️ 隐形否定词捕手 (9题)</span><span class="set-score-tag">${negOk}/${negs.length}</span></button>
+        <button type="button" class="set-tab-btn ${sub === 'twinOptions' ? 'active-read' : ''}" data-ms-sub="twinOptions"><span>⚖️ Passage 3 双胞胎选项显微对决 (9题)</span><span class="set-score-tag">${twinOk}/${twins.length}</span></button>
+      </div>
+
+      ${sub === 'hiddenNegations' ? `
+        <div style="display:grid;gap:14px;">
+          ${negs.map((it, idx) => {
+            const res = ps.msNegSolved[it.id] || null;
+            return `
+              <div class="card ${res ? (res.ok ? 'q-correct' : 'q-wrong') : ''}">
+                <div class="card-head-row" style="margin-bottom:8px;">
+                  <div><span class="q-num">隐形否定 #${idx + 1}</span><strong>高危词：<code>${escapeHtml(it.negationWord)}</code></strong></div>
+                  <span class="soft-pill" style="background:var(--accent-soft);color:var(--accent);">${res ? escapeHtml(it.polarityRule) : '先别看规则，凭直觉判断！'}</span>
+                </div>
+                <div style="padding:11px 14px;border-radius:10px;background:var(--surface-tint);border:1px solid var(--border);font-family:var(--font-serif);font-size:14.6px;margin-bottom:9px;">${escapeHtml(it.passage)}</div>
+                <div class="q-prompt" style="margin-bottom:10px;">📌 题干：${escapeHtml(it.statement)}</div>
+                <div class="tfng-btn-group">
+                  ${['TRUE', 'FALSE', 'NOT GIVEN'].map(opt => {
+                    let st = '';
+                    if (res) { if (opt === it.answer) st = 'background:var(--green);color:#fff;border-color:var(--green);'; else if (opt === res.picked) st = 'background:var(--red);color:#fff;border-color:var(--red);'; }
+                    return `<button type="button" class="tfng-btn" style="${st}" data-neg-id="${escapeHtml(it.id)}" data-neg-opt="${opt}">${opt}</button>`;
+                  }).join('')}
+                </div>
+                ${res ? `<div class="q-feedback"><div class="q-fb-head"><span class="${res.ok ? 'fb-status-ok' : 'fb-status-no'}">${res.ok ? '✅ 隐形负号被你一眼揪出！（+12 XP）' : `❌ 正确答案：${it.answer}`}</span></div><div class="sop-tip" style="margin:6px 0;">⚡ 极性铁律：${escapeHtml(it.polarityRule)}</div><p class="wt-analysis">${escapeHtml(it.trapExplain)}</p></div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : `
+        <div style="display:grid;gap:14px;">
+          ${twins.map((it, idx) => {
+            const res = ps.msTwinSolved[it.id] || null;
+            return `
+              <div class="card ${res ? (res.ok ? 'q-correct' : 'q-wrong') : ''}">
+                <div class="card-head-row" style="margin-bottom:8px;">
+                  <div><span class="q-num">双胞胎 #${idx + 1}</span><span class="soft-pill">${escapeHtml(it.topic)}</span></div>
+                  ${res ? `<span class="trap-tag">致命干扰词：${escapeHtml(it.fatalWord)}</span>` : '<span class="muted-note">只给 2 个最像的选项，找出唯一真身！</span>'}
+                </div>
+                <div style="padding:11px 14px;border-radius:10px;background:var(--surface-tint);border:1px solid var(--border);font-family:var(--font-serif);font-size:14.6px;margin-bottom:9px;">${escapeHtml(it.excerpt)}</div>
+                <div class="q-prompt" style="margin-bottom:10px;">❓ ${escapeHtml(it.question)}</div>
+                <div class="q-options">
+                  ${[it.optionA, it.optionB].map((opt, oIdx) => {
+                    const key = oIdx === 0 ? 'A' : 'B';
+                    let st = '';
+                    if (res) { if (key === it.answer) st = 'border-color:var(--green);background:var(--green-soft);font-weight:700;'; else if (key === res.picked) st = 'border-color:var(--red);background:var(--red-soft);'; }
+                    return `<button type="button" class="q-opt-label" style="text-align:left;${st}" data-twin-id="${escapeHtml(it.id)}" data-twin-opt="${key}"><span>${escapeHtml(opt)}</span></button>`;
+                  }).join('')}
+                </div>
+                ${res ? `
+                  <div class="q-feedback">
+                    <div class="q-fb-head"><span class="${res.ok ? 'fb-status-ok' : 'fb-status-no'}">${res.ok ? '✅ 显微排雷成功！（+15 XP）' : `❌ 选了假双胞胎！真答案是 ${it.answer}`}</span></div>
+                    <table class="microscope-table">
+                      <thead><tr><th>对比维度</th><th>✅ 正确选项（${it.answer}）</th><th>❌ 假双胞胎致命伤</th></tr></thead>
+                      <tbody>${(it.microscopeDiff || []).map(d => `<tr><td><strong>${escapeHtml(d.dimension)}</strong></td><td class="ms-win">${escapeHtml(d.winSide)}</td><td class="ms-trap">${escapeHtml(d.trapSide)}</td></tr>`).join('')}</tbody>
+                    </table>
+                    <p class="wt-analysis">${escapeHtml(it.explanation)}</p>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `}
+    `;
+
+    container.querySelectorAll('[data-ms-sub]').forEach(btn => btn.addEventListener('click', () => { ps.msSub = btn.dataset.msSub; saveState(); renderReadingMicroscope(container); }));
+    container.querySelectorAll('[data-neg-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const it = negs.find(x => x.id === btn.dataset.negId);
+        if (!it) return;
+        const picked = btn.dataset.negOpt, ok = picked === it.answer, first = !ps.msNegSolved[it.id];
+        ps.msNegSolved[it.id] = { picked, ok };
+        if (ok) playSfxCorrect(2); else playSfxWrong();
+        recordMistake({ skill: '阅读', typeCode: '显微', typeName: '隐形否定捕手', stage: '正确率特训' }, { id: `neg_${it.id}`, prompt: it.statement, answer: it.answer, trapType: `隐形否定词：${it.negationWord}`, explanation: it.trapExplain }, { correct: ok, userDisplay: picked, correctDisplay: it.answer });
+        recordActivity(first && ok ? 12 : 0);
+        renderReadingMicroscope(container);
+      });
+    });
+    container.querySelectorAll('[data-twin-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const it = twins.find(x => x.id === btn.dataset.twinId);
+        if (!it) return;
+        const picked = btn.dataset.twinOpt, ok = picked === it.answer, first = !ps.msTwinSolved[it.id];
+        ps.msTwinSolved[it.id] = { picked, ok };
+        if (ok) playSfxCorrect(3); else playSfxWrong();
+        recordMistake({ skill: '阅读', typeCode: '显微', typeName: '双胞胎选项排雷', stage: '正确率特训' }, { id: `twin_${it.id}`, prompt: it.question, answer: it.answer, trapType: `双胞胎致命词：${it.fatalWord}`, explanation: it.explanation }, { correct: ok, userDisplay: picked, correctDisplay: it.answer });
+        recordActivity(first && ok ? 15 : 0);
+        renderReadingMicroscope(container);
+      });
+    });
+  }
+
+  /* ---- 60-Min Exam Pacing Strategist ---- */
+  function renderPacingLab(container) {
+    const ap = window.IELTS_ACCURACY_PACING_DATA || {};
+    const list = ap.pacingStrategies || [];
+    const ps = state.proStats;
+    const solved = ps.pacingSolved || {};
+    const okCount = list.filter(x => solved[x.id] && solved[x.id].ok).length;
+
+    container.innerHTML = `
+      <div class="transfer-hero" style="margin-bottom:16px;">
+        <div class="eyebrow eyebrow-gold">60-MINUTE READING PACING &amp; ORDER STRATEGY</div>
+        <h3>⏱️ 考场排兵布阵训练（已掌握 ${okCount} / ${list.length} 套黄金时间方案）</h3>
+        <p>雅思阅读 60 分钟 40 题，做题顺序决定你能不能多攒出 8 分钟！面对不同混编题组，先选出最省时的排兵布阵顺序，查看分钟级考场配速时间表。</p>
+      </div>
+      <div style="display:grid;gap:16px;">
+        ${list.map((sc, idx) => {
+          const res = solved[sc.id] || null;
+          return `
+            <div class="card ${res ? (res.ok ? 'q-correct' : 'q-wrong') : ''}">
+              <div class="card-head-row" style="margin-bottom:10px;">
+                <div><span class="q-num">沙盘 #${idx + 1}</span><strong>${escapeHtml(sc.title)}</strong></div>
+                <span class="soft-pill" style="background:var(--gold-soft);color:var(--gold);">${escapeHtml(sc.passageTag)}</span>
+              </div>
+              <div class="word-bank-box" style="margin-bottom:12px;">
+                <div class="word-bank-title">本篇包含的 3 组混编题型</div>
+                <div class="word-bank-items">
+                  ${(sc.groups || []).map(g => `<span class="bank-chip"><strong>${escapeHtml(g.qRange)}</strong> · ${escapeHtml(g.type)}（${g.count}题 · ${escapeHtml(g.order)}）</span>`).join('')}
+                </div>
+              </div>
+              <div class="q-prompt" style="margin-bottom:10px;">🤔 ${escapeHtml(sc.prompt)}</div>
+              <div class="q-options">
+                ${sc.options.map((opt, oIdx) => {
+                  let st = '';
+                  if (res) { if (oIdx === sc.correctIndex) st = 'border-color:var(--green);background:var(--green-soft);font-weight:700;'; else if (oIdx === res.picked) st = 'border-color:var(--red);background:var(--red-soft);'; }
+                  return `<button type="button" class="q-opt-label" style="text-align:left;${st}" data-pace-id="${escapeHtml(sc.id)}" data-pace-opt="${oIdx}"><span>${escapeHtml(opt)}</span></button>`;
+                }).join('')}
+              </div>
+              ${res ? `
+                <div class="q-feedback">
+                  <div class="q-fb-head">
+                    <span class="${res.ok ? 'fb-status-ok' : 'fb-status-no'}">${res.ok ? '✅ 考场统筹大师！（+15 XP）' : '💡 看看高分选手怎么排顺序省出 5–7 分钟：'}</span>
+                    <span class="soft-pill" style="background:var(--green-soft);color:var(--green);">⚡ ${escapeHtml(sc.timeSaved)}</span>
+                  </div>
+                  <p class="wt-analysis" style="margin:6px 0;">${escapeHtml(sc.explanation)}</p>
+                  <div class="pacing-timeline">
+                    ${(sc.timeline || []).map(t => `<div class="pt-row"><span class="pt-span">${escapeHtml(t.span)}</span><span>${escapeHtml(t.action)}</span></div>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+
+    container.querySelectorAll('[data-pace-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sc = list.find(x => x.id === btn.dataset.paceId);
+        if (!sc) return;
+        const picked = parseInt(btn.dataset.paceOpt, 10), ok = picked === sc.correctIndex, first = !ps.pacingSolved[sc.id];
+        ps.pacingSolved[sc.id] = { picked, ok };
+        if (ok) playSfxCorrect(3); else playSfxWrong();
+        recordActivity(first && ok ? 15 : 0);
+        renderPacingLab(container);
+      });
+    });
+  }
+
   function estimateBand(score, total) {
     const pct = total ? score / total : 0;
     if (pct >= 0.95) return '8.5 – 9.0';
@@ -2839,6 +3362,72 @@
     return '5.0 – 5.5';
   }
 
+  function buildTypeAccuracyHtml(allQs, details) {
+    const map = {};
+    allQs.forEach(q => {
+      const label = q.typeName || q.typeTag || '综合题';
+      if (!map[label]) map[label] = { ok: 0, total: 0 };
+      map[label].total += 1;
+      if (details[q.id] && details[q.id].correct) map[label].ok += 1;
+    });
+    return `
+      <div class="type-accuracy-bars">
+        ${Object.entries(map).map(([lbl, st]) => {
+          const pct = Math.round((st.ok / st.total) * 100);
+          return `<div class="ta-row"><span>${escapeHtml(lbl)}</span><div class="ta-track"><div class="ta-fill" style="width:${pct}%;"></div></div><span style="text-align:right;font-family:var(--font-mono);font-weight:800;">${st.ok}/${st.total} (${pct}%)</span></div>`;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function renderMockQuestionWithFlag(q, savedVal, gradedDetail, skillMode) {
+    const ps = state.proStats;
+    const isFlagged = Boolean(ps.mockFlagged && ps.mockFlagged[q.id]);
+    const hideBecauseFilter = Boolean(ps.mockOnlyFlagged && !isFlagged);
+    const widget = renderQuestionWidget(q, savedVal, gradedDetail, skillMode);
+    if (hideBecauseFilter) return '';
+    return widget.replace(
+      '</div></div>',
+      `</div><button type="button" class="flag-skip-btn ${isFlagged ? 'flagged' : ''}" data-flag-q="${escapeHtml(q.id)}">${isFlagged ? '🚩 已标存疑' : '⚑ 存疑先跳'}</button></div>`
+    );
+  }
+
+  function startMockCockpitTimer(timerKey, totalSec, setKey, allQs, container) {
+    stopAllTimers();
+    let elapsed = (state.proStats.mockElapsedSec && state.proStats.mockElapsedSec[setKey]) || 0;
+    const targetPerQ = Math.round(totalSec / Math.max(1, allQs.length));
+    const updateHud = () => {
+      const remain = Math.max(0, totalSec - elapsed);
+      const answered = allQs.filter(q => {
+        const v = state.answers[q.id];
+        return Array.isArray(v) ? v.length > 0 : Boolean(String(v || '').trim());
+      }).length;
+      const avgPerQ = answered > 0 ? Math.round(elapsed / answered) : elapsed;
+      const timerEl = container.querySelector('[data-cockpit-remain]');
+      const progEl = container.querySelector('[data-cockpit-answered]');
+      const paceEl = container.querySelector('[data-cockpit-pace]');
+      if (timerEl) timerEl.textContent = formatTime(remain);
+      if (progEl) progEl.textContent = `已答 ${answered} / ${allQs.length} 题`;
+      if (paceEl) {
+        paceEl.classList.remove('pace-ok', 'pace-slow', 'pace-danger');
+        if (elapsed === 0) { paceEl.textContent = `目标 ≤ ${targetPerQ}s/题`; paceEl.classList.add('pace-ok'); }
+        else if (avgPerQ <= targetPerQ) { paceEl.textContent = `🟢 节奏稳健（均 ${avgPerQ}s/题）`; paceEl.classList.add('pace-ok'); }
+        else if (avgPerQ <= targetPerQ + 20) { paceEl.textContent = `🟡 略偏慢（均 ${avgPerQ}s/题，建议提速）`; paceEl.classList.add('pace-slow'); }
+        else { paceEl.textContent = `🔴 超时警报（均 ${avgPerQ}s/题 · 卡壳请点「存疑先跳」！）`; paceEl.classList.add('pace-danger'); }
+      }
+    };
+    updateHud();
+    activeTimers[timerKey] = setInterval(() => {
+      elapsed += 1;
+      state.proStats.mockElapsedSec[setKey] = elapsed;
+      updateHud();
+      if (elapsed >= totalSec) {
+        clearInterval(activeTimers[timerKey]);
+        showToast('⏰ 模考规定用时已到！请立即交卷查看「正确率 × 配速」双维诊断！');
+      }
+    }, 1000);
+  }
+
   function renderMock() {
     const data = getMergedGymMock();
     document.querySelectorAll('#mock-subtab-bar .subtab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.mock === state.activeMockSub));
@@ -2846,6 +3435,24 @@
     stopAllAudio();
     stopAllTimers();
 
+    if (state.activeMockSub === 'listen-precision') {
+      renderListeningPrecision(container);
+      return;
+    }
+    if (state.activeMockSub === 'read-scanner') {
+      renderReadingScanner(container);
+      return;
+    }
+    if (state.activeMockSub === 'read-microscope') {
+      renderReadingMicroscope(container);
+      return;
+    }
+    if (state.activeMockSub === 'pacing-lab') {
+      renderPacingLab(container);
+      return;
+    }
+
+    const ps = state.proStats;
     if (state.activeMockSub === 'listening-mock') {
       const mocks = data.listeningMocks;
       const mIdx = Math.min(mocks.length - 1, Math.max(0, state.activeListeningMockIdx || 0));
@@ -2854,6 +3461,8 @@
       const setKey = m.id;
       const graded = state.gradedSets[setKey] || null;
       const allQs = m.sections.flatMap(s => s.questions);
+      const flagCount = allQs.filter(q => ps.mockFlagged && ps.mockFlagged[q.id]).length;
+      const elapsedSaved = (ps.mockElapsedSec && ps.mockElapsedSec[setKey]) || 0;
 
       container.innerHTML = `
         <div class="set-switcher-bar">
@@ -2864,12 +3473,16 @@
           }).join('')}
         </div>
         ${renderAudioPlayer(m.audioId, m.title, m.accentLabel)}
-        <div class="practice-header-bar">
-          <div class="instruction-box">🎧 <span>${escapeHtml(m.subtitle)}</span></div>
+        <div class="pacing-cockpit-bar">
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <span class="timer-pill">⏱️ <span id="mock-l-timer">${formatTime(m.durationMin * 60)}</span></span>
-            <button type="button" class="pill-btn" id="btn-start-mock-l">启动计时</button>
-            <button type="button" class="pill-btn" data-toggle-blind="mock-l">${graded ? '🙈 切回盲听' : '👁️ 查看原文'}</button>
+            <span class="pace-metric">⏱️ 剩余 <span data-cockpit-remain>${formatTime(m.durationMin * 60)}</span></span>
+            <span class="pace-metric" data-cockpit-answered>已答 0 / ${allQs.length} 题</span>
+            <span class="pace-metric pace-ok" data-cockpit-pace>目标 ≤ ${Math.round((m.durationMin * 60) / allQs.length)}s/题</span>
+          </div>
+          <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="audio-mini-btn" id="btn-start-mock-l">🚀 启动实时配速表</button>
+            <button type="button" class="audio-mini-btn ${ps.mockOnlyFlagged ? 'active' : ''}" id="btn-filter-flag-l">🚩 只看存疑题 (${flagCount})</button>
+            <button type="button" class="audio-mini-btn" data-toggle-blind="mock-l">${graded ? '🙈 切回盲听' : '👁️ 查看原文'}</button>
           </div>
         </div>
         <div class="split-layout">
@@ -2883,38 +3496,51 @@
                 <h4 class="card-title" style="margin-bottom:4px;">${escapeHtml(sec.title)}</h4>
                 <div class="muted-note" style="margin-bottom:10px;color:var(--accent);font-weight:700;">${escapeHtml(sec.instruction)}</div>
                 ${sec.optionsBank ? `<div class="word-bank-box" style="background:var(--listen-soft);border-color:var(--listen-border);"><div class="word-bank-items">${sec.optionsBank.map(o => `<span class="bank-chip"><strong>${escapeHtml(o.key)}</strong> · ${escapeHtml(o.text)}</span>`).join('')}</div></div>` : ''}
-                <div class="question-list">${sec.questions.map(q => renderQuestionWidget(q, state.answers[q.id], graded ? graded.details[q.id] : null, 'listening')).join('')}</div>
+                <div class="question-list">${sec.questions.map(q => renderMockQuestionWithFlag(q, state.answers[q.id], graded ? graded.details[q.id] : null, 'listening')).join('')}</div>
               </div>
             `).join('')}
             <div class="practice-submit-bar">
-              <button type="button" class="btn btn-listen" id="btn-submit-mock-l">提交模考并估算雅思分</button>
+              <button type="button" class="btn btn-listen" id="btn-submit-mock-l">提交模考 · 生成正确率×配速报告</button>
               <button type="button" class="btn btn-ghost" id="btn-reset-mock-l">清空重考</button>
             </div>
-            ${graded ? `<div class="score-summary-box"><div><strong>🎧 套卷 ${mIdx + 1} 得分：${graded.score} / ${graded.total} ｜ 预估 Band ${estimateBand(graded.score, graded.total)}</strong><div style="font-size:12.5px;color:#cbd5e1;margin-top:3px;">错题已自动按陷阱归档至错题本。</div></div></div>` : ''}
+            ${graded ? `
+              <div class="score-summary-box" style="display:block;">
+                <strong>🎧 套卷 ${mIdx + 1} 得分：${graded.score} / ${graded.total} ｜ 预估 Band ${estimateBand(graded.score, graded.total)}${elapsedSaved ? ` ｜ 用时 ${formatTime(elapsedSaved)}（均 ${Math.round(elapsedSaved / graded.total)}s/题）` : ''}</strong>
+                ${buildTypeAccuracyHtml(allQs, graded.details)}
+              </div>
+            ` : ''}
           </div>
         </div>
       `;
 
       bindAudioPlayers(container);
       bindQuestionInputs(container);
-      container.querySelectorAll('[data-lmock-idx]').forEach(btn => btn.addEventListener('click', () => { state.activeListeningMockIdx = parseInt(btn.dataset.lmockIdx, 10); saveState(); renderMock(); }));
+      container.querySelectorAll('[data-flag-q]').forEach(btn => btn.addEventListener('click', () => {
+        const qid = btn.dataset.flagQ;
+        ps.mockFlagged[qid] = !ps.mockFlagged[qid];
+        saveState();
+        renderMock();
+      }));
+      container.querySelector('#btn-filter-flag-l').addEventListener('click', () => { ps.mockOnlyFlagged = !ps.mockOnlyFlagged; saveState(); renderMock(); });
+      container.querySelectorAll('[data-lmock-idx]').forEach(btn => btn.addEventListener('click', () => { state.activeListeningMockIdx = parseInt(btn.dataset.lmockIdx, 10); ps.mockOnlyFlagged = false; saveState(); renderMock(); }));
       const trBox = container.querySelector('#mock-l-box');
       const bBtn = container.querySelector('[data-toggle-blind="mock-l"]');
       bBtn.addEventListener('click', () => { const isB = trBox.classList.toggle('blind-mode'); bBtn.textContent = isB ? '👁️ 查看原文' : '🙈 切回盲听'; });
       const tBtn = container.querySelector('#btn-start-mock-l');
-      tBtn.addEventListener('click', () => { startCountdown('mock-l', m.durationMin * 60, container.querySelector('#mock-l-timer')); tBtn.disabled = true; tBtn.textContent = '计时中...'; });
+      tBtn.addEventListener('click', () => { startMockCockpitTimer('mock-l', m.durationMin * 60, setKey, allQs, container); tBtn.disabled = true; tBtn.textContent = '配速监控中...'; });
       container.querySelector('#btn-submit-mock-l').addEventListener('click', () => {
         stopAllTimers();
         let score = 0; const details = {};
         allQs.forEach(q => { const g = gradeQuestion(q, state.answers[q.id]); details[q.id] = g; if (g.correct) score++; recordMistake({ skill: '听力', typeCode: q.typeTag || '模考', typeName: q.typeName || '混合模考', stage: `模考套卷${mIdx + 1}` }, q, g); });
         const wasG = Boolean(state.gradedSets[setKey]);
         state.gradedSets[setKey] = { score, total: allQs.length, details };
+        ps.mockOnlyFlagged = false;
         playSfxFanfare();
         recordActivity(wasG ? 0 : (30 + score * 8));
         renderMock();
         showToast(`听力模考完成：${score}/${allQs.length}（估分 Band ${estimateBand(score, allQs.length)}）`);
       });
-      container.querySelector('#btn-reset-mock-l').addEventListener('click', () => { delete state.gradedSets[setKey]; allQs.forEach(q => delete state.answers[q.id]); saveState(); renderMock(); });
+      container.querySelector('#btn-reset-mock-l').addEventListener('click', () => { delete state.gradedSets[setKey]; delete ps.mockElapsedSec[setKey]; allQs.forEach(q => { delete state.answers[q.id]; delete ps.mockFlagged[q.id]; }); saveState(); renderMock(); });
 
     } else {
       const mocks = data.readingMocks;
@@ -2924,6 +3550,8 @@
       const setKey = m.id;
       const graded = state.gradedSets[setKey] || null;
       const allQs = m.sections.flatMap(s => s.questions);
+      const flagCount = allQs.filter(q => ps.mockFlagged && ps.mockFlagged[q.id]).length;
+      const elapsedSaved = (ps.mockElapsedSec && ps.mockElapsedSec[setKey]) || 0;
 
       container.innerHTML = `
         <div class="set-switcher-bar">
@@ -2933,11 +3561,15 @@
             return `<button type="button" class="set-tab-btn ${idx === mIdx ? 'active-read' : ''}" data-rmock-idx="${idx}"><span>套卷 ${idx + 1}</span>${gr ? `<span class="set-score-tag">${gr.score}/${gr.total}</span>` : `<span class="set-score-tag">10题</span>`}</button>`;
           }).join('')}
         </div>
-        <div class="practice-header-bar">
-          <div class="instruction-box">📖 <span>${escapeHtml(m.subtitle)}</span></div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <span class="timer-pill">⏱️ <span id="mock-r-timer">${formatTime(m.durationMin * 60)}</span></span>
-            <button type="button" class="pill-btn" id="btn-start-mock-r">启动 15 分钟倒计时</button>
+        <div class="pacing-cockpit-bar">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="pace-metric">⏱️ 剩余 <span data-cockpit-remain>${formatTime(m.durationMin * 60)}</span></span>
+            <span class="pace-metric" data-cockpit-answered>已答 0 / ${allQs.length} 题</span>
+            <span class="pace-metric pace-ok" data-cockpit-pace>目标 ≤ ${Math.round((m.durationMin * 60) / allQs.length)}s/题（卡壳超90s请标存疑先跳）</span>
+          </div>
+          <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="audio-mini-btn" id="btn-start-mock-r">🚀 启动 15 分钟配速表</button>
+            <button type="button" class="audio-mini-btn ${ps.mockOnlyFlagged ? 'active' : ''}" id="btn-filter-flag-r">🚩 只看存疑题 (${flagCount})</button>
           </div>
         </div>
         <div class="split-layout">
@@ -2948,35 +3580,48 @@
                 <h4 class="card-title" style="margin-bottom:4px;">${escapeHtml(sec.title)}</h4>
                 <div class="muted-note" style="margin-bottom:10px;color:var(--accent);font-weight:700;">${escapeHtml(sec.instruction)}</div>
                 ${sec.wordBank ? `<div class="word-bank-box"><div class="word-bank-title">${escapeHtml(sec.wordBankTitle || '备选选项')}</div><div class="word-bank-items">${sec.wordBank.map(o => `<span class="bank-chip"><strong>${escapeHtml(o.key)}</strong> · ${escapeHtml(o.text)}</span>`).join('')}</div></div>` : ''}
-                <div class="question-list">${sec.questions.map(q => renderQuestionWidget(q, state.answers[q.id], graded ? graded.details[q.id] : null, 'reading')).join('')}</div>
+                <div class="question-list">${sec.questions.map(q => renderMockQuestionWithFlag(q, state.answers[q.id], graded ? graded.details[q.id] : null, 'reading')).join('')}</div>
               </div>
             `).join('')}
             <div class="practice-submit-bar">
-              <button type="button" class="btn btn-read" id="btn-submit-mock-r">提交模考并估算雅思分</button>
+              <button type="button" class="btn btn-read" id="btn-submit-mock-r">提交模考 · 生成正确率×配速报告</button>
               <button type="button" class="btn btn-ghost" id="btn-reset-mock-r">清空重考</button>
             </div>
-            ${graded ? `<div class="score-summary-box"><div><strong>📖 套卷 ${mIdx + 1} 得分：${graded.score} / ${graded.total} ｜ 预估 Band ${estimateBand(graded.score, graded.total)}</strong></div></div>` : ''}
+            ${graded ? `
+              <div class="score-summary-box" style="display:block;">
+                <strong>📖 套卷 ${mIdx + 1} 得分：${graded.score} / ${graded.total} ｜ 预估 Band ${estimateBand(graded.score, graded.total)}${elapsedSaved ? ` ｜ 用时 ${formatTime(elapsedSaved)}（均 ${Math.round(elapsedSaved / graded.total)}s/题）` : ''}</strong>
+                ${buildTypeAccuracyHtml(allQs, graded.details)}
+              </div>
+            ` : ''}
           </div>
         </div>
       `;
 
       bindPassageHighlighter(container);
       bindQuestionInputs(container);
-      container.querySelectorAll('[data-rmock-idx]').forEach(btn => btn.addEventListener('click', () => { state.activeReadingMockIdx = parseInt(btn.dataset.rmockIdx, 10); saveState(); renderMock(); }));
+      container.querySelectorAll('[data-flag-q]').forEach(btn => btn.addEventListener('click', () => {
+        const qid = btn.dataset.flagQ;
+        ps.mockFlagged[qid] = !ps.mockFlagged[qid];
+        saveState();
+        renderMock();
+      }));
+      container.querySelector('#btn-filter-flag-r').addEventListener('click', () => { ps.mockOnlyFlagged = !ps.mockOnlyFlagged; saveState(); renderMock(); });
+      container.querySelectorAll('[data-rmock-idx]').forEach(btn => btn.addEventListener('click', () => { state.activeReadingMockIdx = parseInt(btn.dataset.rmockIdx, 10); ps.mockOnlyFlagged = false; saveState(); renderMock(); }));
       const tBtn = container.querySelector('#btn-start-mock-r');
-      tBtn.addEventListener('click', () => { startCountdown('mock-r', m.durationMin * 60, container.querySelector('#mock-r-timer')); tBtn.disabled = true; tBtn.textContent = '计时中...'; });
+      tBtn.addEventListener('click', () => { startMockCockpitTimer('mock-r', m.durationMin * 60, setKey, allQs, container); tBtn.disabled = true; tBtn.textContent = '配速监控中...'; });
       container.querySelector('#btn-submit-mock-r').addEventListener('click', () => {
         stopAllTimers();
         let score = 0; const details = {};
         allQs.forEach(q => { const g = gradeQuestion(q, state.answers[q.id]); details[q.id] = g; if (g.correct) score++; recordMistake({ skill: '阅读', typeCode: q.typeTag || '模考', typeName: q.typeName || '混合模考', stage: `模考套卷${mIdx + 1}` }, q, g); });
         const wasG = Boolean(state.gradedSets[setKey]);
         state.gradedSets[setKey] = { score, total: allQs.length, details };
+        ps.mockOnlyFlagged = false;
         playSfxFanfare();
         recordActivity(wasG ? 0 : (30 + score * 8));
         renderMock();
         showToast(`阅读模考完成：${score}/${allQs.length}（估分 Band ${estimateBand(score, allQs.length)}）`);
       });
-      container.querySelector('#btn-reset-mock-r').addEventListener('click', () => { delete state.gradedSets[setKey]; allQs.forEach(q => delete state.answers[q.id]); saveState(); renderMock(); });
+      container.querySelector('#btn-reset-mock-r').addEventListener('click', () => { delete state.gradedSets[setKey]; delete ps.mockElapsedSec[setKey]; allQs.forEach(q => { delete state.answers[q.id]; delete ps.mockFlagged[q.id]; }); saveState(); renderMock(); });
     }
   }
 
@@ -3134,6 +3779,205 @@
     if (hlBtn) { hlBtn.textContent = state.highlighterOn ? '荧光笔 开' : '荧光笔 关'; hlBtn.classList.toggle('active', state.highlighterOn); }
   }
 
+  /* ==================== TAB 6: EXAMINER PLAYBOOK & PREDICTION LAB ==================== */
+  function renderExaminerPlaybook() {
+    const ep = window.IELTS_EXAMINER_PLAYBOOK || {};
+    const es = state.examinerStats;
+    const sub = state.activeExaminerSub || 'habits';
+    document.querySelectorAll('#examiner-subtab-bar .subtab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.examiner === sub);
+    });
+    const container = document.getElementById('examiner-content');
+    if (!container) return;
+
+    if (sub === 'habits') {
+      const all = ep.goldenHabits || [];
+      const curF = es.habitFilter || '全部';
+      const filtered = curF === '全部' ? all : all.filter(x => x.skill === curF);
+      container.innerHTML = `
+        <div class="examiner-hero-banner">
+          <div class="eyebrow" style="color:#5b35b5;">EXAMINER'S 12 GOLDEN HABITS</div>
+          <h3>🧠 剑桥雅思出题官 12 条底层命题习惯与节奏铁律</h3>
+          <p>雅思真题不是随机乱编的——每道题背后都有严谨的防猜题规范与出题套路。吃透这 12 条规律，你能像读乐谱一样预判答案藏在哪里！</p>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-pills">
+            ${['全部', '听力命题规律', '阅读命题规律'].map(f => `<button type="button" class="pill-btn ${curF === f ? 'active' : ''}" data-hab-f="${f}">${f}</button>`).join('')}
+          </div>
+          <span class="muted-note">共 ${filtered.length} 条可复用考场铁律</span>
+        </div>
+        <div class="habits-grid">
+          ${filtered.map(h => `
+            <div class="habit-card ${h.skill.includes('听力') ? 'habit-card-listen' : 'habit-card-read'}">
+              <div class="card-head-row" style="margin-bottom:0;">
+                <span class="matrix-code ${h.skill.includes('听力') ? 'matrix-code-listen' : 'matrix-code-read'}">#${String(h.num).padStart(2, '0')} · ${escapeHtml(h.skill)}</span>
+                <span class="soft-pill" style="background:var(--gold-soft);color:var(--gold);">${escapeHtml(h.tag)}</span>
+              </div>
+              <h4 style="margin:2px 0;font-size:15.5px;">${escapeHtml(h.title)}</h4>
+              <p style="margin:0;font-size:13.2px;color:var(--ink-2);">${escapeHtml(h.plainRule)}</p>
+              <div class="habit-mindset">🎭 <strong>考官命题心理：</strong>${escapeHtml(h.examinerMindset)}</div>
+              <div class="habit-case">
+                <div style="font-family:var(--font-serif);color:var(--ink);margin-bottom:4px;">${escapeHtml(h.realCase && h.realCase.context)}</div>
+                <div style="color:var(--read);font-weight:700;">⚡ 预判实操：${escapeHtml(h.realCase && h.realCase.decode)}</div>
+              </div>
+              <div class="eli5-rule">🔮 ${escapeHtml(h.predictFormula)}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      container.querySelectorAll('[data-hab-f]').forEach(btn => btn.addEventListener('click', () => { es.habitFilter = btn.dataset.habF; saveState(); renderExaminerPlaybook(); }));
+
+    } else if (sub === 'factory') {
+      const all = ep.trapFactory || [];
+      const curF = es.factoryFilter || '全部';
+      const filtered = curF === '全部' ? all : all.filter(x => x.skill === curF);
+      container.innerHTML = `
+        <div class="examiner-hero-banner">
+          <div class="eyebrow" style="color:#5b35b5;">TRAP MANUFACTURING PIPELINE</div>
+          <h3>🏭 考官「陷阱制造工厂」10 大流水线透视图</h3>
+          <p>每一道让你掉坑的题，都是考官按固定配方从平平无奇的英文原文里“加工”出来的。看清流水线 4 个工位，以后一眼看穿伪装！</p>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-pills">
+            ${['全部', '听力陷阱厂', '阅读陷阱厂'].map(f => `<button type="button" class="pill-btn ${curF === f ? 'active' : ''}" data-fac-f="${f}">${f}</button>`).join('')}
+          </div>
+          <span class="muted-note">共 ${filtered.length} 条高频造坑流水线</span>
+        </div>
+        <div style="display:grid;gap:14px;">
+          ${filtered.map((tf, idx) => `
+            <div class="card">
+              <div class="card-head-row" style="margin-bottom:6px;">
+                <div>
+                  <span class="matrix-code ${tf.skill.includes('听力') ? 'matrix-code-listen' : 'matrix-code-read'}">${escapeHtml(tf.skill)} #${idx + 1}</span>
+                  <strong style="margin-left:8px;font-size:15.5px;">${escapeHtml(tf.name)}</strong>
+                </div>
+                <span class="trap-tag">${escapeHtml(tf.frequency)}</span>
+              </div>
+              <div class="factory-pipeline">
+                <div class="fp-step fp-raw"><strong>① 原始素材</strong>${escapeHtml(tf.rawMaterial)}</div>
+                <div class="fp-step fp-twist"><strong>② 考官加料挖坑</strong>${escapeHtml(tf.examinerTwist)}</div>
+                <div class="fp-step fp-victim"><strong>③ 5.5分踩坑瞬间</strong>${escapeHtml(tf.victimTrap)}</div>
+                <div class="fp-step fp-xray"><strong>④ X光预判反杀</strong>${escapeHtml(tf.xrayCounter)}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      container.querySelectorAll('[data-fac-f]').forEach(btn => btn.addEventListener('click', () => { es.factoryFilter = btn.dataset.facF; saveState(); renderExaminerPlaybook(); }));
+
+    } else if (sub === 'predict') {
+      const list = ep.preflightPredictors || [];
+      const solved = es.predictSolved || {};
+      const okCount = list.filter(x => solved[x.id] && solved[x.id].ok).length;
+      container.innerHTML = `
+        <div class="examiner-hero-banner">
+          <div class="eyebrow" style="color:#5b35b5;">PRE-FLIGHT ANSWER PREDICTOR (16 关盲猜预判)</div>
+          <h3>🔮 没听音频、没读文章前，先预判答案长什么样！（已精准预判 ${okCount} / ${list.length}）</h3>
+          <p>真正的高分考生在开听前 30 秒 / 扫题干 5 秒内，就已经猜出了答案 70% 的长相和考官要挖的坑！只看题干完成预判，立刻对照真题揭晓！</p>
+        </div>
+        <div style="display:grid;gap:14px;">
+          ${list.map((pp, idx) => {
+            const res = solved[pp.id] || null;
+            return `
+              <div class="card ${res ? (res.ok ? 'q-correct' : 'q-wrong') : ''}">
+                <div class="card-head-row" style="margin-bottom:8px;">
+                  <div>
+                    <span class="q-num">预判 #${idx + 1}</span>
+                    <span class="matrix-code ${pp.skill.includes('听力') ? 'matrix-code-listen' : 'matrix-code-read'}">${escapeHtml(pp.questionType)}</span>
+                  </div>
+                  <span class="soft-pill">${escapeHtml(pp.skill)}</span>
+                </div>
+                <div class="buzzer-stem-box" style="margin-bottom:10px;">
+                  <div class="buzzer-stem-label">📌 仅展示考题题干（尚未接触原文/录音！）</div>
+                  <div class="buzzer-stem-text" style="font-size:15.5px;">${escapeHtml(pp.stemOnly)}</div>
+                </div>
+                <div class="q-prompt" style="margin-bottom:9px;">🔮 ${escapeHtml(pp.predictPrompt)}</div>
+                <div class="q-options">
+                  ${pp.options.map((opt, oIdx) => {
+                    let st = '';
+                    if (res) { if (oIdx === pp.correctIndex) st = 'border-color:var(--green);background:var(--green-soft);font-weight:700;'; else if (oIdx === res.picked) st = 'border-color:var(--red);background:var(--red-soft);'; }
+                    return `<button type="button" class="q-opt-label" style="text-align:left;${st}" data-pp-id="${escapeHtml(pp.id)}" data-pp-opt="${oIdx}"><span>${escapeHtml(opt)}</span></button>`;
+                  }).join('')}
+                </div>
+                ${res ? `
+                  <div class="q-feedback">
+                    <div class="q-fb-head"><span class="${res.ok ? 'fb-status-ok' : 'fb-status-no'}">${res.ok ? '🔮 神预判！考官被你看穿了！（+12 XP）' : '💡 看看高分预判思路：'}</span></div>
+                    <div style="padding:9px 12px;border-radius:9px;background:var(--surface-tint);border:1px solid var(--border);font-family:var(--font-serif);font-size:13.8px;margin:6px 0;">
+                      <strong style="font-family:var(--font-sans);color:var(--listen);">真实真题揭晓：</strong>${escapeHtml(pp.actualExcerpt)} → <span style="color:var(--green);font-weight:800;">答案：${escapeHtml(pp.actualAnswer)}</span>
+                    </div>
+                    <p class="wt-analysis">${escapeHtml(pp.whyPredictionWins)}</p>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+      container.querySelectorAll('[data-pp-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pp = list.find(x => x.id === btn.dataset.ppId);
+          if (!pp) return;
+          const picked = parseInt(btn.dataset.ppOpt, 10), ok = picked === pp.correctIndex, first = !es.predictSolved[pp.id];
+          es.predictSolved[pp.id] = { picked, ok };
+          if (ok) playSfxCorrect(3); else playSfxWrong();
+          recordActivity(first && ok ? 12 : 0);
+          renderExaminerPlaybook();
+        });
+      });
+
+    } else if (sub === 'roleplay') {
+      const list = ep.beTheExaminer || [];
+      const solved = es.roleplaySolved || {};
+      const okCount = list.filter(x => solved[x.id] && solved[x.id].ok).length;
+      container.innerHTML = `
+        <div class="examiner-hero-banner">
+          <div class="eyebrow" style="color:#5b35b5;">ROLEPLAY: BE THE CAMBRIDGE EXAMINER (12 关命题官挑战)</div>
+          <h3>🎭 今天换你坐上考官椅子出题！（已通过 ${okCount} / ${list.length} 关命题审核）</h3>
+          <p>当你亲手把一段英文原文改造成最标准的 NOT GIVEN、最隐蔽的听力自纠干扰项时，考场上任何陷阱在你眼里都会变成透明的！</p>
+        </div>
+        <div style="display:grid;gap:14px;">
+          ${list.map((be, idx) => {
+            const res = solved[be.id] || null;
+            return `
+              <div class="card ${res ? (res.ok ? 'q-correct' : 'q-wrong') : ''}">
+                <div class="card-head-row" style="margin-bottom:8px;">
+                  <div>
+                    <span class="q-num">命题 #${idx + 1}</span>
+                    <span class="matrix-code ${be.skill.includes('听力') ? 'matrix-code-listen' : 'matrix-code-read'}">${escapeHtml(be.skill)}</span>
+                  </div>
+                </div>
+                <div style="padding:10px 13px;border-radius:10px;background:#f5f2ff;border:1px solid #d5c7fa;font-size:13.8px;font-weight:800;color:#3f2285;margin-bottom:9px;">📋 ${escapeHtml(be.mission)}</div>
+                <div style="padding:11px 14px;border-radius:10px;background:var(--surface-tint);border:1px solid var(--border);font-family:var(--font-serif);font-size:14.5px;margin-bottom:10px;">
+                  <strong style="font-family:var(--font-sans);font-size:11.8px;color:var(--ink-3);display:block;margin-bottom:3px;">手头原始素材 (Source Material)</strong>
+                  ${escapeHtml(be.sourceText)}
+                </div>
+                <div class="q-options">
+                  ${be.options.map((opt, oIdx) => {
+                    let st = '';
+                    if (res) { if (oIdx === be.correctIndex) st = 'border-color:var(--green);background:var(--green-soft);font-weight:700;'; else if (oIdx === res.picked) st = 'border-color:var(--red);background:var(--red-soft);'; }
+                    return `<button type="button" class="q-opt-label" style="text-align:left;${st}" data-be-id="${escapeHtml(be.id)}" data-be-opt="${oIdx}"><span>${escapeHtml(opt)}</span></button>`;
+                  }).join('')}
+                </div>
+                ${res ? `<div class="q-feedback"><div class="q-fb-head"><span class="${res.ok ? 'fb-status-ok' : 'fb-status-no'}">${res.ok ? '🎭 命题审核通过！你已经掌握剑桥考官手艺！（+15 XP）' : '💡 看看剑桥主考官的评审意见：'}</span></div><p class="wt-analysis" style="margin-top:5px;">${escapeHtml(be.examinerNote)}</p></div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+      container.querySelectorAll('[data-be-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const be = list.find(x => x.id === btn.dataset.beId);
+          if (!be) return;
+          const picked = parseInt(btn.dataset.beOpt, 10), ok = picked === be.correctIndex, first = !es.roleplaySolved[be.id];
+          es.roleplaySolved[be.id] = { picked, ok };
+          if (ok) playSfxFanfare(); else playSfxWrong();
+          recordActivity(first && ok ? 15 : 0);
+          renderExaminerPlaybook();
+        });
+      });
+    }
+  }
+
   function switchTab(tabId) {
     stopAllAudio();
     stopAllTimers();
@@ -3153,6 +3997,7 @@
     else if (tabId === 'reading') renderReadingStudio();
     else if (tabId === 'gym') renderGym();
     else if (tabId === 'mock') renderMock();
+    else if (tabId === 'examiner') renderExaminerPlaybook();
     else if (tabId === 'vault') renderVault();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -3170,6 +4015,7 @@
     document.querySelectorAll('#reading-stage-bar .stage-pill').forEach(btn => btn.addEventListener('click', () => { state.activeReadingStage = btn.dataset.stage; saveState(); renderReadingStudio(); }));
     document.querySelectorAll('#gym-subtab-bar .subtab-btn').forEach(btn => btn.addEventListener('click', () => { state.activeGymSub = btn.dataset.gym; saveState(); renderGym(); }));
     document.querySelectorAll('#mock-subtab-bar .subtab-btn').forEach(btn => btn.addEventListener('click', () => { state.activeMockSub = btn.dataset.mock; saveState(); renderMock(); }));
+    document.querySelectorAll('#examiner-subtab-bar .subtab-btn').forEach(btn => btn.addEventListener('click', () => { state.activeExaminerSub = btn.dataset.examiner; saveState(); renderExaminerPlaybook(); }));
 
     const diagResult = document.getElementById('diag-result');
     document.querySelectorAll('#diag-chips .diag-chip').forEach(chip => {

@@ -3216,3 +3216,326 @@ button, input, select, textarea {
   color: #fff;
   border-color: var(--green);
 }
+
+/* ==================== V2.2 ACCURACY SNIPER & EXAM PACING COCKPIT ==================== */
+.char-diff-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 800;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+}
+
+.diff-ok { color: var(--green); }
+.diff-bad { color: #fff; background: var(--red); padding: 0 3px; border-radius: 4px; }
+.diff-miss { color: var(--gold); background: var(--gold-soft); padding: 0 3px; border-radius: 4px; border-bottom: 2px solid var(--gold); }
+
+/* 20-Second Reading Scanner */
+.scanner-timer-bar {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  background: #e9e4da;
+  overflow: hidden;
+  margin: 10px 0 6px;
+}
+
+.scanner-timer-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--green);
+  transition: width 0.1s linear, background-color 0.25s ease;
+}
+
+.scanner-timer-fill.pace-warn { background: var(--gold); }
+.scanner-timer-fill.pace-over { background: var(--red); }
+
+.scan-sentence-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  margin-bottom: 8px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-family: var(--font-serif);
+  font-size: 14.8px;
+  line-height: 1.72;
+  color: var(--ink);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.scan-sentence-btn:hover:not(:disabled) {
+  border-color: var(--read);
+  background: var(--read-soft);
+}
+
+.scan-sentence-btn.scan-hit {
+  border-color: var(--green);
+  background: var(--green-soft);
+  box-shadow: 0 0 0 3px rgba(30, 122, 79, 0.16);
+}
+
+.scan-sentence-btn.scan-miss {
+  border-color: var(--red);
+  background: var(--red-soft);
+}
+
+.scan-num-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  margin-right: 8px;
+}
+
+/* Twin-Option Microscope Table */
+.microscope-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0;
+  font-size: 12.8px;
+}
+
+.microscope-table th,
+.microscope-table td {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.microscope-table th {
+  background: var(--surface-soft);
+  font-weight: 800;
+}
+
+.microscope-table td.ms-win { background: var(--green-soft); color: #145335; }
+.microscope-table td.ms-trap { background: var(--red-soft); color: #8c2222; }
+
+/* Pacing Timeline & Live Mock Cockpit */
+.pacing-timeline {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.pt-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.pt-span {
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: #ffd37d;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pacing-cockpit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: #1b2430;
+  color: #fff;
+  margin-bottom: 14px;
+}
+
+.pace-metric {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 12.2px;
+  font-weight: 800;
+}
+
+.pace-metric.pace-ok { background: rgba(30, 122, 79, 0.35); color: #a8f0c8; }
+.pace-metric.pace-slow { background: rgba(180, 112, 18, 0.42); color: #ffe09e; }
+.pace-metric.pace-danger { background: rgba(196, 54, 54, 0.45); color: #ffd0d0; }
+
+.flag-skip-btn {
+  padding: 3px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-tint);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.flag-skip-btn.flagged {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: #7c4d0b;
+}
+
+.type-accuracy-bars {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ta-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 56px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.ta-track {
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.ta-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4ade80, #ffd37d);
+}
+
+/* ==================== V2.2 TAB 06: EXAMINER PLAYBOOK & 7-TAB NAV ==================== */
+.main-nav {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.nav-tab.nav-tab-examiner.active {
+  color: #5b35b5;
+  border-color: #d0c2f7;
+}
+
+.examiner-hero-banner {
+  padding: 18px 20px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #f4f0ff 0%, #fbfaff 100%);
+  border: 1.5px solid #d5c7fa;
+  margin-bottom: 16px;
+}
+
+.examiner-hero-banner h3 {
+  margin: 2px 0 6px;
+  font-size: 19px;
+  color: #3f2285;
+}
+
+.examiner-hero-banner p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #4c3d75;
+}
+
+.habits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.habit-card {
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.habit-card-listen { border-top: 4px solid var(--listen); }
+.habit-card-read { border-top: 4px solid var(--read); }
+
+.habit-mindset {
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: #f5f2ff;
+  border: 1px solid #dfd6fa;
+  font-size: 12.6px;
+  color: #442b82;
+}
+
+.habit-case {
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  font-size: 12.6px;
+}
+
+.factory-pipeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 8px;
+}
+
+.fp-step {
+  padding: 10px 11px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  border: 1px solid var(--border);
+}
+
+.fp-raw { background: var(--surface-tint); }
+.fp-twist { background: #f5f2ff; border-color: #d8ccfa; }
+.fp-victim { background: var(--red-soft); border-color: #f2c0c0; }
+.fp-xray { background: var(--green-soft); border-color: #addfc4; }
+
+.fp-step strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+@media (max-width: 1040px) {
+  .main-nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .factory-pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .main-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .habits-grid,
+  .factory-pipeline {
+    grid-template-columns: 1fr;
+  }
+}

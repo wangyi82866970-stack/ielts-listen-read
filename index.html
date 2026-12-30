@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IELTS Decode · 雅思听读破题工坊（要领 · 精讲 · 实战 · 举一反三）</title>
   <meta name="description" content="专注雅思听力6大题型与阅读7大题型的做题要领技巧、互动范例精讲、真题级实战演练与举一反三变式迁移训练网站。" />
-  <link rel="stylesheet" href="styles.css?v=2.1.0" />
+  <link rel="stylesheet" href="styles.css?v=2.2.0" />
 </head>
 <body>
   <div class="app-shell">
@@ -66,11 +66,17 @@
       </button>
       <button type="button" class="nav-tab" data-tab="mock" role="tab" aria-selected="false">
         <span class="nav-num">05</span>
-        <span class="nav-label">限时混编冲刺</span>
+        <span class="nav-label">正确率与配速</span>
+        <span class="nav-tag hot">提分舱</span>
+      </button>
+      <button type="button" class="nav-tab nav-tab-examiner" data-tab="examiner" role="tab" aria-selected="false">
+        <span class="nav-num">06</span>
+        <span class="nav-label">考官出题圣经</span>
+        <span class="nav-tag hot">预判</span>
       </button>
       <button type="button" class="nav-tab" data-tab="vault" role="tab" aria-selected="false">
-        <span class="nav-num">06</span>
-        <span class="nav-label">举一反三错题本</span>
+        <span class="nav-num">07</span>
+        <span class="nav-label">错题母题本</span>
         <span class="nav-badge hidden" id="nav-vault-badge">0</span>
       </button>
     </nav>
@@ -118,7 +124,7 @@
             </div>
             <div class="hero-actions">
               <button type="button" class="btn btn-accent" data-jump-arcade="buzzer">🚨 听音拍灯·抓出答案窗口</button>
-              <button type="button" class="btn btn-gold" data-jump-arcade="match">🎮 同替连连看闯关</button>
+              <button type="button" class="btn btn-primary" data-jump-tab="examiner">🎭 考官出题圣经·预判答案</button>
               <button type="button" class="btn btn-listen" data-jump-tab="listening">🎧 听力工坊 →</button>
               <button type="button" class="btn btn-read" data-jump-tab="reading">📖 阅读工坊 →</button>
             </div>
@@ -326,25 +332,49 @@
         <div id="gym-content"></div>
       </section>
 
-      <!-- ==================== TAB 5: TIMED MINI-MOCK ==================== -->
+      <!-- ==================== TAB 5: ACCURACY, PACING & TIMED MOCKS ==================== -->
       <section class="tab-panel" id="tab-mock">
         <div class="studio-header">
           <div>
-            <div class="eyebrow">MIXED-TYPE TIMED SPRINT</div>
-            <h2 class="studio-title">考场混合题型 · 限时模考冲刺</h2>
-            <p class="studio-sub">真实考试从不单考一种题型——在这里用综合套题检验你的题型组合拳与时间分配</p>
+            <div class="eyebrow eyebrow-trap">ACCURACY SNIPER &amp; EXAM PACING COCKPIT</div>
+            <h2 class="studio-title">正确率拉升 &amp; 考场时间配速冲刺舱</h2>
+            <p class="studio-sub">直击考场三大丢分根源：听力拼写/数字/吞音失误 · 阅读扫读慢/隐形否定/双胞胎陷阱 · 60 分钟时间失控</p>
           </div>
         </div>
 
         <div class="subtab-bar" id="mock-subtab-bar">
-          <button type="button" class="subtab-btn active" data-mock="listening-mock">🎧 听力混合模考（3套 × 10题）</button>
-          <button type="button" class="subtab-btn" data-mock="reading-mock">📖 阅读混合模考（3套 × 10题）</button>
+          <button type="button" class="subtab-btn active" data-mock="listen-precision">🎧 听力零失误听写（36题真音）</button>
+          <button type="button" class="subtab-btn" data-mock="read-scanner">🎯 阅读20秒极速扫读（15关）</button>
+          <button type="button" class="subtab-btn" data-mock="read-microscope">🔬 隐形否定&amp;双胞胎排雷（18题）</button>
+          <button type="button" class="subtab-btn" data-mock="pacing-lab">⏱️ 60分钟排兵布阵配速（6套）</button>
+          <button type="button" class="subtab-btn" data-mock="listening-mock">🎧 听力配速模考（3套×10题）</button>
+          <button type="button" class="subtab-btn" data-mock="reading-mock">📖 阅读配速模考（3套×10题）</button>
         </div>
 
         <div id="mock-content"></div>
       </section>
 
-      <!-- ==================== TAB 6: TRANSFER & MISTAKE VAULT ==================== -->
+      <!-- ==================== TAB 6: EXAMINER PLAYBOOK & PREDICTION LAB ==================== -->
+      <section class="tab-panel" id="tab-examiner">
+        <div class="studio-header">
+          <div>
+            <div class="eyebrow" style="color:#5b35b5;">CAMBRIDGE EXAMINER'S DNA &amp; ANSWER PREDICTION</div>
+            <h2 class="studio-title">🎭 考官出题圣经 · 命题习惯、陷阱工厂与答案预判术</h2>
+            <p class="studio-sub">站在剑桥雅思命题官的椅子上看试卷：看穿 12 条出题习惯与 10 大造坑流水线，还没听/读原文就能预判 70% 考点！</p>
+          </div>
+        </div>
+
+        <div class="subtab-bar" id="examiner-subtab-bar">
+          <button type="button" class="subtab-btn active" data-examiner="habits">🧠 12条考官出题习惯与铁律</button>
+          <button type="button" class="subtab-btn" data-examiner="factory">🏭 10大考官陷阱制造工厂</button>
+          <button type="button" class="subtab-btn" data-examiner="predict">🔮 考前盲猜预判实战（16关）</button>
+          <button type="button" class="subtab-btn" data-examiner="roleplay">🎭 今天我当雅思出题考官（12关）</button>
+        </div>
+
+        <div id="examiner-content"></div>
+      </section>
+
+      <!-- ==================== TAB 7: TRANSFER & MISTAKE VAULT ==================== -->
       <section class="tab-panel" id="tab-vault">
         <div class="studio-header">
           <div>
@@ -390,15 +420,17 @@
   <!-- Toast Notification -->
   <div class="toast hidden" id="app-toast" role="status" aria-live="polite"></div>
 
-  <!-- Data & Application Scripts (v2.1 Answer-Window Radar + 5x Expansion) -->
-  <script src="data/answer-window-data.js?v=2.1.0"></script>
-  <script src="data/listening-data.js?v=2.1.0"></script>
-  <script src="data/listening-expansion.js?v=2.1.0"></script>
-  <script src="data/reading-data.js?v=2.1.0"></script>
-  <script src="data/reading-expansion.js?v=2.1.0"></script>
-  <script src="data/gym-mock-data.js?v=2.1.0"></script>
-  <script src="data/gym-mock-expansion.js?v=2.1.0"></script>
-  <script src="data/audio-timings.js?v=2.1.0"></script>
-  <script src="app.js?v=2.1.0"></script>
+  <!-- Data & Application Scripts (v2.2 Accuracy & Pacing Pro) -->
+  <script src="data/answer-window-data.js?v=2.2.0"></script>
+  <script src="data/accuracy-pacing-data.js?v=2.2.0"></script>
+  <script src="data/examiner-playbook-data.js?v=2.2.0"></script>
+  <script src="data/listening-data.js?v=2.2.0"></script>
+  <script src="data/listening-expansion.js?v=2.2.0"></script>
+  <script src="data/reading-data.js?v=2.2.0"></script>
+  <script src="data/reading-expansion.js?v=2.2.0"></script>
+  <script src="data/gym-mock-data.js?v=2.2.0"></script>
+  <script src="data/gym-mock-expansion.js?v=2.2.0"></script>
+  <script src="data/audio-timings.js?v=2.2.0"></script>
+  <script src="app.js?v=2.2.0"></script>
 </body>
 </html>

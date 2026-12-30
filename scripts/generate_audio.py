@@ -37,6 +37,7 @@ def extract_jobs() -> tuple[list[dict], list[dict]]:
     load("data/listening-data.js");
     try { load("data/listening-expansion.js"); } catch(e) {}
     try { load("data/answer-window-data.js"); } catch(e) {}
+    try { load("data/accuracy-pacing-data.js"); } catch(e) {}
     load("data/reading-data.js");
     try { load("data/reading-expansion.js"); } catch(e) {}
     load("data/gym-mock-data.js");
@@ -75,6 +76,12 @@ def extract_jobs() -> tuple[list[dict], list[dict]]:
     }
     (aw.buzzerLevels || []).forEach(function(b) { pushJob(b.audioId, b.lines); });
     (aw.bracketLevels || []).forEach(function(b) { pushJob(b.audioId, b.lines); });
+
+    var ap = window.IELTS_ACCURACY_PACING_DATA || {};
+    var lp = ap.listeningPrecision || {};
+    (lp.numbersSpelling || []).concat(lp.academicSpelling || [], lp.pluralRescue || []).forEach(function(item) {
+      pushJob(item.audioId, item.lines);
+    });
 
     var gm = window.IELTS_GYM_MOCK_DATA || {};
     var gmExp = window.IELTS_GYM_MOCK_EXPANSION || {};
