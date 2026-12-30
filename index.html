@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Decode · 雅思听读破题工坊（要领 · 精讲 · 实战 · 举一反三）</title>
+  <meta name="description" content="专注雅思听力6大题型与阅读7大题型的做题要领技巧、互动范例精讲、真题级实战演练与举一反三变式迁移训练网站。" />
+  <link rel="stylesheet" href="styles.css?v=1.0.0" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">ID</div>
+        <div>
+          <h1 class="brand-title">IELTS Decode <span>雅思听读破题工坊</span></h1>
+          <p class="brand-sub">拆解 13 类听读核心题型 · 要领技巧 → 范例精讲 → 实战演练 → 举一反三</p>
+        </div>
+      </div>
+
+      <div class="header-tools">
+        <div class="xp-pill" id="hdr-xp-pill" title="刷题、闯关、完成举一反三即可攒经验升级">
+          <span class="xp-lv" id="hdr-level-badge">Lv.1</span>
+          <div class="xp-meta">
+            <div class="xp-top-line">
+              <span class="xp-title" id="hdr-level-title">破题萌新</span>
+              <span class="xp-val" id="hdr-xp-num">0 XP</span>
+            </div>
+            <div class="mastery-mini-track"><div class="mastery-mini-fill" id="hdr-xp-bar"></div></div>
+          </div>
+        </div>
+        <div class="mastery-pill" id="hdr-mastery-pill" title="已打通的听读题型闭环数量">
+          <span class="mastery-badge" id="hdr-mastery-count">0 / 13 题型通关</span>
+          <div class="mastery-mini-track"><div class="mastery-mini-fill" id="hdr-mastery-bar"></div></div>
+        </div>
+        <div class="audio-pref-group" title="听力全局语速与互动音效设置">
+          <button type="button" class="pill-btn" id="btn-global-speed" title="点击切换听力默认播放语速">语速 1.0x</button>
+          <button type="button" class="pill-btn active" id="btn-sfx-toggle" title="开关答题叮咚与连击音效">音效 开</button>
+          <button type="button" class="pill-btn" id="btn-highlight-help" title="阅读文章内点击任意句子即可黄色高亮标记">荧光笔 开</button>
+          <button type="button" class="pill-btn pill-btn-subtle" id="btn-backup-modal" title="导出或导入你的学习进度与错题本">数据备份</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Navigation -->
+    <nav class="main-nav" role="tablist" aria-label="主导航">
+      <button type="button" class="nav-tab active" data-tab="dashboard" role="tab" aria-selected="true">
+        <span class="nav-num">01</span>
+        <span class="nav-label">总览与诊断</span>
+      </button>
+      <button type="button" class="nav-tab nav-tab-listen" data-tab="listening" role="tab" aria-selected="false">
+        <span class="nav-num">02</span>
+        <span class="nav-label">听力题型工坊</span>
+        <span class="nav-tag">6 类</span>
+      </button>
+      <button type="button" class="nav-tab nav-tab-read" data-tab="reading" role="tab" aria-selected="false">
+        <span class="nav-num">03</span>
+        <span class="nav-label">阅读题型工坊</span>
+        <span class="nav-tag">7 类</span>
+      </button>
+      <button type="button" class="nav-tab nav-tab-gym" data-tab="gym" role="tab" aria-selected="false">
+        <span class="nav-num">04</span>
+        <span class="nav-label">趣味闯关馆</span>
+        <span class="nav-tag hot">玩着学</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="mock" role="tab" aria-selected="false">
+        <span class="nav-num">05</span>
+        <span class="nav-label">限时混编冲刺</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="vault" role="tab" aria-selected="false">
+        <span class="nav-num">06</span>
+        <span class="nav-label">举一反三错题本</span>
+        <span class="nav-badge hidden" id="nav-vault-badge">0</span>
+      </button>
+    </nav>
+
+    <main class="main-content">
+      <!-- ==================== TAB 1: DASHBOARD ==================== -->
+      <section class="tab-panel active" id="tab-dashboard">
+        <div class="hero-grid">
+          <div class="card hero-card">
+            <div class="eyebrow">四步闭环破题法 · 4-STAGE MASTERY LOOP</div>
+            <h2 class="hero-heading">不再盲目刷题，<br />把每类题型学到<span>举一反三</span></h2>
+            <p class="hero-desc">
+              雅思听力和阅读本质是<strong>「信息定位 + 同义替换 + 干扰排雷」</strong>的组合游戏。
+              本工坊将听力 6 大题型与阅读 7 大题型全部拆成统一的四步通关路径：
+            </p>
+            <div class="loop-strip">
+              <div class="loop-step">
+                <span class="loop-idx">01</span>
+                <div>
+                  <strong>要领技巧</strong>
+                  <p>吃透出题逻辑、SOP 步骤与避坑雷达</p>
+                </div>
+              </div>
+              <div class="loop-step">
+                <span class="loop-idx">02</span>
+                <div>
+                  <strong>范例精讲</strong>
+                  <p>带音频/原文锚点的高亮手把手拆解</p>
+                </div>
+              </div>
+              <div class="loop-step">
+                <span class="loop-idx">03</span>
+                <div>
+                  <strong>实战练习</strong>
+                  <p>严格字数校验 + 句级依据定位解析</p>
+                </div>
+              </div>
+              <div class="loop-step loop-step-gold">
+                <span class="loop-idx">04</span>
+                <div>
+                  <strong>举一反三</strong>
+                  <p>原题换皮变式 + 跨场景迁移 + 考官视角</p>
+                </div>
+              </div>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-gold" data-jump-arcade="match">🎮 先玩 1 分钟同替连连看</button>
+              <button type="button" class="btn btn-listen" data-jump-tab="listening">🎧 听力 6 大题型 →</button>
+              <button type="button" class="btn btn-read" data-jump-tab="reading">📖 阅读 7 大题型 →</button>
+            </div>
+          </div>
+
+          <div class="card stats-card">
+            <div class="card-head-row">
+              <h3 class="card-title">我的破题进度面板</h3>
+              <span class="soft-pill" id="dash-streak-pill">今日已学 0 项</span>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-box kpi-listen">
+                <div class="kpi-val" id="kpi-listen-done">0/6</div>
+                <div class="kpi-lbl">听力题型通关</div>
+              </div>
+              <div class="kpi-box kpi-read">
+                <div class="kpi-val" id="kpi-read-done">0/7</div>
+                <div class="kpi-lbl">阅读题型通关</div>
+              </div>
+              <div class="kpi-box kpi-gold">
+                <div class="kpi-val" id="kpi-transfer-done">0</div>
+                <div class="kpi-lbl">完成举一反三变式</div>
+              </div>
+              <div class="kpi-box kpi-trap">
+                <div class="kpi-val" id="kpi-accuracy">--%</div>
+                <div class="kpi-lbl">累计实战正确率</div>
+              </div>
+            </div>
+
+            <div class="diagnostic-box">
+              <div class="diag-title">🎯 30 秒短板定位：你现在最头疼哪类情况？</div>
+              <div class="diag-chips" id="diag-chips">
+                <button type="button" class="diag-chip" data-diag="distractor">听力总被“先说后改”带跑</button>
+                <button type="button" class="diag-chip" data-diag="map">听力地图题听着就迷路</button>
+                <button type="button" class="diag-chip" data-diag="tfng">阅读 FALSE / NOT GIVEN 傻傻分不清</button>
+                <button type="button" class="diag-chip" data-diag="matching">段落匹配 / 标题题耗完所有时间</button>
+                <button type="button" class="diag-chip" data-diag="paraphrase">词都认识但看不出同义替换</button>
+              </div>
+              <div class="diag-result hidden" id="diag-result"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievements Strip -->
+        <div class="card achievements-card" style="margin-bottom:20px;">
+          <div class="card-head-row" style="margin-bottom:10px;">
+            <div>
+              <div class="eyebrow eyebrow-gold">PLAY-TO-LEARN ACHIEVEMENTS</div>
+              <h3 class="card-title">🏆 我的破题勋章墙（边玩边解锁）</h3>
+            </div>
+            <span class="soft-pill" id="dash-badge-summary">已解锁 0 / 6 枚勋章</span>
+          </div>
+          <div class="badges-grid" id="dash-badges-grid"></div>
+        </div>
+
+        <!-- Question Type Mastery Matrix -->
+        <div class="matrix-grid">
+          <div class="card">
+            <div class="card-head-row">
+              <div>
+                <div class="eyebrow eyebrow-listen">LISTENING PLAYBOOK MATRIX</div>
+                <h3 class="card-title">雅思听力 6 大核心题型图谱</h3>
+              </div>
+              <span class="muted-note">点击任意题型直接进入四步闭环</span>
+            </div>
+            <div class="type-matrix-list" id="dash-listening-matrix"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head-row">
+              <div>
+                <div class="eyebrow eyebrow-read">READING PLAYBOOK MATRIX</div>
+                <h3 class="card-title">雅思阅读 7 大核心题型图谱</h3>
+              </div>
+              <span class="muted-note">含顺序/乱序规律与推荐做题先后</span>
+            </div>
+            <div class="type-matrix-list" id="dash-reading-matrix"></div>
+          </div>
+        </div>
+
+        <!-- Exam Golden Rules & Pacing -->
+        <div class="card pacing-card">
+          <div class="card-head-row">
+            <div>
+              <div class="eyebrow">EXAM ROOM SURVIVAL GUIDE</div>
+              <h3 class="card-title">考场时间分配 &amp; 听读双科黄金铁律</h3>
+            </div>
+            <button type="button" class="pill-btn" id="btn-toggle-rules">收起 / 展开详情</button>
+          </div>
+          <div class="pacing-grid" id="exam-rules-body">
+            <div class="pacing-col pacing-listen">
+              <h4>🎧 听力 30 分钟音频 + 抄写/核验策略</h4>
+              <ul>
+                <li><strong>读题先于听音：</strong>利用每段前 30 秒只干两件事——圈<strong>字数限制</strong>与<strong>核心差异词</strong>，并预判空缺词性（名词单复数/数字/形容词）。</li>
+                <li><strong>宁漏勿恋战：</strong>哪怕漏掉一题立刻跳到下一题锚点（小标题/专有名词/转折词），绝不回想上一空导致连环雪崩。</li>
+                <li><strong>警惕“第一反应陷阱”：</strong>Part 1–3 超过 60% 的考点藏在 <code>actually / oh wait / used to / rather than</code> 之后的反转里。</li>
+                <li><strong>最后检查三件套：</strong>拼写、单复数（-s/-es）、字数是否超标（连字符词如 <code>part-time</code> 算 1 个词）。</li>
+              </ul>
+            </div>
+            <div class="pacing-col pacing-read">
+              <h4>📖 阅读 60 分钟 3 篇 × 40 题节奏策略</h4>
+              <ul>
+                <li><strong>15 - 20 - 25 分钟分配：</strong>Passage 1 务求 15 分钟内拿 11+ 分；Passage 2 用 20 分钟；留足 25 分钟啃最硬的 Passage 3。</li>
+                <li><strong>乱序题放最后做（黄金组合拳）：</strong>遇到「段落信息匹配 (Which paragraph contains)」先看一眼题干关键词，<strong>先做同篇的顺序细节题（填空/判断/单选）</strong>，读文顺手把段落匹配收掉！</li>
+                <li><strong>先题后文，切忌逐句翻译：</strong>每题只盯 1–2 个<strong>不可替换的定位锚点</strong>（大写人名/年份/数字/专有名词），找到句群后再精读前后 2 句。</li>
+                <li><strong>绝不脑补常识：</strong>雅思阅读只认原文白纸黑字——哪怕现实世界为真，原文没写就是 <code>NOT GIVEN</code>。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: LISTENING STUDIO ==================== -->
+      <section class="tab-panel" id="tab-listening">
+        <div class="studio-header studio-header-listen">
+          <div>
+            <div class="eyebrow eyebrow-listen">LISTENING QUESTION STUDIO</div>
+            <h2 class="studio-title">雅思听力 · 6 大题型破题工坊</h2>
+            <p class="studio-sub">真实英/澳/美多口音对话与学术讲座音频 · 盲听训练 + 陷阱高亮 + 举一反三变式</p>
+          </div>
+          <div class="studio-legend">
+            <span class="tag-legend tag-anchor">定位锚点</span>
+            <span class="tag-legend tag-trap">干扰陷阱</span>
+            <span class="tag-legend tag-answer">同替正解</span>
+          </div>
+        </div>
+
+        <div class="type-selector-bar" id="listening-type-bar" role="tablist" aria-label="听力题型选择"></div>
+
+        <div class="stage-bar" id="listening-stage-bar">
+          <button type="button" class="stage-pill active" data-stage="playbook">
+            <span class="stage-num">1</span> 要领技巧
+          </button>
+          <button type="button" class="stage-pill" data-stage="lesson">
+            <span class="stage-num">2</span> 范例精讲
+          </button>
+          <button type="button" class="stage-pill" data-stage="practice">
+            <span class="stage-num">3</span> 实战练习
+          </button>
+          <button type="button" class="stage-pill stage-pill-gold" data-stage="transfer">
+            <span class="stage-num">4</span> 举一反三
+          </button>
+        </div>
+
+        <div id="listening-stage-content" class="stage-content"></div>
+      </section>
+
+      <!-- ==================== TAB 3: READING STUDIO ==================== -->
+      <section class="tab-panel" id="tab-reading">
+        <div class="studio-header studio-header-read">
+          <div>
+            <div class="eyebrow eyebrow-read">READING QUESTION STUDIO</div>
+            <h2 class="studio-title">雅思阅读 · 7 大题型破题工坊</h2>
+            <p class="studio-sub">仿真机考左右分屏 · 点击原文句子可黄色高亮标记 · 一键回溯原文依据与同替桥梁</p>
+          </div>
+          <div class="studio-legend">
+            <span class="tag-legend tag-evidence">原文依据</span>
+            <span class="tag-legend tag-paraphrase">同替桥梁</span>
+            <span class="tag-legend tag-user-hl">点击句子自标高亮</span>
+          </div>
+        </div>
+
+        <div class="type-selector-bar" id="reading-type-bar" role="tablist" aria-label="阅读题型选择"></div>
+
+        <div class="stage-bar" id="reading-stage-bar">
+          <button type="button" class="stage-pill active" data-stage="playbook">
+            <span class="stage-num">1</span> 要领技巧
+          </button>
+          <button type="button" class="stage-pill" data-stage="lesson">
+            <span class="stage-num">2</span> 范例精讲
+          </button>
+          <button type="button" class="stage-pill" data-stage="practice">
+            <span class="stage-num">3</span> 实战练习
+          </button>
+          <button type="button" class="stage-pill stage-pill-gold" data-stage="transfer">
+            <span class="stage-num">4</span> 举一反三
+          </button>
+        </div>
+
+        <div id="reading-stage-content" class="stage-content"></div>
+      </section>
+
+      <!-- ==================== TAB 4: ARCADE & PARAPHRASE GYM ==================== -->
+      <section class="tab-panel" id="tab-gym">
+        <div class="studio-header studio-header-gym">
+          <div>
+            <div class="eyebrow eyebrow-gold">PLAY-TO-LEARN ARCADE &amp; TRAP GYM</div>
+            <h2 class="studio-title">趣味闯关 &amp; 同替陷阱特训馆</h2>
+            <p class="studio-sub">把枯燥背词和排雷变成停不下来的小游戏——边攒连击 XP、边把雅思 80% 的核心套路刻进肌肉记忆</p>
+          </div>
+        </div>
+
+        <div class="subtab-bar" id="gym-subtab-bar">
+          <button type="button" class="subtab-btn active" data-gym="match">🎮 同替连连看（12关闯关）</button>
+          <button type="button" class="subtab-btn" data-gym="blitz">⚡ 陷阱闪电排雷（16题快打）</button>
+          <button type="button" class="subtab-btn" data-gym="distractor">💣 听力实听拆弹（12段真音）</button>
+          <button type="button" class="subtab-btn" data-gym="tfng">⚖️ T/F/NG 极限沙盒（12题）</button>
+          <button type="button" class="subtab-btn" data-gym="paraphrase">🔁 60组同替速查库</button>
+        </div>
+
+        <div id="gym-content"></div>
+      </section>
+
+      <!-- ==================== TAB 5: TIMED MINI-MOCK ==================== -->
+      <section class="tab-panel" id="tab-mock">
+        <div class="studio-header">
+          <div>
+            <div class="eyebrow">MIXED-TYPE TIMED SPRINT</div>
+            <h2 class="studio-title">考场混合题型 · 限时模考冲刺</h2>
+            <p class="studio-sub">真实考试从不单考一种题型——在这里用综合套题检验你的题型组合拳与时间分配</p>
+          </div>
+        </div>
+
+        <div class="subtab-bar" id="mock-subtab-bar">
+          <button type="button" class="subtab-btn active" data-mock="listening-mock">🎧 听力混合实战（10 题 · 填空+单选+配对）</button>
+          <button type="button" class="subtab-btn" data-mock="reading-mock">📖 阅读混合实战（10 题 · 判断+摘要+人名+单选）</button>
+        </div>
+
+        <div id="mock-content"></div>
+      </section>
+
+      <!-- ==================== TAB 6: TRANSFER & MISTAKE VAULT ==================== -->
+      <section class="tab-panel" id="tab-vault">
+        <div class="studio-header">
+          <div>
+            <div class="eyebrow eyebrow-trap">ERROR PATTERNS &amp; TRANSFER VAULT</div>
+            <h2 class="studio-title">举一反三错题母题本</h2>
+            <p class="studio-sub">不按时间堆垃圾，而是按「题型 + 踩坑陷阱类型」自动聚类，让你看清自己反复掉进同一个坑的规律</p>
+          </div>
+          <div class="vault-header-actions">
+            <button type="button" class="btn btn-ghost" id="btn-export-vault">导出错题复盘 (JSON)</button>
+            <button type="button" class="btn btn-danger-ghost" id="btn-clear-resolved">清理已掌握错题</button>
+          </div>
+        </div>
+
+        <div id="vault-content"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>IELTS Decode · 雅思听读破题工坊 · 专为题型精学与举一反三打造 · 本地自动保存学习记录</p>
+    </footer>
+  </div>
+
+  <!-- Backup / Restore Modal -->
+  <div class="modal-backdrop hidden" id="backup-modal" role="dialog" aria-modal="true" aria-labelledby="backup-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="backup-modal-title">学习进度与错题本备份</h3>
+        <button type="button" class="icon-close" id="btn-close-backup" aria-label="关闭">×</button>
+      </div>
+      <p class="modal-desc">你的做题记录、已掌握题型、阅读高亮与举一反三错题本均保存在当前浏览器本地。可随时导出备份文件或导入恢复。</p>
+      <div class="modal-actions-row">
+        <button type="button" class="btn btn-primary" id="btn-download-backup">下载 JSON 备份</button>
+        <label class="btn btn-ghost file-upload-btn">
+          导入 JSON 恢复
+          <input type="file" id="input-import-backup" accept="application/json" hidden />
+        </label>
+        <button type="button" class="btn btn-danger-ghost" id="btn-reset-all">重置全部进度</button>
+      </div>
+      <div class="modal-msg" id="backup-modal-msg"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="app-toast" role="status" aria-live="polite"></div>
+
+  <!-- Data & Application Scripts -->
+  <script src="data/listening-data.js?v=1.0.0"></script>
+  <script src="data/reading-data.js?v=1.0.0"></script>
+  <script src="data/gym-mock-data.js?v=1.0.0"></script>
+  <script src="app.js?v=1.0.0"></script>
+</body>
+</html>
