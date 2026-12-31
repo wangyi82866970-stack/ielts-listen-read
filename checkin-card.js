@@ -45,6 +45,7 @@
     const gStats = st.gymStats || {};
     const pStats = st.proStats || {};
     const eStats = st.examinerStats || {};
+    const aStats = st.assocStats || {};
     const totalDrillsCleared =
       Object.values(gStats.buzzerSolved || {}).filter(x => x && x.verdict === 'perfect').length +
       Object.values(gStats.bracketSolved || {}).filter(x => x && x.zoneOk && x.wordOk).length +
@@ -52,7 +53,10 @@
       Object.values(gStats.blitzSolved || {}).filter(x => x && x.correct).length +
       Object.values(pStats.scanSolved || {}).filter(x => x && x.ok).length +
       Object.values(eStats.predictSolved || {}).filter(x => x && x.ok).length +
-      Object.values(eStats.roleplaySolved || {}).filter(x => x && x.ok).length;
+      Object.values(eStats.roleplaySolved || {}).filter(x => x && x.ok).length +
+      Object.values(aStats.radarSolved || {}).filter(x => x && x.ok).length +
+      Object.values(aStats.earSolved || {}).filter(x => x && x.ok).length +
+      Object.values(aStats.readSolved || {}).filter(x => x && x.bridgeOk).length;
 
     const badgesList = App.BADGES || [];
     const badgesUnlocked = badgesList.filter(b => st.badgesUnlocked && st.badgesUnlocked[b.id]).length;

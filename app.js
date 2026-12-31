@@ -59,10 +59,10 @@
       ]
     },
     paraphrase: {
-      text: '考官绝不用原词送分！玩「同替连连看（30 关 · 150 组剑雅核心同替）」搭配全英音真实 MP3 朗读，把同义替换练成条件反射！',
+      text: '不论什么题型，看到词脑子里没有「关联辐射网」就会在考场卡壳！直接进入全新王牌板块「07 · 词汇关联同替脑」——吃透 7 大变形心法 + 24 组高频词辐射网，再刷 3 秒雷达发散、16 段听觉同替真音与 16 关阅读语境破译！',
       actions: [
-        { label: '🎮 开玩 30 关同替连连看', tab: 'gym', gymSub: 'match' },
-        { label: '📚 刷 24 题核心概念随堂测', tab: 'gym', gymSub: 'concepts' }
+        { label: '🧠 直达 07 词汇关联同替脑', tab: 'assoc', assocSub: 'engines' },
+        { label: '⚡ 玩 18 关 3秒词汇关联雷达', tab: 'assoc', assocSub: 'radar' }
       ]
     }
   };
@@ -154,6 +154,7 @@
       activeGymSub: 'buzzer',
       activeMockSub: 'listen-precision',
       activeExaminerSub: 'habits',
+      activeAssocSub: 'engines',
       activeListeningMockIdx: 0,
       activeReadingMockIdx: 0,
       playbackSpeed: 1.0,
@@ -211,6 +212,21 @@
         predictSolved: {},
         roleplaySolved: {}
       },
+      assocStats: {
+        engineMicroSolved: {},
+        hubDomain: '全部',
+        hubSearch: '',
+        hubBlind: false,
+        hubMastered: {},
+        radarIdx: 0,
+        radarSelected: {},
+        radarSolved: {},
+        earIdx: 0,
+        earSolved: {},
+        readIdx: 0,
+        readPickedSent: {},
+        readSolved: {}
+      },
       studentName: '',
       dailyLogs: {},
       checkedInDates: {},
@@ -259,6 +275,7 @@
       const baseGym = Object.assign({}, base.gymStats);
       const basePro = Object.assign({}, base.proStats);
       const baseEx = Object.assign({}, base.examinerStats);
+      const baseAssoc = Object.assign({}, base.assocStats);
       const merged = Object.assign(base, parsed);
       merged.gymStats = Object.assign(baseGym, parsed.gymStats || {});
       merged.gymStats.buzzerSolved = merged.gymStats.buzzerSolved || {};
@@ -278,6 +295,14 @@
       merged.examinerStats = Object.assign(baseEx, parsed.examinerStats || {});
       merged.examinerStats.predictSolved = merged.examinerStats.predictSolved || {};
       merged.examinerStats.roleplaySolved = merged.examinerStats.roleplaySolved || {};
+      merged.assocStats = Object.assign(baseAssoc, parsed.assocStats || {});
+      merged.assocStats.engineMicroSolved = merged.assocStats.engineMicroSolved || {};
+      merged.assocStats.hubMastered = merged.assocStats.hubMastered || {};
+      merged.assocStats.radarSelected = merged.assocStats.radarSelected || {};
+      merged.assocStats.radarSolved = merged.assocStats.radarSolved || {};
+      merged.assocStats.earSolved = merged.assocStats.earSolved || {};
+      merged.assocStats.readPickedSent = merged.assocStats.readPickedSent || {};
+      merged.assocStats.readSolved = merged.assocStats.readSolved || {};
       merged.activeListeningSetIdx = merged.activeListeningSetIdx || {};
       merged.activeReadingSetIdx = merged.activeReadingSetIdx || {};
       merged.conceptDrillAnswers = merged.conceptDrillAnswers || {};
@@ -497,6 +522,17 @@
     if (tab === 'examiner') {
       const subMap = { predict: '考官出题圣经·考前预判命中', roleplay: '模拟考官出题挑战通关' };
       return { category: 'accuracy', highlight: subMap[state.activeExaminerSub] || '考官出题规律精学' };
+    }
+    if (tab === 'assoc') {
+      const subMap = {
+        engines: '词汇关联脑·7大心法通关',
+        hubs: '高频词辐射思维网掌握',
+        radar: '3秒词汇关联雷达满分命中',
+        ear: '听觉同替耳朵雷达精准破译',
+        'read-hunt': '阅读语境同替破译通关'
+      };
+      const cat = state.activeAssocSub === 'ear' ? 'listen' : (state.activeAssocSub === 'read-hunt' ? 'read' : 'accuracy');
+      return { category: cat, highlight: subMap[state.activeAssocSub] || '词汇关联与同替特训' };
     }
     if (tab === 'vault') {
       return { category: 'mockVault', highlight: '错题母题本复盘攻克' };
@@ -4097,6 +4133,14 @@
     setSubText('#mock-subtab-bar [data-mock="read-scanner"]', `🎯 阅读20秒极速扫读（${(ap.readingScanner || []).length}关）`);
     setSubText('#examiner-subtab-bar [data-examiner="predict"]', `🔮 考前盲猜预判实战（${(ep.preflightPredictors || []).length}关）`);
     setSubText('#examiner-subtab-bar [data-examiner="roleplay"]', `🎭 今天我当雅思出题考官（${(ep.beTheExaminer || []).length}关）`);
+
+    const af = window.IELTS_ASSOC_FRAMEWORKS || {};
+    const ad = window.IELTS_ASSOC_DRILLS || {};
+    setSubText('#assoc-subtab-bar [data-assoc="engines"]', `🧭 ${(af.engines || []).length}大关联同替心法（含微测）`);
+    setSubText('#assoc-subtab-bar [data-assoc="hubs"]', `🕸️ ${(af.hubs || []).length}组高频词辐射网（真音）`);
+    setSubText('#assoc-subtab-bar [data-assoc="radar"]', `⚡ 3秒关联雷达发散（${(ad.radarLevels || []).length}关）`);
+    setSubText('#assoc-subtab-bar [data-assoc="ear"]', `🎧 听觉同替耳朵雷达（${(ad.earDrills || []).length}段真音）`);
+    setSubText('#assoc-subtab-bar [data-assoc="read-hunt"]', `📖 阅读语境同替破译（${(ad.readingHunters || []).length}关）`);
   }
 
   function renderWeeklyBanner() {
@@ -4379,6 +4423,660 @@
     }
   }
 
+  /* ==================== TAB 7: LEXICAL ASSOCIATION & PARAPHRASE RADAR ==================== */
+  function renderAssocLab() {
+    stopAllAudio();
+    stopAllTimers();
+    const af = window.IELTS_ASSOC_FRAMEWORKS || {};
+    const ad = window.IELTS_ASSOC_DRILLS || {};
+    const as = state.assocStats;
+    const sub = state.activeAssocSub || 'engines';
+
+    document.querySelectorAll('#assoc-subtab-bar .subtab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.assoc === sub);
+    });
+    const container = document.getElementById('assoc-content');
+    if (!container) return;
+
+    /* ---------- SUB 1: 7 UNIVERSAL ASSOCIATION & PARAPHRASE ENGINES ---------- */
+    if (sub === 'engines') {
+      const engines = af.engines || [];
+      const solved = as.engineMicroSolved || {};
+      const okCount = engines.filter(e => solved[e.id] && solved[e.id].ok).length;
+      container.innerHTML = `
+        <div class="assoc-hero-banner">
+          <div class="eyebrow eyebrow-assoc">7 COGNITIVE LEAPS BEHIND 85% OF IELTS ANSWERS</div>
+          <h3>🧭 看见任何题干词，大脑立刻发射的 7 条关联同替雷达（已通关微测 ${okCount} / ${engines.length}）</h3>
+          <p>雅思听读从不考死背近义词表，而是考这 7 种固定的思维转换：只要练熟这 7 条通道，填空、判断、选择、匹配和标题题都能瞬间一眼看穿！</p>
+        </div>
+        <div class="assoc-engines-list">
+          ${engines.map(eng => {
+            const mRes = solved[eng.id] || null;
+            const drill = eng.microDrill;
+            return `
+              <div class="card assoc-engine-card">
+                <div class="card-head-row" style="margin-bottom:8px;">
+                  <div>
+                    <span class="assoc-num-pill">心法 0${eng.num}</span>
+                    <strong style="font-size:16.5px;margin-left:7px;">${escapeHtml(eng.title)}</strong>
+                    <span class="en-sub" style="margin-left:6px;">${escapeHtml(eng.enTitle)}</span>
+                  </div>
+                  <span class="soft-pill" style="background:var(--assoc-soft);color:var(--assoc);">${escapeHtml(eng.badge)}</span>
+                </div>
+                <div class="assoc-mantra-box">💡 核心口诀：${escapeHtml(eng.mantra)}</div>
+                <p style="margin:8px 0;font-size:13.6px;color:var(--ink-2);line-height:1.65;">${escapeHtml(eng.plainExplain)}</p>
+                <div class="muted-note" style="margin-bottom:10px;">⚡ <strong>考场触发条件：</strong>${escapeHtml(eng.examTrigger)}</div>
+
+                <div class="assoc-ex-grid">
+                  ${(eng.examples || []).map(ex => `
+                    <div class="assoc-ex-tile">
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+                        <span class="matrix-code ${ex.skill === '听力' ? 'matrix-code-listen' : 'matrix-code-read'}">${escapeHtml(ex.skill)}</span>
+                        <span style="font-size:11.5px;color:var(--ink-3);font-weight:700;">真题变形拆解</span>
+                      </div>
+                      <div class="paraphrase-bridge" style="margin:0 0 6px;">
+                        <span class="pb-term">${escapeHtml(ex.stemWord)}</span>
+                        <span class="pb-arrow">⇄</span>
+                        <span class="pb-term" style="background:#e8f6f2;color:#115e4e;border-color:#9dd6c5;">${escapeHtml(ex.disguisedAs)}</span>
+                      </div>
+                      <div style="font-family:var(--font-serif);font-size:13px;color:var(--ink);margin-bottom:4px;">“${escapeHtml(ex.snippet)}”</div>
+                      <div style="font-size:12.2px;color:var(--ink-2);">🎯 ${escapeHtml(ex.why)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                ${drill ? `
+                  <div class="micro-drill-box" style="margin-top:12px;">
+                    <div class="micro-drill-q">⚡ 随堂秒懂微测：${escapeHtml(drill.q)}</div>
+                    <div class="micro-drill-opts">
+                      ${drill.options.map((opt, idx) => {
+                        let cls = '';
+                        if (mRes) {
+                          if (idx === drill.answerIndex) cls = 'is-right';
+                          else if (idx === mRes.picked) cls = 'is-wrong';
+                        }
+                        return `<button type="button" class="micro-opt-btn ${cls}" data-ae-id="${escapeHtml(eng.id)}" data-ae-opt="${idx}">${escapeHtml(opt)}</button>`;
+                      }).join('')}
+                    </div>
+                    ${mRes ? `<div style="margin-top:8px;font-size:12.6px;font-weight:700;color:${mRes.ok ? 'var(--green)' : 'var(--accent)'};">${mRes.ok ? '✅ 思维打通！（+10 XP）' : '💡 拆解思路：'}${escapeHtml(drill.why)}</div>` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      container.querySelectorAll('[data-ae-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const eng = engines.find(x => x.id === btn.dataset.aeId);
+          if (!eng || !eng.microDrill) return;
+          const picked = parseInt(btn.dataset.aeOpt, 10);
+          const ok = picked === eng.microDrill.answerIndex;
+          const first = !as.engineMicroSolved[eng.id];
+          as.engineMicroSolved[eng.id] = { picked, ok };
+          if (ok) playSfxCorrect(2); else playSfxWrong();
+          recordActivity(first && ok ? 10 : 0);
+          renderAssocLab();
+        });
+      });
+
+    /* ---------- SUB 2: 24 HIGH-FREQUENCY HUB WORD RADIATION WEBS ---------- */
+    } else if (sub === 'hubs') {
+      const hubs = af.hubs || [];
+      const domains = ['全部'].concat(Array.from(new Set(hubs.map(h => h.domain))));
+      const curDom = as.hubDomain || '全部';
+      const search = (as.hubSearch || '').trim().toLowerCase();
+      const blind = Boolean(as.hubBlind);
+      const masteredMap = as.hubMastered || {};
+      const masteredCount = hubs.filter(h => masteredMap[h.id]).length;
+
+      const filtered = hubs.filter(h => {
+        if (curDom !== '全部' && h.domain !== curDom) return false;
+        if (search) {
+          const blob = `${h.hubWord} ${h.zhCore} ${h.domain} ${(h.rays.synonyms || []).join(' ')} ${(h.rays.morphs || []).join(' ')} ${(h.rays.concrete || []).join(' ')} ${(h.rays.flips || []).join(' ')}`.toLowerCase();
+          if (!blob.includes(search)) return false;
+        }
+        return true;
+      });
+
+      container.innerHTML = `
+        <div class="assoc-hero-banner">
+          <div class="eyebrow eyebrow-assoc">24 CORE CONCEPT RADIATION WEBS · 听读通用词汇关联辐射图</div>
+          <h3>🕸️ 24 组剑雅高频核心词辐射思维网（已吃透 ${masteredCount} / ${hubs.length} 组）</h3>
+          <p>每个高频概念向外发射 5 条雷达线：<strong>直替近义 · 词性变形 · 下义具象 · 正话反说/绕口定义 · 高危伪装陷阱</strong>。可开启「🧠 盲猜自测遮罩」练看到中心词先自己脑内发射，再点开核对！</p>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <div class="filter-pills">
+              ${domains.map(d => `<button type="button" class="pill-btn ${curDom === d ? 'active' : ''}" data-hub-dom="${escapeHtml(d)}">${escapeHtml(d)}</button>`).join('')}
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input type="text" class="search-input" id="hub-search-input" value="${escapeHtml(as.hubSearch || '')}" placeholder="搜索核心词或任意关联词..." />
+              <button type="button" class="pill-btn ${blind ? 'active' : ''}" id="btn-hub-blind">${blind ? '🧠 盲猜自测遮罩 开（点分支揭晓）' : '🧠 开启盲猜自测遮罩'}</button>
+            </div>
+          </div>
+          <div class="muted-note" style="margin-bottom:14px;">共展示 ${filtered.length} / ${hubs.length} 组辐射网 · 每组支持真实英音 MP3 一键听全组关联词</div>
+
+          <div class="hub-grid">
+            ${filtered.map(h => {
+              const isDone = Boolean(masteredMap[h.id]);
+              return `
+                <div class="hub-card ${isDone ? 'hub-mastered' : ''}">
+                  <div class="hub-top-bar">
+                    <div>
+                      <span class="soft-pill" style="background:var(--assoc-soft);color:var(--assoc);">${escapeHtml(h.domain)}</span>
+                      <div class="hub-center-word">${escapeHtml(h.hubWord)} <span class="hub-zh">${escapeHtml(h.zhCore)}</span></div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button type="button" class="line-play-btn" data-play-para-id="${escapeHtml(h.id)}" data-play-para-text="${escapeHtml(h.audioText || h.hubWord)}">🔊 英音听全组</button>
+                      <button type="button" class="pill-btn ${isDone ? 'active' : ''}" data-hub-master="${escapeHtml(h.id)}">${isDone ? '✓ 已吃透' : '标记吃透 (+8 XP)'}</button>
+                    </div>
+                  </div>
+
+                  <div class="hub-tip-line">🧭 考场发射提醒：${escapeHtml(h.examTip)}</div>
+
+                  <div class="hub-rays-grid">
+                    <div class="hub-ray ray-syn ${blind ? 'ray-blind' : ''}" data-unmask-ray>
+                      <div class="ray-head">🔵 直替近义 (Synonyms)</div>
+                      <div class="ray-chips">${(h.rays.synonyms || []).map(x => `<span class="ray-chip">${escapeHtml(x)}</span>`).join('')}</div>
+                    </div>
+                    <div class="hub-ray ray-morph ${blind ? 'ray-blind' : ''}" data-unmask-ray>
+                      <div class="ray-head">🟢 词性变形 (Word-Class Morphs)</div>
+                      <div class="ray-chips">${(h.rays.morphs || []).map(x => `<span class="ray-chip">${escapeHtml(x)}</span>`).join('')}</div>
+                    </div>
+                    <div class="hub-ray ray-conc ${blind ? 'ray-blind' : ''}" data-unmask-ray>
+                      <div class="ray-head">🟠 下义具象 (Concrete Examples)</div>
+                      <div class="ray-chips">${(h.rays.concrete || []).map(x => `<span class="ray-chip">${escapeHtml(x)}</span>`).join('')}</div>
+                    </div>
+                    <div class="hub-ray ray-flip ${blind ? 'ray-blind' : ''}" data-unmask-ray>
+                      <div class="ray-head">🟣 反说 / 绕口定义 (Flips &amp; Definitions)</div>
+                      <div class="ray-chips">${(h.rays.flips || []).map(x => `<span class="ray-chip">${escapeHtml(x)}</span>`).join('')}</div>
+                    </div>
+                    <div class="hub-ray ray-trap ${blind ? 'ray-blind' : ''}" data-unmask-ray>
+                      <div class="ray-head">🔴 高危伪装陷阱 (Fake Twin Traps)</div>
+                      <div class="ray-chips">${(h.rays.traps || []).map(x => `<span class="ray-chip ray-chip-trap">${escapeHtml(x)}</span>`).join('')}</div>
+                    </div>
+                  </div>
+
+                  ${h.dualExamples ? `
+                    <div class="hub-dual-examples">
+                      <div class="hub-dual-box">
+                        <span class="matrix-code matrix-code-listen">🎧 听力真题考法</span>
+                        <div class="hub-dual-stem"><strong>题干：</strong>${escapeHtml(h.dualExamples.listening.stem)}</div>
+                        <div class="hub-dual-src"><strong>录音：</strong>${escapeHtml(h.dualExamples.listening.audio)}</div>
+                        <div class="hub-dual-bridge">⇄ ${escapeHtml(h.dualExamples.listening.bridge)}</div>
+                      </div>
+                      <div class="hub-dual-box">
+                        <span class="matrix-code matrix-code-read">📖 阅读真题考法</span>
+                        <div class="hub-dual-stem"><strong>题干：</strong>${escapeHtml(h.dualExamples.reading.stem)}</div>
+                        <div class="hub-dual-src"><strong>原文：</strong>${escapeHtml(h.dualExamples.reading.passage)}</div>
+                        <div class="hub-dual-bridge">⇄ ${escapeHtml(h.dualExamples.reading.bridge)}</div>
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+
+      bindAudioPlayers(container);
+      container.querySelectorAll('[data-hub-dom]').forEach(btn => btn.addEventListener('click', () => {
+        as.hubDomain = btn.dataset.hubDom; saveState(); renderAssocLab();
+      }));
+      const sInp = container.querySelector('#hub-search-input');
+      if (sInp) sInp.addEventListener('input', () => { as.hubSearch = sInp.value; saveState(); renderAssocLab(); });
+      const bBtn = container.querySelector('#btn-hub-blind');
+      if (bBtn) bBtn.addEventListener('click', () => { as.hubBlind = !as.hubBlind; saveState(); renderAssocLab(); });
+      container.querySelectorAll('[data-unmask-ray]').forEach(el => {
+        el.addEventListener('click', () => el.classList.remove('ray-blind'));
+      });
+      container.querySelectorAll('[data-hub-master]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const hid = btn.dataset.hubMaster;
+          const was = Boolean(as.hubMastered[hid]);
+          if (was) { delete as.hubMastered[hid]; saveState(); }
+          else { as.hubMastered[hid] = true; playSfxCorrect(2); recordActivity(8); }
+          renderAssocLab();
+        });
+      });
+
+    /* ---------- SUB 3: 3-SECOND RAPID LEXICAL ASSOCIATION RADAR (18 LEVELS) ---------- */
+    } else if (sub === 'radar') {
+      const levels = ad.radarLevels || [];
+      if (!levels.length) { container.innerHTML = '<div class="card">雷达题库加载中...</div>'; return; }
+      const idx = Math.min(levels.length - 1, Math.max(0, as.radarIdx || 0));
+      const lv = levels[idx];
+      const pickedArr = as.radarSelected[lv.id] || [];
+      const res = as.radarSolved[lv.id] || null;
+      const clearedCount = Object.values(as.radarSolved || {}).filter(x => x && x.ok).length;
+
+      container.innerHTML = `
+        <div class="arcade-hud">
+          <div>
+            <strong style="font-size:16px;">⚡ 3 秒词汇关联极速发散雷达（第 ${idx + 1} / ${levels.length} 关）</strong>
+            <div style="font-size:12.5px;color:#cbd5e1;margin-top:2px;">模拟考场看到题干词的黄金 3 秒：从 6 个候选表达中精准锁出 <strong>4 个真正同替/关联项</strong>，避开 2 个形近/跑偏伪陷阱！</div>
+          </div>
+          <div class="hud-stats">
+            <span class="hud-chip">满分精准锁定：${clearedCount} / ${levels.length}</span>
+            <button type="button" class="audio-mini-btn" id="btn-ar-prev">◀ 上一关</button>
+            <button type="button" class="audio-mini-btn" id="btn-ar-next">下一关 ▶</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head-row" style="margin-bottom:10px;">
+            <div>
+              <span class="matrix-code matrix-code-read">${escapeHtml(lv.questionType)}</span>
+              <span class="soft-pill" style="margin-left:6px;background:var(--assoc-soft);color:var(--assoc);">${escapeHtml(lv.skill)}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="soft-pill" id="ar-timer-pill" style="background:#1b2430;color:#ffd98a;font-family:var(--font-mono);">⏱️ 目标 ${lv.timeSec || 12}s</span>
+              <span class="soft-pill" style="background:var(--gold-soft);color:var(--gold);">已选 ${pickedArr.length} / 4</span>
+            </div>
+          </div>
+
+          <div class="radar-stem-stage">
+            <div class="buzzer-stem-label">👁️ 考场题干聚焦（盯着高亮词，立刻在大脑发射 4 条关联线！）</div>
+            <div class="radar-stem-text">
+              ${escapeHtml(lv.stemBefore)}<mark class="radar-target-mark">${escapeHtml(lv.targetPhrase)}</mark>${escapeHtml(lv.stemAfter)}
+            </div>
+            <div class="muted-note" style="margin-top:6px;">核心词义：<strong>${escapeHtml(lv.zhMeaning)}</strong></div>
+          </div>
+
+          <div class="radar-timer-track"><div class="radar-timer-fill" id="ar-timer-bar" style="width:100%;"></div></div>
+
+          <div class="radar-candidates-grid">
+            ${lv.candidates.map(c => {
+              const isPicked = pickedArr.includes(c.id);
+              let cls = isPicked ? 'selected' : '';
+              let badgeHtml = '';
+              if (res) {
+                if (c.isMatch && isPicked) cls = 'hit-ok';
+                else if (c.isMatch && !isPicked) cls = 'hit-missed';
+                else if (!c.isMatch && isPicked) cls = 'hit-decoy';
+                else cls = 'hit-safe';
+                badgeHtml = `<span class="radar-dim-badge ${c.isMatch ? 'dim-true' : 'dim-false'}">${c.isMatch ? '✅ ' : '💣 '}${escapeHtml(c.dim)}</span>`;
+              }
+              return `
+                <button type="button" class="radar-cand-btn ${cls}" data-ar-cand="${escapeHtml(c.id)}" ${res ? 'disabled' : ''}>
+                  <div class="radar-cand-top">
+                    <span class="radar-cand-text">${escapeHtml(c.text)}</span>
+                    ${badgeHtml}
+                  </div>
+                  ${res ? `<div class="radar-cand-reason">${escapeHtml(c.reason)}</div>` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="practice-submit-bar">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-assoc" id="btn-ar-submit" ${res ? 'disabled' : ''}>🎯 发射雷达核验（已锁 ${pickedArr.length}/4）</button>
+              <button type="button" class="btn btn-ghost" id="btn-ar-reset">重玩本关</button>
+            </div>
+            <button type="button" class="btn btn-gold" id="btn-ar-next-main">${idx < levels.length - 1 ? '下一关极速发散 →' : '回到第 1 关 ↺'}</button>
+          </div>
+
+          ${res ? `
+            <div class="q-feedback" style="margin-top:12px;">
+              <div class="q-fb-head">
+                <span class="${res.ok ? 'fb-status-ok' : 'fb-status-no'}" style="font-size:15px;">
+                  ${res.ok ? `🎯 完美锁定 4/4 真关联，0 误触伪陷阱！（用时 ${res.elapsedSec}s · +20 XP）` : `📊 命中 ${res.trueHits}/4 真关联，误触 ${res.decoyHits} 个伪陷阱（绿色边框是漏掉的真关联，红框是考官钓鱼词）`}
+                </span>
+              </div>
+              ${lv.realExamVerify ? `
+                <div style="margin-top:8px;padding:11px 13px;border-radius:10px;background:var(--surface-tint);border:1px solid var(--border);">
+                  <div style="font-size:11.8px;font-weight:800;color:var(--assoc);margin-bottom:3px;">🏛️ 真实考场原句印证</div>
+                  <div style="font-family:var(--font-serif);font-size:14.2px;color:var(--ink);">${escapeHtml(lv.realExamVerify.sentence)}</div>
+                  <div style="font-size:12.6px;color:var(--ink-2);margin-top:3px;">${escapeHtml(lv.realExamVerify.zh)}</div>
+                  <div style="font-size:12.6px;color:var(--gold);font-weight:700;margin-top:5px;">💡 提分心法：${escapeHtml(lv.realExamVerify.takeaway)}</div>
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      let startMs = Date.now();
+      const limitSec = lv.timeSec || 12;
+      if (!res) {
+        const bar = container.querySelector('#ar-timer-bar');
+        const pill = container.querySelector('#ar-timer-pill');
+        activeTimers.assocRadar = setInterval(() => {
+          const elap = (Date.now() - startMs) / 1000;
+          const rem = Math.max(0, limitSec - elap);
+          if (bar) {
+            const pct = Math.max(0, (rem / limitSec) * 100);
+            bar.style.width = `${pct}%`;
+            bar.style.background = pct > 45 ? 'var(--assoc)' : (pct > 20 ? 'var(--gold)' : 'var(--red)');
+          }
+          if (pill) pill.textContent = rem > 0 ? `⏱️ 剩余 ${rem.toFixed(1)}s` : '⏱️ 超时·稳准优先';
+        }, 120);
+      }
+
+      container.querySelectorAll('[data-ar-cand]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.dataset.arCand;
+          const cur = (as.radarSelected[lv.id] || []).slice();
+          const pos = cur.indexOf(cid);
+          if (pos >= 0) cur.splice(pos, 1);
+          else if (cur.length < 4) cur.push(cid);
+          else { showToast('每关恰好有 4 个真关联项，取消一个再换选哦！'); return; }
+          playTone(540 + cur.length * 40, 0.05, 'sine', 0.06, 0);
+          as.radarSelected[lv.id] = cur;
+          // Update button state & counter without restarting countdown timer
+          container.querySelectorAll('[data-ar-cand]').forEach(b => b.classList.toggle('selected', cur.includes(b.dataset.arCand)));
+          const subBtn = container.querySelector('#btn-ar-submit');
+          if (subBtn) subBtn.textContent = `🎯 发射雷达核验（已锁 ${cur.length}/4）`;
+          const countPill = container.querySelector('.card-head-row .soft-pill:last-child');
+          if (countPill) countPill.textContent = `已选 ${cur.length} / 4`;
+          saveState();
+        });
+      });
+
+      const subBtn = container.querySelector('#btn-ar-submit');
+      if (subBtn) subBtn.addEventListener('click', () => {
+        const cur = as.radarSelected[lv.id] || [];
+        if (cur.length < 4) { showToast(`请先选满 4 个关联表达（当前已选 ${cur.length}/4）！`); return; }
+        stopAllTimers();
+        const trueHits = lv.candidates.filter(c => c.isMatch && cur.includes(c.id)).length;
+        const decoyHits = lv.candidates.filter(c => !c.isMatch && cur.includes(c.id)).length;
+        const ok = trueHits === 4 && decoyHits === 0;
+        const elapsedSec = Math.max(1, Math.round((Date.now() - startMs) / 100) / 10);
+        const first = !as.radarSolved[lv.id];
+        as.radarSolved[lv.id] = { ok, trueHits, decoyHits, elapsedSec };
+        if (ok) { playSfxFanfare(); recordActivity(first ? 20 : 0); }
+        else { playSfxWrong(); recordActivity(first ? 5 : 0); }
+        renderAssocLab();
+      });
+
+      container.querySelector('#btn-ar-reset').addEventListener('click', () => {
+        delete as.radarSolved[lv.id];
+        delete as.radarSelected[lv.id];
+        saveState();
+        renderAssocLab();
+      });
+
+      const goLv = (n) => {
+        stopAllTimers();
+        as.radarIdx = ((n % levels.length) + levels.length) % levels.length;
+        saveState();
+        renderAssocLab();
+      };
+      container.querySelector('#btn-ar-prev').addEventListener('click', () => goLv(idx - 1));
+      container.querySelector('#btn-ar-next').addEventListener('click', () => goLv(idx + 1));
+      container.querySelector('#btn-ar-next-main').addEventListener('click', () => goLv(idx + 1));
+
+    /* ---------- SUB 4: EAR-PARAPHRASE LISTENING RADAR (16 REAL MP3 CLIPS) ---------- */
+    } else if (sub === 'ear') {
+      const drills = ad.earDrills || [];
+      if (!drills.length) { container.innerHTML = '<div class="card">听觉同替题库加载中...</div>'; return; }
+      const idx = Math.min(drills.length - 1, Math.max(0, as.earIdx || 0));
+      const d = drills[idx];
+      const res = as.earSolved[d.id] || null;
+      const okCount = drills.filter(x => as.earSolved[x.id] && as.earSolved[x.id].ok).length;
+
+      container.innerHTML = `
+        <div class="arcade-hud">
+          <div>
+            <strong style="font-size:16px;">🎧 听觉同替耳朵雷达（第 ${idx + 1} / ${drills.length} 段真实多口音录音）</strong>
+            <div style="font-size:12.5px;color:#cbd5e1;margin-top:2px;">专治“眼睛认识题干词、耳朵就是听不出录音换了种说法”！先看眼前的题干词 → 盲听真实录音 → 抓出它的伪装化身！</div>
+          </div>
+          <div class="hud-stats">
+            <span class="hud-chip">耳朵捕获：${okCount} / ${drills.length}</span>
+            <button type="button" class="audio-mini-btn" id="btn-ae-prev">◀ 上一段</button>
+            <button type="button" class="audio-mini-btn" id="btn-ae-next">下一段 ▶</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head-row" style="margin-bottom:10px;">
+            <div>
+              <span class="matrix-code matrix-code-listen">${escapeHtml(d.part)}</span>
+              <strong style="margin-left:7px;font-size:15.5px;">${escapeHtml(d.scenario)}</strong>
+            </div>
+            <span class="soft-pill" style="background:var(--assoc-soft);color:var(--assoc);">转换机制：${escapeHtml(d.dimensionTag)}</span>
+          </div>
+
+          <div class="radar-stem-stage" style="margin-bottom:12px;">
+            <div class="buzzer-stem-label">👁️ 考卷上你眼睛看到的关键词（录音里几乎绝不会读原词！）</div>
+            <div class="radar-stem-text">${escapeHtml(d.eyeStem)}</div>
+          </div>
+
+          ${renderAudioPlayer(d.audioId, `听觉同替雷达 #${idx + 1} · ${d.scenario}`, d.accentLabel)}
+
+          <div style="margin:14px 0 10px;">
+            <div class="q-prompt" style="margin-bottom:9px;">👂 ${escapeHtml(d.question)}</div>
+            <div class="q-options">
+              ${d.options.map(opt => {
+                const key = opt.split('.')[0].trim();
+                let st = '';
+                if (res) {
+                  if (key === d.answer) st = 'border-color:var(--green);background:var(--green-soft);font-weight:700;';
+                  else if (key === res.picked) st = 'border-color:var(--red);background:var(--red-soft);';
+                }
+                return `<button type="button" class="q-opt-label" style="text-align:left;${st}" data-ael-opt="${escapeHtml(key)}"><span>${escapeHtml(opt)}</span></button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          ${res ? `
+            <div class="q-feedback" style="margin-top:12px;">
+              <div class="q-fb-head">
+                <span class="${res.ok ? 'fb-status-ok' : 'fb-status-no'}" style="font-size:15px;">
+                  ${res.ok ? '👂 耳朵秒捕同义替换！（+15 XP）' : `❌ 正确答案是 ${d.answer}，听听考官是怎么“易容”的：`}
+                </span>
+              </div>
+              <div class="paraphrase-bridge" style="margin:8px 0;">
+                <span style="font-weight:800;color:var(--listen);">👁️ 试卷原词</span>
+                <span class="pb-term">${escapeHtml(d.paraphraseBridge[0])}</span>
+                <span class="pb-arrow">⇄</span>
+                <span style="font-weight:800;color:var(--green);">👂 录音化身</span>
+                <span class="pb-term" style="background:#e8f6f2;color:#115e4e;border-color:#9dd6c5;">${escapeHtml(d.paraphraseBridge[1])}</span>
+              </div>
+              <p class="wt-analysis">${escapeHtml(d.explanation)}</p>
+              <details open style="margin-top:10px;">
+                <summary style="cursor:pointer;font-size:12.8px;font-weight:800;color:var(--listen);">查看逐句脚本（点「🔊 精听此句」反复磨耳朵）</summary>
+                <div style="margin-top:8px;">
+                  ${renderTranscriptHtml(d.lines, { showTags: true, blind: false, idPrefix: `ael_${d.id}`, audioId: d.audioId })}
+                </div>
+              </details>
+            </div>
+          ` : `
+            <div style="margin-top:10px;">
+              <button type="button" class="pill-btn" id="btn-ael-peek">👁️ 听了两遍还是卡壳？偷看录音文本</button>
+              <div class="hidden" id="ael-peek-box" style="margin-top:8px;">
+                ${renderTranscriptHtml(d.lines, { showTags: false, blind: false, idPrefix: `ael_peek_${d.id}`, audioId: d.audioId })}
+              </div>
+            </div>
+          `}
+
+          <div class="practice-submit-bar">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-ael-retry">↺ 重听重做</button>
+            <button type="button" class="btn btn-gold" id="btn-ael-next-main">${idx < drills.length - 1 ? '下一段听觉同替 →' : '回到第 1 段 ↺'}</button>
+          </div>
+        </div>
+      `;
+
+      bindAudioPlayers(container);
+      const peekBtn = container.querySelector('#btn-ael-peek');
+      const peekBox = container.querySelector('#ael-peek-box');
+      if (peekBtn && peekBox) peekBtn.addEventListener('click', () => peekBox.classList.toggle('hidden'));
+
+      container.querySelectorAll('[data-ael-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const picked = btn.dataset.aelOpt;
+          const ok = picked === d.answer;
+          const first = !as.earSolved[d.id];
+          as.earSolved[d.id] = { picked, ok };
+          if (ok) playSfxCorrect(3); else playSfxWrong();
+          recordActivity(first && ok ? 15 : 0);
+          renderAssocLab();
+        });
+      });
+
+      container.querySelector('#btn-ael-retry').addEventListener('click', () => {
+        delete as.earSolved[d.id]; saveState(); renderAssocLab();
+      });
+      const goDrill = (n) => {
+        stopAllAudio();
+        as.earIdx = ((n % drills.length) + drills.length) % drills.length;
+        saveState();
+        renderAssocLab();
+      };
+      container.querySelector('#btn-ae-prev').addEventListener('click', () => goDrill(idx - 1));
+      container.querySelector('#btn-ae-next').addEventListener('click', () => goDrill(idx + 1));
+      container.querySelector('#btn-ael-next-main').addEventListener('click', () => goDrill(idx + 1));
+
+    /* ---------- SUB 5: READING CONTEXT PARAPHRASE HUNTER (16 ACADEMIC PASSAGES) ---------- */
+    } else if (sub === 'read-hunt') {
+      const list = ad.readingHunters || [];
+      if (!list.length) { container.innerHTML = '<div class="card">阅读同替题库加载中...</div>'; return; }
+      const idx = Math.min(list.length - 1, Math.max(0, as.readIdx || 0));
+      const rh = list[idx];
+      const pickedSent = as.readPickedSent[rh.id] || '';
+      const sentOk = pickedSent === rh.targetSentenceId;
+      const res = as.readSolved[rh.id] || null;
+      const okCount = list.filter(x => as.readSolved[x.id] && as.readSolved[x.id].bridgeOk).length;
+
+      container.innerHTML = `
+        <div class="arcade-hud">
+          <div>
+            <strong style="font-size:16px;">📖 阅读语境同替破译舱（第 ${idx + 1} / ${list.length} 关真实学术段）</strong>
+            <div style="font-size:12.5px;color:#cbd5e1;margin-top:2px;">第一步：直接在学术段落中<strong>点击藏着同义替换的那一句</strong> → 第二步：锁定精准同替桥梁并解锁 3 个举一反三迁移变式！</div>
+          </div>
+          <div class="hud-stats">
+            <span class="hud-chip">成功破译：${okCount} / ${list.length}</span>
+            <button type="button" class="audio-mini-btn" id="btn-rh-prev">◀ 上一关</button>
+            <button type="button" class="audio-mini-btn" id="btn-rh-next">下一关 ▶</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head-row" style="margin-bottom:10px;">
+            <div>
+              <span class="matrix-code matrix-code-read">${escapeHtml(rh.topic)}</span>
+              <span class="soft-pill" style="margin-left:6px;">${escapeHtml(rh.questionType)} · ${escapeHtml(rh.difficulty)}</span>
+            </div>
+            <span class="soft-pill" style="background:var(--assoc-soft);color:var(--assoc);">转换机制：${escapeHtml(rh.dimensionTag)}</span>
+          </div>
+
+          <div class="radar-stem-stage" style="margin-bottom:14px;">
+            <div class="buzzer-stem-label">🎯 题干待搜捕概念（原文绝不照抄这几个词，请用关联思维揪出它！）</div>
+            <div class="radar-stem-text">${escapeHtml(rh.stemQuestion)}</div>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <div style="font-size:13.5px;font-weight:800;margin-bottom:8px;">📌 步骤 1：在下面这段学术原文中，直接点击藏着【${escapeHtml(rh.targetKeyword)}】的句子（标题：${escapeHtml(rh.title)}）</div>
+            <div class="rh-sentences-box">
+              ${rh.sentences.map((s, sIdx) => {
+                let sCls = '';
+                if (res && s.id === rh.targetSentenceId) sCls = 'rh-sent-hit';
+                else if (pickedSent === s.id) sCls = sentOk ? 'rh-sent-hit' : 'rh-sent-miss';
+                return `
+                  <button type="button" class="rh-sent-btn ${sCls}" data-rh-sent="${escapeHtml(s.id)}">
+                    <span class="rh-sent-num">句 ${sIdx + 1}</span>
+                    <span>${escapeHtml(s.text)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${pickedSent ? `
+              <div style="margin-top:8px;font-size:13px;font-weight:800;color:${sentOk ? 'var(--green)' : 'var(--accent)'};">
+                ${sentOk ? '✅ 精准揪出目标句！乘胜追击完成下方步骤 2 锁死同替桥梁：' : '💡 这一句只是背景/干扰，换一句再扫一扫有没有同义或反说表达！'}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="micro-drill-box">
+            <div class="micro-drill-q">🔍 步骤 2：目标句中，哪一处具体表达精准同义改写了【${escapeHtml(rh.targetKeyword)}】？</div>
+            <div class="q-options" style="margin-top:8px;">
+              ${rh.bridgeOptions.map(opt => {
+                const key = opt.split('.')[0].trim();
+                let st = '';
+                if (res) {
+                  if (key === rh.bridgeAnswer) st = 'border-color:var(--green);background:var(--green-soft);font-weight:700;';
+                  else if (key === res.bridgePicked) st = 'border-color:var(--red);background:var(--red-soft);';
+                }
+                return `<button type="button" class="q-opt-label" style="text-align:left;${st}" data-rh-opt="${escapeHtml(key)}"><span>${escapeHtml(opt)}</span></button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          ${res ? `
+            <div class="q-feedback" style="margin-top:12px;">
+              <div class="q-fb-head">
+                <span class="${res.bridgeOk ? 'fb-status-ok' : 'fb-status-no'}" style="font-size:15px;">
+                  ${res.bridgeOk ? '🎯 破译满分！彻底看穿考官改写手艺！（+18 XP）' : `💡 正确同替桥梁是 ${rh.bridgeAnswer}：`}
+                </span>
+              </div>
+              <div class="paraphrase-bridge" style="margin:8px 0;">
+                <span class="pb-term">${escapeHtml(rh.paraphraseBridge[0])}</span>
+                <span class="pb-arrow">⇄</span>
+                <span class="pb-term" style="background:#e8f6f2;color:#115e4e;border-color:#9dd6c5;">${escapeHtml(rh.paraphraseBridge[1])}</span>
+              </div>
+              <p class="wt-analysis">${escapeHtml(rh.explanation)}</p>
+              ${(rh.transferChain && rh.transferChain.length) ? `
+                <div class="rh-transfer-chain">
+                  <strong>🧬 举一反三迁移词串（下次考场还会这样换皮考你）：</strong>
+                  <div class="ray-chips" style="margin-top:6px;">
+                    ${rh.transferChain.map(x => `<span class="ray-chip">${escapeHtml(x)}</span>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+
+          <div class="practice-submit-bar">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-rh-retry">↺ 重做本关</button>
+            <button type="button" class="btn btn-gold" id="btn-rh-next-main">${idx < list.length - 1 ? '下一关语境破译 →' : '回到第 1 关 ↺'}</button>
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('[data-rh-sent]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          as.readPickedSent[rh.id] = btn.dataset.rhSent;
+          if (btn.dataset.rhSent === rh.targetSentenceId) playSfxCorrect(2); else playSfxWrong();
+          saveState();
+          renderAssocLab();
+        });
+      });
+
+      container.querySelectorAll('[data-rh-opt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const picked = btn.dataset.rhOpt;
+          const ok = picked === rh.bridgeAnswer;
+          const first = !as.readSolved[rh.id];
+          as.readPickedSent[rh.id] = rh.targetSentenceId;
+          as.readSolved[rh.id] = { sentOk: true, bridgePicked: picked, bridgeOk: ok };
+          if (ok) playSfxFanfare(); else playSfxWrong();
+          recordActivity(first && ok ? 18 : 0);
+          renderAssocLab();
+        });
+      });
+
+      container.querySelector('#btn-rh-retry').addEventListener('click', () => {
+        delete as.readPickedSent[rh.id];
+        delete as.readSolved[rh.id];
+        saveState();
+        renderAssocLab();
+      });
+      const goRh = (n) => {
+        as.readIdx = ((n % list.length) + list.length) % list.length;
+        saveState();
+        renderAssocLab();
+      };
+      container.querySelector('#btn-rh-prev').addEventListener('click', () => goRh(idx - 1));
+      container.querySelector('#btn-rh-next').addEventListener('click', () => goRh(idx + 1));
+      container.querySelector('#btn-rh-next-main').addEventListener('click', () => goRh(idx + 1));
+    }
+  }
+
   function switchTab(tabId) {
     stopAllAudio();
     stopAllTimers();
@@ -4399,6 +5097,7 @@
     else if (tabId === 'gym') renderGym();
     else if (tabId === 'mock') renderMock();
     else if (tabId === 'examiner') renderExaminerPlaybook();
+    else if (tabId === 'assoc') renderAssocLab();
     else if (tabId === 'vault') renderVault();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -4417,6 +5116,7 @@
     document.querySelectorAll('#gym-subtab-bar .subtab-btn').forEach(btn => btn.addEventListener('click', () => { state.activeGymSub = btn.dataset.gym; saveState(); renderGym(); }));
     document.querySelectorAll('#mock-subtab-bar .subtab-btn').forEach(btn => btn.addEventListener('click', () => { state.activeMockSub = btn.dataset.mock; saveState(); renderMock(); }));
     document.querySelectorAll('#examiner-subtab-bar .subtab-btn').forEach(btn => btn.addEventListener('click', () => { state.activeExaminerSub = btn.dataset.examiner; saveState(); renderExaminerPlaybook(); }));
+    document.querySelectorAll('#assoc-subtab-bar .subtab-btn').forEach(btn => btn.addEventListener('click', () => { state.activeAssocSub = btn.dataset.assoc; saveState(); renderAssocLab(); }));
 
     const diagResult = document.getElementById('diag-result');
     document.querySelectorAll('#diag-chips .diag-chip').forEach(chip => {
@@ -4433,6 +5133,7 @@
             if (act.tab === 'listening') { if (act.typeId) state.activeListeningType = act.typeId; if (act.stage) state.activeListeningStage = act.stage; }
             else if (act.tab === 'reading') { if (act.typeId) state.activeReadingType = act.typeId; if (act.stage) state.activeReadingStage = act.stage; }
             else if (act.tab === 'gym' && act.gymSub) state.activeGymSub = act.gymSub;
+            else if (act.tab === 'assoc' && act.assocSub) state.activeAssocSub = act.assocSub;
             switchTab(act.tab);
           });
         });

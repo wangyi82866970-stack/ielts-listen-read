@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IELTS Decode · 雅思听读破题工坊（要领 · 精讲 · 实战 · 举一反三）</title>
   <meta name="description" content="专注雅思听力6大题型与阅读7大题型的做题要领技巧、互动范例精讲、真题级实战演练与举一反三变式迁移训练网站。" />
-  <link rel="stylesheet" href="styles.css?v=2.4.0" />
+  <link rel="stylesheet" href="styles.css?v=2.5.0" />
 </head>
 <body>
   <div class="app-shell">
@@ -14,7 +14,7 @@
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">ID</div>
         <div>
-          <h1 class="brand-title">IELTS Decode <span>雅思听读破题工坊</span> <span class="site-ver-pill" id="hdr-site-version" title="每周一早 08:00 (北京时间) GitHub Actions 云端自动上新拓展">v2.4.0</span></h1>
+          <h1 class="brand-title">IELTS Decode <span>雅思听读破题工坊</span> <span class="site-ver-pill" id="hdr-site-version" title="每周一早 08:00 (北京时间) GitHub Actions 云端自动上新拓展">v2.5.0</span></h1>
           <p class="brand-sub">拆解 13 类听读核心题型 · 要领技巧 → 范例精讲 → 实战演练 → 举一反三</p>
         </div>
       </div>
@@ -76,8 +76,13 @@
         <span class="nav-label">考官出题圣经</span>
         <span class="nav-tag hot">预判</span>
       </button>
-      <button type="button" class="nav-tab" data-tab="vault" role="tab" aria-selected="false">
+      <button type="button" class="nav-tab nav-tab-assoc" data-tab="assoc" role="tab" aria-selected="false">
         <span class="nav-num">07</span>
+        <span class="nav-label">词汇关联同替脑</span>
+        <span class="nav-tag hot">核心内功</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="vault" role="tab" aria-selected="false">
+        <span class="nav-num">08</span>
         <span class="nav-label">错题母题本</span>
         <span class="nav-badge hidden" id="nav-vault-badge">0</span>
       </button>
@@ -125,6 +130,7 @@
               </div>
             </div>
             <div class="hero-actions">
+              <button type="button" class="btn btn-assoc" data-jump-tab="assoc">🧠 词汇关联同替脑·核心内功</button>
               <button type="button" class="btn btn-accent" data-jump-arcade="buzzer">🚨 听音拍灯·抓出答案窗口</button>
               <button type="button" class="btn btn-primary" data-jump-tab="examiner">🎭 考官出题圣经·预判答案</button>
               <button type="button" class="btn btn-listen" data-jump-tab="listening">🎧 听力工坊 →</button>
@@ -397,7 +403,33 @@
         <div id="examiner-content"></div>
       </section>
 
-      <!-- ==================== TAB 7: TRANSFER & MISTAKE VAULT ==================== -->
+      <!-- ==================== TAB 7: LEXICAL ASSOCIATION & PARAPHRASE RADAR ==================== -->
+      <section class="tab-panel" id="tab-assoc">
+        <div class="studio-header studio-header-assoc">
+          <div>
+            <div class="eyebrow eyebrow-assoc">UNIVERSAL IELTS META-SKILL · LEXICAL ASSOCIATION &amp; PARAPHRASE RADAR</div>
+            <h2 class="studio-title">🧠 词汇关联与同替脑 · 听读全题型通用核心内功</h2>
+            <p class="studio-sub">不论填空、判断、单选、匹配还是标题题，真正拉开 6.0 与 8.0 差距的是：<strong>眼睛一扫到题干词，3 秒内大脑自动发射上下义、词性变形、正话反说与绕口定义雷达！</strong></p>
+          </div>
+          <div class="studio-legend">
+            <span class="tag-legend tag-anchor">🔵 直替/词性</span>
+            <span class="tag-legend tag-evidence">🟠 上下义具象</span>
+            <span class="tag-legend tag-trap">🔴 伪关联陷阱</span>
+          </div>
+        </div>
+
+        <div class="subtab-bar" id="assoc-subtab-bar">
+          <button type="button" class="subtab-btn active" data-assoc="engines">🧭 7大关联同替心法（含微测）</button>
+          <button type="button" class="subtab-btn" data-assoc="hubs">🕸️ 24组高频词辐射网（真音）</button>
+          <button type="button" class="subtab-btn" data-assoc="radar">⚡ 3秒关联雷达发散（18关）</button>
+          <button type="button" class="subtab-btn" data-assoc="ear">🎧 听觉同替耳朵雷达（16段真音）</button>
+          <button type="button" class="subtab-btn" data-assoc="read-hunt">📖 阅读语境同替破译（16关）</button>
+        </div>
+
+        <div id="assoc-content"></div>
+      </section>
+
+      <!-- ==================== TAB 8: TRANSFER & MISTAKE VAULT ==================== -->
       <section class="tab-panel" id="tab-vault">
         <div class="studio-header">
           <div>
@@ -417,7 +449,7 @@
 
     <footer class="site-footer" id="site-footer">
       <p>
-        IELTS Decode · 雅思听读破题工坊 · 当前版本 <strong id="ftr-site-version">v2.4.0</strong> ·
+        IELTS Decode · 雅思听读破题工坊 · 当前版本 <strong id="ftr-site-version">v2.5.0</strong> ·
         <span id="ftr-site-week">第 1 期 · 环保再生能源与城市绿色交通</span> ·
         <span id="ftr-site-updated">最近更新：2026-12-30 13:26 (北京时间)</span> ·
         <span id="ftr-site-schedule">每周一早 08:00 云端自动上新</span>
@@ -662,20 +694,22 @@
   <!-- Toast Notification -->
   <div class="toast hidden" id="app-toast" role="status" aria-live="polite"></div>
 
-  <!-- Data & Application Scripts (v2.3 Login Storage & WeChat Check-in) -->
-  <script src="data/answer-window-data.js?v=2.4.0"></script>
-  <script src="data/accuracy-pacing-data.js?v=2.4.0"></script>
-  <script src="data/examiner-playbook-data.js?v=2.4.0"></script>
-  <script src="data/listening-data.js?v=2.4.0"></script>
-  <script src="data/listening-expansion.js?v=2.4.0"></script>
-  <script src="data/reading-data.js?v=2.4.0"></script>
-  <script src="data/reading-expansion.js?v=2.4.0"></script>
-  <script src="data/gym-mock-data.js?v=2.4.0"></script>
-  <script src="data/gym-mock-expansion.js?v=2.4.0"></script>
-  <script src="data/audio-timings.js?v=2.4.0"></script>
-  <script src="data/weekly-drops.js?v=2.4.0"></script>
-  <script src="auth.js?v=2.4.0"></script>
-  <script src="app.js?v=2.4.0"></script>
-  <script src="checkin-card.js?v=2.4.0"></script>
+  <!-- Data & Application Scripts (v2.5 Lexical Association & Paraphrase Radar) -->
+  <script src="data/answer-window-data.js?v=2.5.0"></script>
+  <script src="data/accuracy-pacing-data.js?v=2.5.0"></script>
+  <script src="data/examiner-playbook-data.js?v=2.5.0"></script>
+  <script src="data/assoc-frameworks-data.js?v=2.5.0"></script>
+  <script src="data/assoc-drills-data.js?v=2.5.0"></script>
+  <script src="data/listening-data.js?v=2.5.0"></script>
+  <script src="data/listening-expansion.js?v=2.5.0"></script>
+  <script src="data/reading-data.js?v=2.5.0"></script>
+  <script src="data/reading-expansion.js?v=2.5.0"></script>
+  <script src="data/gym-mock-data.js?v=2.5.0"></script>
+  <script src="data/gym-mock-expansion.js?v=2.5.0"></script>
+  <script src="data/audio-timings.js?v=2.5.0"></script>
+  <script src="data/weekly-drops.js?v=2.5.0"></script>
+  <script src="auth.js?v=2.5.0"></script>
+  <script src="app.js?v=2.5.0"></script>
+  <script src="checkin-card.js?v=2.5.0"></script>
 </body>
 </html>

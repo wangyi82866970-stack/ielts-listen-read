@@ -38,6 +38,8 @@ def extract_jobs() -> tuple[list[dict], list[dict]]:
     try { load("data/listening-expansion.js"); } catch(e) {}
     try { load("data/answer-window-data.js"); } catch(e) {}
     try { load("data/accuracy-pacing-data.js"); } catch(e) {}
+    try { load("data/assoc-frameworks-data.js"); } catch(e) {}
+    try { load("data/assoc-drills-data.js"); } catch(e) {}
     load("data/reading-data.js");
     try { load("data/reading-expansion.js"); } catch(e) {}
     load("data/gym-mock-data.js");
@@ -91,12 +93,20 @@ def extract_jobs() -> tuple[list[dict], list[dict]]:
     if (gm.listeningMock) pushJob(gm.listeningMock.audioId, gm.listeningMock.lines);
     (gmExp.extraListeningMocks || []).forEach(function(m) { pushJob(m.audioId, m.lines); });
 
+    var ad = window.IELTS_ASSOC_DRILLS || {};
+    (ad.earDrills || []).forEach(function(item) { pushJob(item.audioId, item.lines); });
+
+    var af = window.IELTS_ASSOC_FRAMEWORKS || {};
+    var hubClips = (af.hubs || []).map(function(h) {
+      return { id: h.id, original: h.audioText || h.hubWord, paraphrase: "" };
+    });
+
     var paraAll = (gm.paraphraseBank || []).concat(gmExp.extraParaphraseBank || []);
-    print(JSON.stringify({ jobs: jobs, paraphrases: paraAll }));
+    print(JSON.stringify({ jobs: jobs, paraphrases: paraAll, hubClips: hubClips }));
     """
     res = subprocess.run([JSC, "-e", script], cwd=str(ROOT), capture_output=True, text=True, check=True)
     data = json.loads(res.stdout)
-    return data["jobs"], data["paraphrases"]
+    return data["jobs"], data["paraphrases"], data.get("hubClips", [])
 
 
 def mp3_duration_from_bytes(nbytes: int) -> float:
@@ -144,8 +154,8 @@ async def build_dialogue_job(sem: asyncio.Semaphore, job: dict) -> tuple[str, in
         return audio_id, len(combined), {"duration": mp3_duration_from_bytes(offset), "lines": line_timings}
 
 
-async def build_paraphrase_atlas(sem: asyncio.Semaphore, batch_idx: int, items: list[dict]) -> tuple[str, int, dict]:
-    atlas_id = f"para_batch_{batch_idx:02d}"
+async def build_paraphrase_atlas(sem: asyncio.Semaphore, batch_idx: int, items: list[dict], prefix: str = "para_batch") -> tuple[str, int, dict]:
+    atlas_id = f"{prefix}_{batch_idx:02d}"
     out_path = AUDIO_DIR / f"{atlas_id}.mp3"
     async with sem:
         combined = bytearray()
@@ -153,7 +163,7 @@ async def build_paraphrase_atlas(sem: asyncio.Semaphore, batch_idx: int, items: 
         offset = 0
         for it in items:
             pid = it["id"]
-            text = f"{it['original']}. {it['paraphrase']}."
+            text = f"{it['original']}. {it['paraphrase']}." if it.get("paraphrase") else str(it["original"])
             part = b""
             for attempt in range(3):
                 try:
@@ -175,7 +185,7 @@ async def build_paraphrase_atlas(sem: asyncio.Semaphore, batch_idx: int, items: 
 async def main() -> None:
     force = "--force" in sys.argv
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
-    jobs, paraphrases = extract_jobs()
+    jobs, paraphrases, hub_clips = extract_jobs()
     existing = {"dialogues": {}, "paraphrases": {}} if force else load_existing_timings()
     dialogue_timings = dict(existing.get("dialogues", {}))
     para_timings = dict(existing.get("paraphrases", {}))
@@ -214,6 +224,21 @@ async def main() -> None:
             new_bytes += size
             para_timings.update(tmap)
             print(f"  [Paraphrase] {atlas_id}.mp3 ({size / 1024:.1f} KB)")
+
+    if hub_clips:
+        h_batches = [hub_clips[i:i + 12] for i in range(0, len(hub_clips), 12)]
+        missing_h = [
+            (idx + 1, batch)
+            for idx, batch in enumerate(h_batches)
+            if force or not (AUDIO_DIR / f"assoc_hub_batch_{idx + 1:02d}.mp3").exists() or any(it["id"] not in para_timings for it in batch)
+        ]
+        if missing_h:
+            h_tasks = [build_paraphrase_atlas(sem, idx, batch, prefix="assoc_hub_batch") for idx, batch in missing_h]
+            for coro in asyncio.as_completed(h_tasks):
+                atlas_id, size, tmap = await coro
+                new_bytes += size
+                para_timings.update(tmap)
+                print(f"  [Assoc Hubs] {atlas_id}.mp3 ({size / 1024:.1f} KB)")
 
     payload = {"dialogues": dialogue_timings, "paraphrases": para_timings}
     TIMINGS_OUT.write_text(
